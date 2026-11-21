@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import { stories, storyCategories } from '../../data/stories';
+const featured = stories.slice(0,3);
+const structuredData = [
+  { '@context':'https://schema.org', '@type':'CollectionPage', name:'読みもの', description:'仕事と道具、開発現場での工夫を紹介する読みもの', url:Astro.site?new URL('/stories/',Astro.site).toString():'/stories/' },
+  { '@context':'https://schema.org', '@type':'ItemList', itemListElement:stories.map((s,i)=>({ '@type':'ListItem',position:i+1,name:s.title,url:Astro.site?new URL(`/stories/${s.slug}/`,Astro.site).toString():`/stories/${s.slug}/` })) }
+];
+---
+<BaseLayout title="読みもの｜現場・道具・開発の話" description="ExcelやWebシステムの選び方、請求書やCSVで起きる困りごと、使いやすい画面の工夫。現場の例を交えながら、自然な言葉で書いた読みものです。" structuredData={structuredData}>
+  <header class="stories-landing-head">
+    <div class="container stories-landing-inner">
+      <nav class="breadcrumb" aria-label="現在のページ"><a href="/">トップ</a><span>／</span><span>読みもの</span></nav>
+      <p class="eyebrow">読みもの</p>
+      <h1>仕事の困りごとを、<span>ちょっと違う角度から。</span></h1>
+      <p>Excelの話だけではありません。現場の小さな不便、道具の選び方、開発でつまずいたときの考え方。難しい言葉をできるだけ使わずに書いています。</p>
+      <div class="stories-landing-count"><strong>{stories.length}本</strong>の読みもの。気になる話からどうぞ。</div>
+    </div>
+  </header>
+  <section class="stories-spotlight">
+    <div class="container">
+      <div class="stories-section-heading"><div><p class="eyebrow">まず読んでほしい3本</p><h2>今週のおすすめ</h2></div><p>実際の開発内容や業務の流れをもとに、読み切れる記事にしました。</p></div>
+      <div class="stories-featured-grid">{featured.map((story,i)=><StoryCard story={story} featured={i===0}/>)}</div>
+    </div>
+  </section>
+  <nav class="stories-categories" aria-label="ジャンルから読む">
+    <div class="container"><strong>ジャンルから探す</strong><div>{storyCategories.map((cat,i)=><a href={`#stories-category-${i}`}>{cat} <span aria-hidden="true">↘</span></a>)}</div></div>
+  </nav>
+  {storyCategories.map((category,i)=>{
+    const items=stories.filter(s=>s.category===category);
+    return (
+      <section class:list={['stories-category-section',{'stories-category-tint':i%2===1}]} id={`stories-category-${i}`}>
+        <div class="container">
+          <div class="stories-category-head"><div><p class="eyebrow">ジャンル {String(i+1).padStart(2,'0')}</p><h2>{category}</h2></div><p>{i===0?'実際に使う場面から考えた話。':i===1?'流行よりも、自分の仕事に合う方法。':i===2?'困ったとき、どこから調べるか。':i===3?'毎日触る画面の、ちょっとした工夫。':i===4?'仕組みを作るときの、表からは見えない部分。':'見積もりや無料ツール、仕事の伝え方。'}</p></div>
+          <div class="stories-card-grid">{items.map(story=><StoryCard story={story}/>)}</div>
+        </div>
+      </section>
+    );
+  })}
+  <section class="stories-guide-link">
+    <div class="container stories-guide-panel">
+      <div><p class="eyebrow">もう少し詳しく調べたい方へ</p><h2>Excel・GAS・Pythonの手順を知りたいなら。</h2><p>技術別の解説もあります。転記や集計、マクロの修正、API連携など、具体的な方法を探したいときはこちらから。</p></div>
+      <a class="stories-link-button" href="/solutions">業務自動化ガイドを読む <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section class="stories-last-action">
+    <div class="container"><div><p class="eyebrow">仕事のご相談</p><h2>読んでみて、自分の仕事にも当てはまりそうなら。</h2><p>作りたいものが決まっていなくても、今使っているExcelや困っている作業から相談できます。</p></div><a class="stories-link-button" href="/contact">開発について相談する <span aria-hidden="true">↗</span></a></div>
+  </section>
+</BaseLayout>

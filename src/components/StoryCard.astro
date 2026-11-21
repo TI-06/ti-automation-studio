@@ -1,0 +1,16 @@
+---
+import type { Story } from '../data/stories';
+interface Props { story: Story; featured?: boolean; }
+const {story, featured=false} = Astro.props;
+---
+<a href={`/stories/${story.slug}/`} class:list={['story-tile', { 'story-tile-featured':featured }]}>
+  <div class="story-tile-image">
+    <img src={story.hero} alt={story.heroAlt} width="1200" height="660" loading={featured ? 'eager' : 'lazy'} decoding="async" />
+  </div>
+  <div class="story-tile-body">
+    <div class="story-tile-meta"><span>{story.category}</span><span>{story.format}</span></div>
+    <h3>{story.title}</h3>
+    <p>{story.description}</p>
+    <span class="story-tile-more">記事を読む <span aria-hidden="true">↗</span></span>
+  </div>
+</a>

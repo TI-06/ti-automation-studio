@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import { stories, getStoryBySlug } from '../../data/stories';
+import { works } from '../../data/works';
+import { publishedTools } from '../../data/tools';
+export const prerender = true;
+export function getStaticPaths(){
+  return stories.map(story=>({params:{slug:story.slug}}));
+}
+const story=getStoryBySlug(Astro.params.slug??'');
+if(!story) return Astro.redirect('/stories/');
+const toc=story.blocks.map((block,index)=>block.type==='h2'?{index,title:block.text}:null).filter((value):value is {index:number,title:string}=>Boolean(value));
+const related=stories.filter(item=>item.slug!==story.slug&&item.category===story.category).slice(0,2);
+const more=related.length>=2?related:[...related,...stories.filter(item=>item.slug!==story.slug&&!related.some(x=>x.slug===item.slug)).slice(0,2-related.length)];
+const relatedWork=story.relatedWorkSlug?works.find(x=>x.slug===story.relatedWorkSlug):undefined;
+const relatedTool=story.relatedToolSlug?publishedTools.find(x=>x.slug===story.relatedToolSlug):undefined;
+const storyUrl=Astro.site?new URL(`/stories/${story.slug}/`,Astro.site).toString():`/stories/${story.slug}/`;
+const imageUrl=Astro.site?new URL(story.hero,Astro.site).toString():story.hero;
+const schema=[
+  {'@context':'https://schema.org','@type':'Article',headline:story.title,description:story.description,inLanguage:'ja-JP',
+   datePublished:story.publishedAt,dateModified:story.updatedAt,mainEntityOfPage:storyUrl,image:[imageUrl],
+   author:{'@type':'Organization',name:'TI AUTOMATION STUDIO',url:Astro.site?.toString()??'/'},
+   publisher:{'@type':'Organization',name:'TI AUTOMATION STUDIO',url:Astro.site?.toString()??'/'}},
+  {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
+   {'@type':'ListItem',position:1,name:'トップ',item:Astro.site?.toString()??'/'},
+   {'@type':'ListItem',position:2,name:'読みもの',item:Astro.site?new URL('/stories/',Astro.site).toString():'/stories/'},
+   {'@type':'ListItem',position:3,name:story.title,item:storyUrl}
+  ]}
+];
+---
+<BaseLayout title={story.title} description={story.description} canonical={storyUrl} ogImage={story.hero} structuredData={schema}>
+  <article class="story-article">
+    <header class="story-article-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="現在のページ"><a href="/">トップ</a><span>／</span><a href="/stories/">読みもの</a><span>／</span><span>{story.category}</span></nav>
+        <div class="story-article-meta"><a href="/stories/">{story.category}</a><span>{story.format}</span><time datetime={story.publishedAt}>{story.publishedAt.replaceAll('-','.')} 公開</time></div>
+        <h1>{story.title}</h1>
+        <p class="story-article-lead">{story.lead}</p>
+      </div>
+    </header>
+    <div class="container story-article-layout">
+      <div class="story-article-body">
+        <p class="story-first-intro">{story.description}</p>
+        {story.blocks.map((block,index)=>
+          block.type==='h2'?<h2 id={`story-section-${index}`}>{block.text}</h2>:
+          block.type==='p'?<p>{block.text}</p>:
+          block.type==='bullets'?<ul>{block.items.map(item=><li>{item}</li>)}</ul>:
+          block.type==='quote'?<blockquote>{block.text}</blockquote>:
+          block.type==='note'?<aside class="story-note"><strong>{block.title}</strong><p>{block.text}</p></aside>:
+          block.type==='figure'?<figure class="story-figure"><img src={block.src} alt={block.alt} width="1200" height="660" loading="lazy" decoding="async"/><figcaption>{block.caption}</figcaption></figure>:
+          block.type==='table'?<div class="story-table-wrap" role="region" aria-label="記事中の比較表" tabindex="0"><table><thead><tr>{block.columns.map(c=><th scope="col">{c}</th>)}</tr></thead><tbody>{block.rows.map(row=><tr>{row.map(cell=><td>{cell}</td>)}</tr>)}</tbody></table></div>:null
+        )}
+        <div class="story-end-of-article">
+          <p>この記事が役に立ちそうな方へ</p>
+          <a href="/stories/">ほかの読みものを見る <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <aside class="story-article-side" aria-label="記事の案内">
+        <div class="story-side-sticky">
+          <div class="story-side-heading">この記事の目次</div>
+          <nav><ol>{toc.map(section=><li><a href={`#story-section-${section.index}`}>{section.title}</a></li>)}</ol></nav>
+          <div class="story-side-cta"><p>相談から開発まで直接対応しています。</p><a href="/contact">開発について相談する ↗</a></div>
+        </div>
+      </aside>
+    </div>
+    {(relatedWork||relatedTool||story.relatedGuideSlug)&&<section class="story-references"><div class="container">
+      <div class="stories-section-heading"><div><p class="eyebrow">もう少し知りたい方へ</p><h2>この記事に関連するページ</h2></div></div>
+      <div class="story-reference-grid">
+        {relatedWork&&<a href={`/works/${relatedWork.slug}`}><span>開発事例</span><strong>{relatedWork.title}</strong><small>実際の案件をもとに、公開用の画面で紹介しています。 ↗</small></a>}
+        {relatedTool&&<a href={relatedTool.href}><span>無料ツール</span><strong>{relatedTool.title}</strong><small>機密情報を使わずに、サンプルで試せます。 ↗</small></a>}
+        {story.relatedGuideSlug&&<a href={`/solutions/${story.relatedGuideSlug}/`}><span>詳しい解説</span><strong>具体的な方法や手順を読む</strong><small>技術別のガイドページへ進みます。 ↗</small></a>}
+      </div>
+    </div></section>}
+    <section class="story-related"><div class="container">
+      <div class="stories-section-heading"><div><p class="eyebrow">次に読むなら</p><h2>こんな話もあります。</h2></div></div>
+      <div class="stories-card-grid">{more.map(item=><StoryCard story={item}/>)}</div>
+    </div></section>
+    <section class="stories-last-action"><div class="container"><div><p class="eyebrow">開発相談</p><h2>その業務、今のやり方から一度見直しませんか。</h2><p>話がまとまっていなくても構いません。現在のファイルや作業の順番から確認します。</p></div><a class="stories-link-button" href="/contact">相談してみる <span aria-hidden="true">↗</span></a></div></section>
+  </article>
+</BaseLayout>
