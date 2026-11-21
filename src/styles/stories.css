@@ -11,12 +11,12 @@
 .stories-section-heading{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:29px;}
 .stories-section-heading h2{font-size:clamp(1.7rem,3vw,2.8rem);letter-spacing:-.04em;color:#182923;line-height:1.36;margin:0;}
 .stories-section-heading>p{max-width:410px;color:#475d50;line-height:1.85;margin:0;}
-.stories-featured-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;}
-.stories-featured-grid .story-tile:first-child{grid-row:span 2;}
-.stories-featured-grid .story-tile:not(:first-child){display:grid;grid-template-columns:44% 56%;align-items:stretch;}
-.stories-featured-grid .story-tile:not(:first-child) .story-tile-image{height:100%;min-height:205px;}
-.stories-featured-grid .story-tile:not(:first-child) .story-tile-image img{height:100%;}
-.stories-featured-grid .story-tile:not(:first-child) .story-tile-body{padding:19px 19px 20px;}
+.stories-featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+.stories-featured-grid .story-tile:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:stretch;}
+.stories-featured-grid .story-tile:not(:first-child){display:flex;flex-direction:column;min-width:0;}
+.stories-featured-grid .story-tile:not(:first-child) .story-tile-image{height:auto;min-height:0;aspect-ratio:1200/660;width:100%;}
+.stories-featured-grid .story-tile:not(:first-child) .story-tile-image img{height:100%;object-fit:contain;}
+.stories-featured-grid .story-tile:not(:first-child) .story-tile-body{padding:21px 24px 23px;}
 .stories-featured-grid .story-tile:not(:first-child) h3{font-size:1.2rem;}
 .story-tile{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #d3ddd3;border-radius:5px;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;}
 .story-tile:hover{transform:translateY(-3px);border-color:#94b6a3;box-shadow:0 16px 36px rgba(23,59,48,.1);}
@@ -30,6 +30,9 @@
 .story-tile-more{margin-top:auto;padding-top:23px;font-size:.85rem;color:#1b5e4d;font-weight:740;}
 .stories-featured-grid .story-tile:first-child .story-tile-body{padding:28px 30px;}
 .stories-featured-grid .story-tile:first-child h3{font-size:clamp(1.45rem,2.2vw,2rem);}
+.stories-featured-grid .story-tile:first-child .story-tile-image{width:100%;min-width:0;height:100%;min-height:330px;aspect-ratio:auto;}
+.stories-featured-grid .story-tile:first-child .story-tile-image img{width:100%;height:100%;object-fit:contain;}
+.stories-featured-grid .story-tile:first-child .story-tile-body{justify-content:center;}
 .stories-categories{background:#ebeee6;border-block:1px solid #d3ddd2;}
 .stories-categories .container{padding-top:22px;padding-bottom:22px;display:flex;gap:30px;align-items:center;}
 .stories-categories strong{font-size:.86rem;color:#294738;white-space:nowrap;}
@@ -105,7 +108,9 @@
 .home-stories .stories-home-actions a:last-child{background:transparent;color:#1d6056;border:1px solid #9bb6a2;}
 @media(max-width:990px){
  .stories-featured-grid{grid-template-columns:1fr 1fr;}
- .stories-featured-grid .story-tile:not(:first-child){grid-template-columns:1fr;display:flex;}
+ .stories-featured-grid .story-tile:first-child{grid-template-columns:1fr;display:flex;}
+ .stories-featured-grid .story-tile:first-child .story-tile-image{height:auto;min-height:0;aspect-ratio:1200/660;}
+ .stories-featured-grid .story-tile:not(:first-child){display:flex;}
  .stories-featured-grid .story-tile:not(:first-child) .story-tile-image{min-height:0;height:auto;}
  .stories-featured-grid .story-tile:not(:first-child) .story-tile-image img{height:100%;}
  .story-article-layout{grid-template-columns:minmax(0,1fr) 235px;gap:34px;}
@@ -113,7 +118,7 @@
 }
 @media(max-width:760px){
  .stories-featured-grid{grid-template-columns:1fr;}
- .stories-featured-grid .story-tile:first-child{grid-row:auto;}
+ .stories-featured-grid .story-tile:first-child{grid-row:auto;grid-column:auto;}
  .stories-featured-grid .story-tile:not(:first-child){display:flex;}
  .stories-card-grid{grid-template-columns:1fr;}
  .stories-categories .container{display:block;}
