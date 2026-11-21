@@ -23,6 +23,9 @@ describe('受注と無料ツールの集客を両立するトップページ',()
     expect(home).toContain('/portfolio/new-learner.svg');
     expect(home).toContain("button.addEventListener('click'");
     expect(home).not.toContain('setInterval(');
+    expect(home).toContain('rotationTimer = window.setTimeout');
+    expect(home).toContain('visibilitychange');
+    expect(home).toContain('manuallySelected = true');
   });
   it('キャラクターを公式プロフィールと一緒に掲載',()=>{
     expect(home).toContain('ココナラで使用中のキャラクターアイコン');
@@ -30,7 +33,9 @@ describe('受注と無料ツールの集客を両立するトップページ',()
     expect(home).toContain('brand-avatar');
   });
   it('軽量なアニメーションと低刺激設定',()=>{
-    expect(css).toContain('animation-timeline:view()');
+    expect(css).toContain('hero-window-float');
+    expect(css).toContain('scene-timer');
+    expect(css).toContain('.motion-pending.motion-visible');
     expect(css).toContain('prefers-reduced-motion:reduce');
     expect(css).toContain('.hero-showcase');
     expect(css).toContain('.benefit-grid');
