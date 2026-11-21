@@ -208,7 +208,7 @@ export const services: ServiceDefinition[] = [
     eyebrow: 'API・外部連携',
     hero: '外部サービス間の登録・取得をAPIでつなぎ、二重入力を減らします。',
     visual: '/portfolio/new-ec.svg',
-    visualAlt: '複数のEC・Webサービスが認証されたAPI連携ハブを通じて安全にデータ同期するイメージ',
+    visualAlt: '商品情報の確認と外部サービス登録を示す公開用サンプル画面',
     problems: ['同じ商品・顧客情報を複数サービスへ入力している', 'CSV出力と取込を人が繰り返している', 'APIを使いたいがOAuth認証やトークン管理が分からない', '自動登録に失敗したとき、原因や対象データを追えない'],
     capabilities: [
       { title: 'API認証', description: 'APIキー、OAuth、アクセストークン更新など、サービス仕様に合わせた認証フローを構築します。' },
@@ -255,7 +255,7 @@ export const services: ServiceDefinition[] = [
     eyebrow: 'PDF・帳票',
     hero: '入力済みデータから帳票やPDFを作成し、保存まで自動化します。',
     visual: '/portfolio/new-pdf.svg',
-    visualAlt: '入力データから複数種類の帳票やPDFを自動生成し、保存・送信する業務フローのイメージ',
+    visualAlt: '帳票選択と請求書PDFのプレビューを示す公開用サンプル画面',
     problems: ['同じ内容を複数の帳票へ何度も転記している', '毎日・毎週、同じ形式のPDFを手作業で作っている', '印刷範囲や改ページの調整に時間がかかる', 'ファイル名や保存フォルダのルールが人によって違う'],
     capabilities: [
       { title: 'テンプレートから自動生成', description: '入力済みデータを指定位置へ反映し、決まった書式の帳票を作ります。' },
