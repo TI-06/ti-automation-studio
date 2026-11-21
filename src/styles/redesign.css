@@ -127,3 +127,9 @@ body .tool-card .tags span{color:#48617a}
  body .section{padding-top:60px;padding-bottom:60px}
 }
 @media(prefers-reduced-motion:reduce){.audience-card{transition:none}}
+
+/* 無料ツールの画面サンプルは機能別の画像を表示 */
+.tool-card-preview{display:block;max-width:100%;width:100%;aspect-ratio:16/8.2;object-fit:cover;object-position:top;border:1px solid #e0e9f2;border-radius:11px;background:#edf4fb;margin:0 0 14px}
+body .tool-card{gap:13px}
+body .tool-card .card-title{margin-top:7px}
+@media (max-width:640px){.tool-card-preview{aspect-ratio:16/9}}

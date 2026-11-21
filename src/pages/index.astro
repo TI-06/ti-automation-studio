@@ -119,6 +119,29 @@ const faqs = [
 
   <section class="section">
     <div class="container">
+      <p class="eyebrow">無料ツール</p>
+      <h2 class="section-title">無料ツールも試せます。</h2>
+      <p class="section-lead">Excel比較やデータ整理など、単発作業で使いやすいものを掲載しています。</p>
+      {featuredTools.length > 0 ? (
+        <div class="card-grid">
+          {featuredTools.map((tool) => (
+            <a class="tool-card" href={`/tools/${tool.slug}`}>
+              {tool.visual && <img class="tool-card-preview" src={tool.visual} alt={tool.visualAlt ?? tool.title} width="1440" height="900" loading="lazy" decoding="async" />}
+              <span class="card-arrow" aria-hidden="true">→</span>
+              <div><h3 class="card-title">{tool.title}</h3><p class="card-copy">{tool.description}</p></div>
+              <div class="tags">{tool.technologies.map((tech) => <span class="tag">{tech}</span>)}</div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state">公開できる状態まで確認したツールから順次追加します。</div>
+      )}
+      <div class="hero-actions"><a class="btn" href="/tools">無料ツールを見る <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
       <p class="eyebrow">よくあるご相談</p>
       <h2 class="section-title">こうした手作業、減らせます。</h2>
       <p class="section-lead">毎月のExcel集計、入力・承認、帳票作成など、手間のかかる作業から相談できます。</p>
@@ -292,28 +315,6 @@ const faqs = [
         ))}
       </div>
       <div class="hero-actions"><a class="btn" href="/solutions">業務自動化ガイドを見る <span aria-hidden="true">→</span></a></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <p class="eyebrow">無料ツール</p>
-      <h2 class="section-title">無料ツールも試せます。</h2>
-      <p class="section-lead">Excel比較やデータ整理など、単発作業で使いやすいものを掲載しています。</p>
-      {featuredTools.length > 0 ? (
-        <div class="card-grid">
-          {featuredTools.map((tool) => (
-            <a class="tool-card" href={`/tools/${tool.slug}`}>
-              <span class="card-arrow" aria-hidden="true">→</span>
-              <div><h3 class="card-title">{tool.title}</h3><p class="card-copy">{tool.description}</p></div>
-              <div class="tags">{tool.technologies.map((tech) => <span class="tag">{tech}</span>)}</div>
-            </a>
-          ))}
-        </div>
-      ) : (
-        <div class="empty-state">公開できる状態まで確認したツールから順次追加します。</div>
-      )}
-      <div class="hero-actions"><a class="btn" href="/tools">無料ツールを見る <span aria-hidden="true">→</span></a></div>
     </div>
   </section>
 
