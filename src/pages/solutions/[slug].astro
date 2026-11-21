@@ -49,7 +49,7 @@ const storyForGuide: Record<string, string> = {
   "business-automation-outsourcing": "development-quote-scope"
 };
 const relatedStory = stories.find((story) => story.slug === storyForGuide[solution.slug]);
-const guideImage = `/guide-images/${solution.slug}.svg`;
+const guideImage = `/eyecatches/guides/${solution.slug}.webp`;
 const pageUrl = Astro.site ? new URL(`/solutions/${solution.slug}/`, Astro.site).toString() : `/solutions/${solution.slug}/`;
 const articleImageUrl = Astro.site ? new URL(guideImage, Astro.site).toString() : guideImage;
 const logoUrl = Astro.site ? new URL('/favicon.svg', Astro.site).toString() : '/favicon.svg';
@@ -89,11 +89,8 @@ const structuredData = [
         <p class="solution-lead">{solution.lead}</p>
         <div class="solution-answer"><span>まず結論</span><p>{solution.answer}</p></div>
         <figure class="solution-guide-visual">
-          <picture>
-            <source media="(max-width: 700px)" srcset={`/guide-images/${solution.slug}-mobile.svg`} type="image/svg+xml" />
-            <img src={guideImage} alt={`${solution.title}の具体的なデータや手順を示した図解`} width="1200" height="710" loading="eager" decoding="async" />
-          </picture>
-          <figcaption>図は説明用に整理したもので、実際の顧客情報や業務データは使用していません。</figcaption>
+          <img src={guideImage} alt={`${solution.title}のイメージ画像`} width="1200" height="675" loading="eager" decoding="async" />
+          <figcaption>記事を紹介するためのイメージ画像です。実際の画面や顧客情報は使用していません。</figcaption>
         </figure>
         {deepDive && <p class="solution-reader-intro">{deepDive.intro}</p>}
         <nav class="solution-toc" aria-label="この記事の目次">

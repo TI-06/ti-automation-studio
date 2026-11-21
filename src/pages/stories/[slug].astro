@@ -49,7 +49,7 @@ const schema=[
           block.type==='bullets'?<ul>{block.items.map(item=><li>{item}</li>)}</ul>:
           block.type==='quote'?<blockquote>{block.text}</blockquote>:
           block.type==='note'?<aside class="story-note"><strong>{block.title}</strong><p>{block.text}</p></aside>:
-          block.type==='figure'?<figure class="story-figure"><img src={block.src} alt={block.alt} width="1200" height="660" loading="lazy" decoding="async"/><figcaption>{block.caption}</figcaption></figure>:
+          block.type==='figure'?<figure class="story-figure"><img src={block.src} alt={block.alt} width="1200" height="675" loading="lazy" decoding="async"/><figcaption>{block.caption}</figcaption></figure>:
           block.type==='table'?<div class="story-table-wrap" role="region" aria-label="記事中の比較表" tabindex="0"><table><thead><tr>{block.columns.map(c=><th scope="col">{c}</th>)}</tr></thead><tbody>{block.rows.map(row=><tr>{row.map(cell=><td>{cell}</td>)}</tr>)}</tbody></table></div>:null
         )}
         <div class="story-end-of-article">
