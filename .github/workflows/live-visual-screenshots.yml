@@ -20,4 +20,14 @@ jobs:
       - run: |
           npm install --no-save playwright@1.56.1
           npx playwright install --with-deps chromium
-      - run: node scripts/live-visual-screenshots.mjs
+      - name: Start local preview
+        run: |
+          (npm run dev -- --host 127.0.0.1 --port 4321 > /tmp/site-preview.log 2>&1) &
+          for i in $(seq 1 40); do
+            if curl -fsS -o /dev/null http://127.0.0.1:4321/; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/site-preview.log
+          exit 1
+      - name: Capture latest branch before and after
+        run: SITE_URL=http://127.0.0.1:4321 node scripts/live-visual-screenshots.mjs

@@ -1,5 +1,5 @@
 import { chromium } from 'playwright';
-const target = 'https://ti-automation-studio.utiltoools.workers.dev/?utm_source=chatgpt.com';
+const target = process.env.SITE_URL ?? 'https://ti-automation-studio.utiltoools.workers.dev/?utm_source=chatgpt.com';
 const browser = await chromium.launch({ headless:true });
 const configurations = [{width:1440,height:900},{width:390,height:844}];
 for (const viewport of configurations) {
@@ -28,6 +28,23 @@ for (const viewport of configurations) {
    await page.waitForTimeout(250);
    const b=await page.screenshot({type:'jpeg',quality:52,fullPage:false});
    console.log('AUDIT_IMAGE_'+viewport.width+'_'+name+'='+b.toString('base64'));
+ }
+ for(const [routeName,route,sel] of [['works','/works','.portfolio-featured-card .portfolio-card-visual'],['tools','/tools','.tool-product-card']]){
+   await page.goto(new URL(route,target).toString(),{waitUntil:'domcontentloaded',timeout:45000});
+   await page.evaluate(()=>document.fonts.ready);
+   const location=page.locator(sel).first();
+   if(await location.count())await location.scrollIntoViewIfNeeded();
+   await page.waitForTimeout(300);
+   const metric=await page.evaluate((selector)=>{
+      const el=document.querySelector(selector);
+      if(!el)return null;
+      const im=el.querySelector('img');
+      const r=el.getBoundingClientRect();
+      return {section:selector,width:r.width,height:r.height,title:document.querySelector('h1')?.textContent?.trim(),image:im?{width:im.getBoundingClientRect().width,height:im.getBoundingClientRect().height,fit:getComputedStyle(im).objectFit}:null};
+   },sel);
+   console.log('AUDIT_ROUTE_METRICS_'+viewport.width+'_'+routeName+' '+JSON.stringify(metric));
+   const b=await page.screenshot({type:'jpeg',quality:52,fullPage:false});
+   console.log('AUDIT_ROUTE_IMAGE_'+viewport.width+'_'+routeName+'='+b.toString('base64'));
  }
  await page.close();
 }
