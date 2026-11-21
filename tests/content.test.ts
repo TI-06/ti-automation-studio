@@ -127,8 +127,8 @@ describe('検索意図別サービスページ', () => {
 
 describe('トップページのヒーローレイアウト', () => {
   it('依頼内容が伝わる2行の見出しにする', () => {
-    expect(homeSource).toContain('<span class="hero-line">Excelやスプレッドシートの手作業を、</span>');
-    expect(homeSource).toContain('<span class="hero-line accent">業務に合う仕組みに変えます。</span>');
+    expect(homeSource).toContain('<span class="hero-line">Excelの手作業を、</span>');
+    expect(homeSource).toContain('<span class="hero-line accent">使いやすい仕組みに。</span>');
     expect(homeSource).not.toContain('業務自動化。');
   });
 
