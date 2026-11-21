@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 import { works } from '../data/works';
 import { publishedTools } from '../data/tools';
 import { solutions } from '../data/solutions';
@@ -24,12 +25,12 @@ const commonRequests = [
 ];
 
 const services = [
-  ['Excel・VBA・スプレッドシート', '転記、集計、入力、ファイル作成など、日常的に繰り返している作業を減らします。', '/services/excel-automation/'],
-  ['GAS・Google Workspace', 'スプレッドシート、Drive、Gmailなどをつなぎ、今あるGoogle環境を業務に合わせて使いやすくします。', '/services/gas-automation/'],
-  ['Python・データ処理', 'CSVやExcelの検証、変換、集計、大量処理を自動化します。', '/services/python-data-processing/'],
-  ['社内Webツール', '入力、一覧、検索、承認など、複数人で使う業務画面を必要な機能に絞って作ります。', '/services'],
-  ['API・外部サービス連携', '外部サービスとの認証、データ取得、登録、更新処理をつなぎます。', '/services/api-integration/'],
-  ['PDF・帳票作成', '入力済みデータから定型帳票やPDFを作成し、保存までまとめて自動化します。', '/services/pdf-document-automation/'],
+  ['Excel・VBA・スプレッドシート', '転記、集計、入力、ファイル作成など、日常的に繰り返している作業を減らします。', '/services/excel-automation/', 'spreadsheet'],
+  ['GAS・Google Workspace', 'スプレッドシート、Drive、Gmailなどをつなぎ、今あるGoogle環境を業務に合わせて使いやすくします。', '/services/gas-automation/', 'workflow'],
+  ['Python・データ処理', 'CSVやExcelの検証、変換、集計、大量処理を自動化します。', '/services/python-data-processing/', 'database'],
+  ['社内Webツール', '入力、一覧、検索、承認など、複数人で使う業務画面を必要な機能に絞って作ります。', '/services', 'monitor'],
+  ['API・外部サービス連携', '外部サービスとの認証、データ取得、登録、更新処理をつなぎます。', '/services/api-integration/', 'link'],
+  ['PDF・帳票作成', '入力済みデータから定型帳票やPDFを作成し、保存までまとめて自動化します。', '/services/pdf-document-automation/', 'document'],
 ];
 
 const priceRanges = [
@@ -94,13 +95,13 @@ const faqs = [
       <div class="audience-heading"><p class="eyebrow">目的から探す</p><h2>必要なものから、お選びください。</h2></div>
       <div class="audience-grid">
         <a class="audience-card audience-card-order" href="/works">
-          <span class="audience-category">システム開発を頼みたい</span>
+          <span class="audience-card-heading"><span class="audience-card-icon" aria-hidden="true"><Icon name="briefcase" size={25} /></span><span class="audience-category">システム開発を頼みたい</span></span>
           <strong>業務に合うシステムを作る</strong>
           <p>Excelの修正からWebシステムまで、開発した事例や対応内容を紹介しています。</p>
           <span class="audience-link">開発事例を見る <span aria-hidden="true">→</span></span>
         </a>
         <a class="audience-card audience-card-tool" href="/tools">
-          <span class="audience-category">無料ツールを使いたい</span>
+          <span class="audience-card-heading"><span class="audience-card-icon" aria-hidden="true"><Icon name="tools" size={25} /></span><span class="audience-category">無料ツールを使いたい</span></span>
           <strong>今すぐ使えるツールを探す</strong>
           <p>Excelの比較、CSVの整理、集計結果の見える化などをブラウザで試せます。</p>
           <span class="audience-link">無料ツールを見る <span aria-hidden="true">→</span></span>
@@ -198,9 +199,14 @@ const faqs = [
       <h2 class="section-title">今の業務に合う方法を選びます。</h2>
       <p class="section-lead">Excelで十分な業務はそのまま活かし、複数人で使うならWeb化するなど、用途に合わせて構成を決めます。</p>
       <div class="service-grid">
-        {services.map(([title, copy, href]) => (
+        {services.map(([title, copy, href, icon]) => (
           <a class="service service-linked" href={href}>
-            <div><h3>{title}</h3><p>{copy}</p><span class="service-inline-link">詳しく見る →</span></div>
+            <div>
+              <span class="service-feature-icon" aria-hidden="true"><Icon name={icon} size={23}/></span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+              <span class="service-inline-link">詳しく見る →</span>
+            </div>
           </a>
         ))}
       </div>

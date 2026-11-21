@@ -171,3 +171,18 @@ body .tool-workspace,body .tool-product-preview{
 body .tool-workspace{color:#eaf1fa}
 body .tool-workspace h2,body .tool-workspace h3,body .tool-workspace label{color:#f1f5fb}
 body .tool-product-preview{color:#eaf1fa}
+
+/* 主要リンクのみ軽量な線画アイコンを添える。画像ファイルや追加JSは不要 */
+.audience-card-heading {display:flex;align-items:center;gap:12px;min-height:48px}
+.audience-card-icon {display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border-radius:12px;background:#e9f2ff;color:#235eaa}
+.audience-card-tool .audience-card-icon {background:#e4f4ee;color:#207762}
+.audience-card-heading .audience-category {font-size:.87rem}
+.service-feature-icon {display:grid;place-items:center;width:45px;height:45px;margin-bottom:16px;border:1px solid #dae6f4;border-radius:12px;background:#edf4fc;color:#275f9d}
+body .service-linked:focus-visible,body .audience-card:focus-visible {outline:3px solid #2563b8;outline-offset:3px}
+@media (max-width:640px) {
+ .audience-card-heading {gap:10px}
+ .audience-card-icon {width:42px;height:42px;flex-basis:42px}
+ .service-feature-icon {width:39px;height:39px;margin-bottom:10px}
+ /* スマホでは上段のボタンを2つに絞り、事例一覧は直下のカードから開ける */
+ body .hero .hero-actions a[href="/works"] {display:none}
+}
