@@ -9,6 +9,16 @@ const featuredWorks = featuredSlugs
   .map((slug) => works.find((work) => work.slug === slug))
   .filter((work): work is (typeof works)[number] => Boolean(work));
 const otherWorks = works.filter((work) => !featuredSlugs.includes(work.slug));
+const shortWorkTitles: Record<string,string> = {
+  'workflow-report-system':'請求・経費精算システム',
+  'construction-site-operations':'建設現場の工程・安全管理',
+  'learner-progress-management':'受講者・講習管理システム',
+  'ec-api-integration':'商品データ・API連携',
+  'inventory-product-tool':'商品・在庫管理',
+  'excel-business-application':'Excel業務アプリ',
+  'pdf-document-automation':'帳票・PDF自動作成',
+  'bulk-data-processing':'CSV・大量データ処理',
+};
 const workCategory = (slug: string): string => {
   if (['workflow-report-system', 'construction-site-operations', 'learner-progress-management', 'inventory-product-tool'].includes(slug)) return 'business';
   if (['excel-business-application', 'bulk-data-processing'].includes(slug)) return 'data';
@@ -94,7 +104,7 @@ const itemList = {
             </div>
             <div class="portfolio-card-body">
               <div class="portfolio-card-meta"><span>事例 {String(index + 1).padStart(2, '0')}</span><span>{work.category}</span></div>
-              <h2 class="portfolio-card-title">{work.title}</h2>
+              <h2 class="portfolio-card-title">{shortWorkTitles[work.slug] ?? work.title}</h2>
               <p class="portfolio-card-copy">{work.summary}</p>
               <div class="work-card-insights portfolio-card-insights">
                 <div class="work-card-insight"><span>課題</span><p>{work.problem}</p></div>
@@ -130,7 +140,7 @@ const itemList = {
             </div>
             <div class="portfolio-card-body">
               <div class="portfolio-card-meta"><span>事例 {String(index + 4).padStart(2, '0')}</span><span>{work.category}</span></div>
-              <h2 class="portfolio-card-title">{work.title}</h2>
+              <h2 class="portfolio-card-title">{shortWorkTitles[work.slug] ?? work.title}</h2>
               <p class="portfolio-card-copy">{work.summary}</p>
               <div class="portfolio-card-footer">
                 <div class="tags">{work.technologies.slice(0, 4).map((tech) => <span class="tag">{tech}</span>)}</div>

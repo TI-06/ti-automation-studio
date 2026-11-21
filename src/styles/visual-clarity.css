@@ -1,0 +1,108 @@
+/* 文字の読みやすさと画像の切り抜きを改善。旧CSSは残し、必要な箇所だけ調整する。 */
+body :is(h1, h2, h3, h4) {line-break:strict;word-break:normal;overflow-wrap:normal;}
+body .hero-line {display:block;}
+body .hero h1 {
+  max-width:680px;
+  font-size:clamp(2.25rem,3.25vw,3.1rem);
+  font-weight:750;
+  line-height:1.32;
+  letter-spacing:-.04em;
+  text-wrap:pretty;
+}
+body .section-title {
+  font-size:clamp(1.65rem,2.5vw,2.5rem);
+  line-height:1.4;
+  max-width:920px;
+  letter-spacing:-.032em;
+  text-wrap:pretty;
+}
+body .about-panel .section-title,
+body .faq-home .section-title,
+body .creator-intro .section-title {font-size:clamp(1.65rem,2.15vw,2.1rem);}
+body .hero-copy,body .section-lead,body .card-copy {color:#465d77;}
+body .work-card-insight p,body .about-body p,body .case-hero-side strong,
+body .detail-aside-card strong,body .detail-lead,body .field label,
+body .portfolio-card-meta,body .portfolio-card-copy,
+body .portfolio-card-footer,body .portfolio-note,
+body .work-card-category {color:#405671 !important;}
+body .work-card-insight p{color:#4f6279;line-height:1.8;}
+body .tag{background:#f3f7fc;color:#3e5878;border-color:#dbe4ef;}
+body .home-work-card .card-title {font-size:clamp(1.25rem,1.6vw,1.55rem);line-height:1.5;}
+body .portfolio-card-title{font-size:clamp(1.18rem,1.65vw,1.65rem);line-height:1.48;letter-spacing:-.025em;}
+body .card-title,body .portfolio-card-title,body .service-index-card h2 {text-wrap:pretty;word-break:normal;line-break:strict;}
+/* 元画像はすべて1440×900。width/height属性に引っ張られないよう自動で高さを決める。 */
+body .tool-card {justify-content:flex-start;}
+body .tool-card-preview {
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  min-height:0;
+  aspect-ratio:16/10;
+  object-fit:contain;
+  object-position:center;
+  flex:0 0 auto;
+  background:#eff5fb;
+  border-radius:11px;
+}
+body .tool-card .tags{margin-top:auto;padding-top:15px;}
+body .tool-card .card-arrow {position:static;order:3;align-self:flex-end;margin-top:6px;font-size:1.15rem;}
+body .home-work-visual {
+  height:auto;
+  aspect-ratio:16/10;
+  background:#eff5fa;
+}
+body .home-work-visual img{width:100%;height:100%;object-fit:contain;object-position:center;}
+body .portfolio-featured-card .portfolio-card-visual,
+body .portfolio-featured-card:first-child .portfolio-card-visual,
+body .portfolio-case-card .portfolio-card-visual,
+body .portfolio-case-card:last-child:nth-child(odd) .portfolio-card-visual,
+body .portfolio-tool-card .portfolio-card-visual {
+  aspect-ratio:16/10;
+  min-height:0;
+  background:#eef4fb;
+}
+body .portfolio-featured-card .portfolio-card-visual {align-self:center;}
+body .portfolio-card-visual img,
+body .case-visual-frame img,
+body .recent-case-note>img{
+  width:100%;
+  object-fit:contain;
+  object-position:center;
+}
+body .portfolio-card-visual img {height:100%;}
+body .portfolio-featured-card:hover .portfolio-card-visual img,
+body .portfolio-case-card:hover .portfolio-card-visual img,
+body .portfolio-tool-card:hover .portfolio-card-visual img{transform:none;}
+body .case-visual-frame img{height:auto;aspect-ratio:16/10;}
+body .recent-case-note>img{height:auto;aspect-ratio:16/10;}
+body .portfolio-tool-card{background:#fff;border-color:#dce5f0;}
+body .portfolio-tool-card .portfolio-card-body{background:#fff;}
+body .portfolio-image-badge{background:#fff;color:#315a86;border-color:#dce5ee;}
+body .tools-hero-meta span {color:#526981;background:#f5f8fc;}
+body .tools-purpose-nav{background:#f7fafe;}
+body .tools-purpose-grid a{background:#fff;border-color:#d9e5f3;border-radius:9px;}
+body .tools-purpose-grid span{color:#263f5d;}
+body .tools-purpose-grid small{color:#536981;}
+body .tools-purpose-grid a:hover{background:#edf5ff;border-color:#a8c6ea;}
+/* 操作画面内部で使う濃色デザインは維持する。 */
+body .tool-product-preview .preview-top strong{color:#e5edf6;}
+body .tool-product-preview .preview-flow{color:#cad6e5;}
+body .tool-product-preview .preview-row{color:#dbe7f4;}
+@media (min-width:861px) {
+ body .hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);}
+}
+@media (max-width:860px){
+ body .hero h1{max-width:100%;font-size:clamp(2.05rem,5.8vw,2.9rem);}
+ body .portfolio-featured-card .portfolio-card-visual,
+ body .portfolio-case-card .portfolio-card-visual,
+ body .portfolio-tool-card .portfolio-card-visual{aspect-ratio:16/10;}
+}
+@media (max-width:560px){
+ body .hero h1{font-size:clamp(1.75rem,7.65vw,2.1rem);line-height:1.34;}
+ body .hero-line{display:block;}
+ body .section-title{font-size:clamp(1.58rem,6.6vw,1.95rem);line-height:1.43;}
+ body .tool-card-preview{aspect-ratio:16/10;height:auto;object-fit:contain;}
+ body .home-work-card .card-title{font-size:1.23rem;}
+ body .portfolio-card-title{font-size:1.25rem;}
+}

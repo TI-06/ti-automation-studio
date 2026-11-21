@@ -104,6 +104,22 @@ try {
       if (dimensions.overflow > 3) issues.push(`${name}@${width}: document overflow ${dimensions.overflow}px; ${JSON.stringify(dimensions.offenders)}`);
 
       if (name === 'home') {
+        const imageHealth = await page.evaluate(() =>
+          [...document.querySelectorAll('.tool-card-preview, .home-work-visual img')]
+            .map(el => {
+              const rect = el.getBoundingClientRect();
+              return { src:el.getAttribute('src'), width:rect.width, height:rect.height, fit:getComputedStyle(el).objectFit };
+            })
+        );
+        for (const img of imageHealth) {
+          if (img.fit !== 'contain') issues.push(`home@${width}: image is cropped: ${img.src} fit=${img.fit}`);
+          if (img.height > img.width * .8) issues.push(`home@${width}: image too tall: ${img.src} ${Math.round(img.width)}x${Math.round(img.height)}`);
+        }
+        const headlineLines = await page.locator('.hero h1').evaluate(el => {
+          const style=getComputedStyle(el);
+          return el.getBoundingClientRect().height / parseFloat(style.lineHeight);
+        });
+        if (headlineLines > 3.2) issues.push(`home@${width}: heading wraps to ${headlineLines.toFixed(1)} lines`);
         try {
           const phases = await page.locator('.process-phase-card').count();
           const steps = await page.locator('.process-phase-steps li').count();

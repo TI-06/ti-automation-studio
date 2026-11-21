@@ -14,6 +14,12 @@ const featuredSolutions = ['excel', 'gas', 'python', 'api', 'automation']
   .map((cluster) => solutions.find((solution) => solution.cluster === cluster))
   .filter((solution): solution is (typeof solutions)[number] => Boolean(solution));
 const featuredTools = publishedTools.slice(0, 4);
+const shortWorkTitles: Record<string,string> = {
+  'workflow-report-system':'請求・経費精算システム',
+  'construction-site-operations':'建設現場の工程・安全管理',
+  'learner-progress-management':'受講者・講習管理システム',
+  'ec-api-integration':'商品データ・API連携',
+};
 
 const commonRequests = [
   ['毎月、同じ転記や集計をしている', '複数のExcel・スプレッドシート・CSVを開いて、同じ手順でまとめている作業。'],
@@ -72,7 +78,7 @@ const faqs = [
     <div class="container hero-grid reveal">
       <div>
         <p class="eyebrow">業務自動化・社内ツール開発</p>
-        <h1><span class="hero-line">Excelやスプレッドシートの手作業を、</span><span class="hero-line accent">業務に合う仕組みに変えます。</span></h1>
+        <h1><span class="hero-line">Excelの手作業を、</span><span class="hero-line accent">使いやすい仕組みに。</span></h1>
         <p class="hero-copy">転記・集計・帳票作成・データ加工・複数人での管理など、今の業務で時間がかかっている部分を確認し、Excel・GAS・Python・Webを使い分けて改善します。既存ファイルの修正から新しい業務ツールの開発まで対応しています。</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="/contact">まずは無料相談 <span aria-hidden="true">→</span></a>
@@ -173,7 +179,7 @@ const faqs = [
             <span class="card-arrow" aria-hidden="true">→</span>
             <div>
               <span class="card-kicker">{work.category}</span>
-              <h3 class="card-title">{work.title}</h3>
+              <h3 class="card-title">{shortWorkTitles[work.slug] ?? work.title}</h3>
               <p class="card-copy">{work.summary}</p>
             </div>
             <div class="tags">{work.technologies.slice(0, 4).map((tech) => <span class="tag">{tech}</span>)}</div>
@@ -237,7 +243,7 @@ const faqs = [
   <section id="process" class="section process-section">
     <div class="container">
       <p class="eyebrow">ご相談から納品まで</p>
-      <h2 class="section-title">仕様書がなくても、今の作業を確認するところから進められます。</h2>
+      <h2 class="section-title">仕様書がなくても、相談できます。</h2>
       <p class="process-lead">最初から全部を決め切るのではなく、実際の業務と確認用の画面を見ながら進めます。</p>
       <ol class="process-phase-grid" aria-label="ご相談から納品までの6工程">
         {processPhases.map((phase) => (
@@ -279,7 +285,7 @@ const faqs = [
     <div class="container creator-intro-grid">
       <div>
         <p class="eyebrow">制作者について</p>
-        <h2 class="section-title">30代の現役SEが、相談から開発まで直接対応しています。</h2>
+        <h2 class="section-title">相談から開発まで、直接対応します。</h2>
       </div>
       <div class="creator-intro-copy">
         <p>本業では業務システムの開発・改修に約10年携わっています。個人でも、Excel・GAS・Python・Webを使った業務改善や社内ツールの開発を続けています。</p>
