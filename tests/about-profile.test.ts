@@ -11,13 +11,13 @@ describe('制作者プロフィール導線', () => {
     expect(homeSource).toContain('制作者について');
     expect(homeSource).toContain('href="/about"');
     expect(homeSource).toContain('現役SE');
-    expect(homeSource).toContain('約10年');
-    expect(homeSource).toContain('約100件');
+    expect(homeSource).toContain('ココナラのプロフィールを見る');
+    expect(homeSource).toContain('現役SEが直接お話を伺います。');
   });
 
   it('トップで本業経験と個別開発の両方が伝わる', () => {
-    expect(homeSource).toContain('本業');
-    expect(homeSource).toContain('個人でも');
+    expect(homeSource).toContain('業務システムの開発・改修');
+    expect(homeSource).toContain('現在の業務に合わせて');
   });
 
   it('メインナビから制作者ページへ移動できる', () => {
@@ -35,6 +35,7 @@ describe('制作者についてページ', () => {
     expect(aboutSource).toContain('Python・データ処理');
     expect(aboutSource).toContain('API・外部サービス連携');
     expect(aboutSource).toContain('得意なこと');
+    expect(aboutSource).toContain('ココナラで200件以上');
   });
 
   it('実際に受けている業務を説明する', () => {

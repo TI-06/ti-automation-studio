@@ -4,7 +4,7 @@ const read=(path:string)=>readFileSync(new URL('../'+path,import.meta.url),'utf8
 describe('日本語の文字組みと画面画像',()=>{
  it('トップの見出しは短い二つの文節で構成する',()=>{
    const home=read('src/pages/index.astro');
-   expect(home).toContain('Excelの手作業を、');
+   expect(home).toContain('毎日の手作業を、');
    expect(home).toContain('使いやすい仕組みに。');
    expect(home).toContain('shortWorkTitles');
  });
