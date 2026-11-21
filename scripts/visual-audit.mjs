@@ -33,6 +33,11 @@ const PATHS = [
   ['guide-api-operations', '/solutions/api-business-automation/'],
   ['guide-workflow', '/solutions/manual-work-automation/'],
   ['guide-outsourcing', '/solutions/business-automation-outsourcing/'],
+  ['reading', '/stories/'],
+  ['story-invoice', '/stories/invoice-after-approval/'],
+  ['story-phone', '/stories/mobile-business-forms/'],
+  ['story-cost', '/stories/development-quote-scope/'],
+  ['story-security', '/stories/login-is-not-access-control/'],
   ['tools', '/tools'],
   ['excel-diff', '/tools/excel-diff'],
   ['data-cleaner', '/tools/data-cleaner'],
@@ -163,6 +168,36 @@ try {
           if(preview.fit!=='contain'||preview.ratio>.8)
             issues.push(`tools@${width}: image cropped or stretched: ${JSON.stringify(preview)}`);
         }
+      }
+      if (name.startsWith('story-')) {
+        const figures = await page.locator('.story-figure img').evaluateAll(imgs => imgs.map(img => {
+          const r=img.getBoundingClientRect(),s=getComputedStyle(img);
+          return { naturalWidth:img.naturalWidth,naturalHeight:img.naturalHeight,ratio:r.width ? r.height/r.width : 0,fit:s.objectFit };
+        }));
+        if (!figures.length) issues.push(`story@${width}: missing diagram`);
+        for (const img of figures) {
+          if (img.naturalWidth < 100 || img.fit !== 'contain' || img.ratio > .8) {
+            issues.push(`story@${width}: bad figure layout ${JSON.stringify(img)}`);
+          }
+        }
+        const h1 = await page.locator('.story-article-header h1').count();
+        if (!h1) issues.push(`story@${width}: missing title`);
+      }
+      if (name === 'reading') {
+        const tiles = await page.locator('.story-tile').count();
+        if (tiles !== 16) issues.push(`reading@${width}: expected 16 cards (featured + 13), got ${tiles}`);
+        const overlappingFeaturedCards=await page.locator('.stories-featured-grid .story-tile').evaluateAll(cards =>
+          cards.filter(card => {
+            const picture=card.querySelector('.story-tile-image');
+            const body=card.querySelector('.story-tile-body');
+            if (!picture || !body) return true;
+            const a=picture.getBoundingClientRect(),b=body.getBoundingClientRect();
+            const overlapX=a.right > b.left+5 && b.right > a.left+5;
+            const overlapY=a.bottom > b.top+5 && b.bottom > a.top+5;
+            return overlapX && overlapY;
+          }).length
+        );
+        if (overlappingFeaturedCards) issues.push(`reading@${width}: image overlaps article title in ${overlappingFeaturedCards} cards`);
       }
       if (name === 'services') {
         const count = await page.locator('.service-index-card').count();

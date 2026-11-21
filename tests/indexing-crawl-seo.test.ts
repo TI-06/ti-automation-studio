@@ -52,11 +52,11 @@ describe('インデックス・クロール改善', () => {
     expect(layout).toContain("logo: resolveAssetUrl('/favicon.svg')");
   });
 
-  it('トップから5テーマのガイドへ直接リンクする', () => {
-    for (const cluster of ['excel', 'gas', 'python', 'api', 'automation']) {
-      expect(home).toContain(`'${cluster}'`);
-    }
-    expect(home).toContain('href={`/solutions/${solution.slug}/`}');
+  it('トップから読みものと技術ガイドの両方へ進める', () => {
+    expect(home).toContain('href="/stories/"');
+    expect(home).toContain('href="/solutions/"');
+    expect(home).toContain('featuredStories');
+    expect(solutionIndex).toContain('solutionClusters');
   });
 
   it('サービス一覧に技術選定の説明を追加してハブページを強化する', () => {

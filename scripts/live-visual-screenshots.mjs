@@ -54,7 +54,7 @@ for (const viewport of configurations) {
    writeFileSync('premium-design-preview/'+viewport.width+'-'+name+'.jpg',b);
    console.log('AUDIT_IMAGE_'+viewport.width+'_'+name+'='+b.toString('base64'));
  }
- for(const [routeName,route,sel] of [['works','/works','.portfolio-featured-card .portfolio-card-visual'],['tools','/tools','.tool-product-card'],['services','/services','.service-index-card'],['about','/about','.about-identity-inline']]){
+ for(const [routeName,route,sel] of [['works','/works','.portfolio-featured-card .portfolio-card-visual'],['tools','/tools','.tool-product-card'],['services','/services','.service-index-card'],['about','/about','.about-identity-inline'],['reading','/stories/','.stories-featured-grid'],['story-invoice','/stories/invoice-after-approval/','.story-figure'],['story-phone','/stories/mobile-business-forms/','.story-figure']]){
    await page.goto(new URL(route,target).toString(),{waitUntil:'domcontentloaded',timeout:45000});
    await page.evaluate(()=>document.fonts.ready);
    await page.evaluate(() => document.querySelectorAll('astro-dev-toolbar').forEach(el=>el.remove()));

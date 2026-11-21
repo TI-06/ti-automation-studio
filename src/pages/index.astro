@@ -4,6 +4,9 @@ import Icon from '../components/Icon.astro';
 import { works } from '../data/works';
 import { publishedTools } from '../data/tools';
 import { solutions } from '../data/solutions';
+import { stories } from '../data/stories';
+import StoryCard from '../components/StoryCard.astro';
+import '../styles/stories.css';
 import '../styles/portfolio.css';
 
 const featuredWorkSlugs = ['workflow-report-system', 'construction-site-operations', 'learner-progress-management', 'ec-api-integration'];
@@ -16,9 +19,7 @@ const heroShowcases = [
 const featuredWorks = featuredWorkSlugs
   .map((slug) => works.find((work) => work.slug === slug))
   .filter((work): work is (typeof works)[number] => Boolean(work));
-const featuredSolutions = ['excel', 'gas', 'python', 'api', 'automation']
-  .map((cluster) => solutions.find((solution) => solution.cluster === cluster))
-  .filter((solution): solution is (typeof solutions)[number] => Boolean(solution));
+const featuredStories = [stories[0], stories[4], stories[8]].filter((story): story is (typeof stories)[number] => Boolean(story));
 const featuredTools = publishedTools.slice(0, 4);
 const shortToolTitles: Record<string,string> = {
   'excel-diff':'Excelの変更箇所を比較',
@@ -352,19 +353,16 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section home-stories">
     <div class="container">
-      <p class="eyebrow">業務自動化ガイド</p>
-      <h2 class="section-title">自動化の方法を、業務ごとに解説。</h2>
-      <div class="card-grid">
-        {featuredSolutions.map((solution) => (
-          <a class="work-card" href={`/solutions/${solution.slug}/`}>
-            <span class="card-arrow" aria-hidden="true">→</span>
-            <div><h3 class="card-title">{solution.title}</h3><p class="card-copy">{solution.description}</p></div>
-          </a>
-        ))}
+      <p class="eyebrow">読みもの</p>
+      <h2 class="section-title">仕事と道具の話、いろいろ。</h2>
+      <p class="section-lead">開発現場で考えたことから、Excel・CSVの困りごと、使いやすい画面の工夫まで。ちょっとした時間に読める記事を集めました。</p>
+      <div class="stories-card-grid">{featuredStories.map((story) => <StoryCard story={story}/>)}</div>
+      <div class="stories-home-actions">
+        <a class="stories-link-button" href="/stories/">読みものをもっと見る <span aria-hidden="true">↗</span></a>
+        <a class="stories-link-button" href="/solutions/">Excel・GASなどの技術ガイド <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="hero-actions"><a class="btn" href="/solutions">業務自動化ガイドを見る <span aria-hidden="true">→</span></a></div>
     </div>
   </section>
 

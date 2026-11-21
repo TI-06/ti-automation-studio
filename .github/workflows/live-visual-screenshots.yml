@@ -6,6 +6,7 @@ on:
       - 'redesign/20261121-conversion-motion'
       - 'fix/20261121-visible-motion'
       - 'design/20261121-premium-editorial'
+      - 'content/20261121-editorial-stories'
     paths:
       - 'scripts/live-visual-screenshots.mjs'
       - '.github/workflows/live-visual-screenshots.yml'
@@ -16,6 +17,10 @@ on:
       - 'src/styles/growth-motion.css'
       - 'src/styles/premium-theme.css'
       - 'src/pages/about.astro'
+      - 'src/pages/stories/**'
+      - 'src/data/stories.ts'
+      - 'src/styles/stories.css'
+      - 'public/story-images/**'
       - 'src/data/services.ts'
       - 'scripts/live-visual-screenshots.mjs'
   workflow_dispatch:
