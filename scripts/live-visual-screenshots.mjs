@@ -1,4 +1,6 @@
 import { chromium } from 'playwright';
+import { mkdirSync, writeFileSync } from 'node:fs';
+mkdirSync('premium-design-preview', { recursive: true });
 const target = process.env.SITE_URL ?? 'https://ti-automation-studio.utiltoools.workers.dev/?utm_source=chatgpt.com';
 const browser = await chromium.launch({ headless:true });
 const configurations = [{width:1440,height:900},{width:390,height:844}];
@@ -45,8 +47,10 @@ for (const viewport of configurations) {
  for(const [name,selector] of shots){
    if(selector && await page.locator(selector).count()===0)continue;
    if(selector)await page.locator(selector).first().scrollIntoViewIfNeeded();
-   await page.waitForTimeout(250);
+   else await page.evaluate(() => window.scrollTo({top:0,behavior:'instant'}));
+   await page.waitForTimeout(850);
    const b=await page.screenshot({type:'jpeg',quality:52,fullPage:false});
+   writeFileSync('premium-design-preview/'+viewport.width+'-'+name+'.jpg',b);
    console.log('AUDIT_IMAGE_'+viewport.width+'_'+name+'='+b.toString('base64'));
  }
  for(const [routeName,route,sel] of [['works','/works','.portfolio-featured-card .portfolio-card-visual'],['tools','/tools','.tool-product-card'],['services','/services','.service-index-card'],['about','/about','.about-identity-inline']]){
@@ -64,6 +68,7 @@ for (const viewport of configurations) {
    },sel);
    console.log('AUDIT_ROUTE_METRICS_'+viewport.width+'_'+routeName+' '+JSON.stringify(metric));
    const b=await page.screenshot({type:'jpeg',quality:52,fullPage:false});
+   writeFileSync('premium-design-preview/'+viewport.width+'-'+routeName+'.jpg',b);
    console.log('AUDIT_ROUTE_IMAGE_'+viewport.width+'_'+routeName+'='+b.toString('base64'));
  }
  await page.close();
