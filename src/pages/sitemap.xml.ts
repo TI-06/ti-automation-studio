@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { services } from '../data/services';
 import { works } from '../data/works';
 import { solutions } from '../data/solutions';
+import { stories } from '../data/stories';
 import { publishedTools } from '../data/tools';
 import { coreCanonicalPaths } from '../lib/canonical-core';
 
@@ -31,6 +32,8 @@ const collectPaths = () => {
     ...services.map((service) => `/services/${service.slug}/`),
     ...works.map((work) => `/works/${work.slug}`),
     ...solutions.map((solution) => `/solutions/${solution.slug}/`),
+    '/stories/',
+    ...stories.map((story) => `/stories/${story.slug}/`),
     ...publishedTools.map((tool) => tool.href),
   ]);
 

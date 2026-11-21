@@ -23,15 +23,15 @@ const structuredData = {
 };
 ---
 <BaseLayout
-  title="業務自動化のヒント｜Excel・VBA・GAS・Python・APIの実務解説"
+  title="Excel・GAS・Pythonの技術ガイド｜業務自動化の方法と費用"
   description="Excel・VBA・GAS・Python・APIを使った業務自動化を、転記、集計、PDF、メール、大量データ、外注費用など検索目的ごとに20本の実務ガイドで解説します。"
   structuredData={structuredData}
 >
   <section class="service-hero">
     <div class="container reveal">
       <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">トップ</a><span>／</span><span>業務自動化のヒント</span></nav>
-      <p class="eyebrow">業務自動化ガイド</p>
-      <h1 class="section-title">業務自動化ガイド</h1>
+      <p class="eyebrow">技術ガイド</p>
+      <h1 class="section-title">技術別の業務自動化ガイド</h1>
       <p class="section-lead">「この作業はどう自動化する？」「どの方法を選べばいい？」を、Excel・VBA・GAS・Python・APIなどの実務目線で整理します。20本のガイドを5つのテーマに分け、方法だけでなく、向いているケース、費用の考え方、失敗しやすいポイントまでまとめています。</p>
       <nav class="cluster-nav" aria-label="ガイドのテーマ">
         {solutionClusters.map((cluster) => <a href={`#cluster-${cluster.key}`}>{cluster.label}</a>)}
@@ -67,6 +67,10 @@ const structuredData = {
   })}
 
   <section class="section">
+    <div class="container"><div class="solution-guide" style="margin-bottom:26px">
+      <div><p class="eyebrow">気軽に読みたい方へ</p><h2>現場の話や失敗の話もあります。</h2></div>
+      <div><p>技術や手順だけでなく、実際の業務で困りやすいことや、道具の選び方を紹介する読みものも用意しました。</p><div class="hero-actions"><a class="btn" href="/stories/">読みものを見る →</a></div></div>
+    </div></div>
     <div class="container solution-guide">
       <div>
         <p class="eyebrow">方法が決まっていない方へ</p>
