@@ -219,7 +219,7 @@
   border-color: var(--border-strong);
 }
 .portfolio-case-card .portfolio-card-visual {
-  aspect-ratio: 16 / 6.6;
+  aspect-ratio: 16 / 9;
   min-height: 0;
 }
 .portfolio-case-card .portfolio-card-visual img {
@@ -302,8 +302,8 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
 }
 .case-visual-frame figcaption {
   padding: 11px 16px;
@@ -348,7 +348,7 @@
   overflow: hidden;
   border-bottom: 1px solid var(--border);
   background: #090b0e;
-  aspect-ratio: 16 / 7;
+  aspect-ratio: 16 / 9;
 }
 .home-work-visual img {
   display: block;
@@ -390,7 +390,7 @@
     aspect-ratio: 16 / 7.4;
   }
   .portfolio-case-card .portfolio-card-visual {
-    aspect-ratio: 16 / 7;
+    aspect-ratio: 16 / 9;
   }
   .portfolio-case-card:last-child:nth-child(odd) {
     grid-column: auto;
@@ -398,7 +398,7 @@
   }
   .portfolio-case-card:last-child:nth-child(odd) .portfolio-card-visual {
     min-height: 0;
-    aspect-ratio: 16 / 7;
+    aspect-ratio: 16 / 9;
   }
   .portfolio-tool-card {
     grid-template-columns: 1fr;
@@ -509,3 +509,8 @@
   .portfolio-featured-card:first-child { grid-column: auto; grid-template-columns: 1fr; }
   .portfolio-featured-card:not(:first-child) .portfolio-card-body { padding: 23px 19px; }
 }
+
+/* 開発事例の画面をトリミングしない。無料ツールの画像指定は変更しない。 */
+.portfolio-featured-card .portfolio-card-visual,.portfolio-case-card .portfolio-card-visual,.case-visual-frame,.home-work-visual { background: #f5f7f3; }
+.portfolio-featured-card .portfolio-card-visual img,.portfolio-case-card .portfolio-card-visual img,.case-visual-frame img,.home-work-visual img { object-fit: contain; object-position: center; }
+.portfolio-featured-card:hover .portfolio-card-visual img,.portfolio-case-card:hover .portfolio-card-visual img { transform: none; }

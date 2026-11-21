@@ -14,7 +14,7 @@ describe('visual portfolio', () => {
     expect(works.length).toBeGreaterThanOrEqual(8);
     expect(new Set(works.map((work) => work.slug)).size).toBe(works.length);
     for (const work of works) {
-      expect(work.visual).toMatch(/^\/eyecatches\/works\/[a-z0-9-]+\.webp$/);
+      expect(work.visual).toMatch(/^\/eyecatches\/works-v2\/[a-z0-9-]+\.webp$/);
       expect(work.visualAlt.length).toBeGreaterThan(10);
       expect(work.visualCaption).toContain('公開用');
       expect(existsSync(new URL(`../public${work.visual}`, import.meta.url)), work.visual).toBe(true);
@@ -54,9 +54,9 @@ describe('visual portfolio', () => {
 
   it('一覧では画像より説明領域を広くし、画像ギャラリー化を防ぐ', () => {
     expect(portfolioCss).toContain('grid-template-columns: minmax(300px, .78fr) minmax(0, 1.22fr)');
-    expect(portfolioCss).toContain('aspect-ratio: 16 / 6.6');
+    expect(portfolioCss).toContain('aspect-ratio: 16 / 9');
     expect(portfolioCss).toContain('grid-template-columns: minmax(190px,.7fr) minmax(0,1.3fr)');
-    expect(portfolioCss).toContain('aspect-ratio: 16 / 7');
+    expect(portfolioCss).toContain('object-fit: contain');
   });
 
   it('ポートフォリオはPC・タブレット・スマホのレスポンシブ定義を持つ', () => {
