@@ -6,6 +6,10 @@ on:
     paths:
       - 'scripts/live-visual-screenshots.mjs'
       - '.github/workflows/live-visual-screenshots.yml'
+      - 'src/pages/index.astro'
+      - 'src/pages/works/index.astro'
+      - 'src/pages/tools/index.astro'
+      - 'src/styles/visual-clarity.css'
   workflow_dispatch:
 jobs:
   capture:
