@@ -11,7 +11,7 @@ describe('制作者プロフィール導線', () => {
     expect(homeSource).toContain('制作者について');
     expect(homeSource).toContain('href="/about"');
     expect(homeSource).toContain('現役SE');
-    expect(homeSource).toContain('ココナラのプロフィールを見る');
+    expect(homeSource).toContain('ココナラの販売実績200件以上を確認');
     expect(homeSource).toContain('現役SEが直接お話を伺います。');
   });
 
