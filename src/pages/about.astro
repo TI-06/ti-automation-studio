@@ -1,146 +1,164 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import '../styles/about-rework.css';
+import { works } from '../data/works';
+import '../styles/about-editorial.css';
 
 const personStructuredData = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'TI AUTOMATION STUDIO 制作者',
+  name: 'たく０６',
   jobTitle: 'システムエンジニア',
-  alternateName: 'たく０６',
+  worksFor: { '@type': 'Organization', name: 'TI AUTOMATION STUDIO' },
   sameAs: ['https://coconala.com/users/5379632'],
-  description: '現役SEとして約10年、本業で業務システム開発・改修に携わりながら、Excel・GAS・Python・Web・APIを使った業務改善・自動化にも対応しています。',
-  knowsAbout: ['業務自動化', 'Excel', 'VBA', 'Google Apps Script', 'Python', 'Webシステム', 'API連携', 'AI活用'],
+  description: '現役のシステムエンジニアとして約10年、Excel・VBA・GAS・Python・Webを使った業務改善とシステム開発に携わっています。',
+  knowsAbout: ['業務自動化', 'Excel', 'VBA', 'Google Apps Script', 'Python', '社内Webシステム', 'API連携'],
   url: Astro.site ? new URL('/about', Astro.site).toString() : Astro.url.toString(),
 };
 
+const caseSlugs = ['workflow-report-system', 'inventory-product-tool', 'construction-site-operations'];
+const selectedWorks = caseSlugs.flatMap((slug) => {
+  const work = works.find((item) => item.slug === slug);
+  return work ? [work] : [];
+});
 const capabilities = [
-  ['01', 'Excel・VBA', '転記、集計、入力支援、帳票作成、既存マクロの修正など。使い慣れたファイルを残したまま改善する案件にも対応しています。'],
-  ['02', 'Google Apps Script', 'スプレッドシート、Drive、Gmailなどをつなぎ、複数人で使う業務や定期処理を仕組みにします。'],
-  ['03', 'Python・データ処理', 'CSV・Excelの検証、変換、集計、大量処理など、人が繰り返しているデータ作業をまとめて処理します。'],
-  ['04', '社内Webツール', '入力、一覧、検索、権限、承認、帳票など、業務に必要な機能だけを持つWeb画面を作ります。'],
-  ['05', 'API・外部サービス連携', '外部サービスの認証、データ取得、登録、更新など、サービス間の手作業を減らします。'],
-  ['06', 'AIを使った業務支援', '分類、要約、入力補助など、AIを入れることで実際に作業が減る部分に絞って使います。'],
+  ['Excel・VBA', '既存のExcelを活かした入力画面、転記、月次集計、マクロ改修。'],
+  ['GAS・Google Workspace', 'スプレッドシートの業務処理、通知、承認、PDF作成。'],
+  ['Python・データ処理', 'CSVやExcelの変換、複数ファイルの一括処理、データ確認。'],
+  ['社内Webシステム', '入力・一覧・検索・権限・承認をまとめた業務専用画面。'],
+  ['API連携', '外部サービスとのデータ登録、取得、同期、エラー処理。'],
+  ['帳票・PDF', '既存様式を活かした帳票作成、印刷調整、ファイル保存。'],
 ];
-
-const principles = [
-  ['01', '今の業務を先に確認する', '新しいシステムに合わせてもらうのではなく、現在の手順や使っているファイルを見てから作る範囲を決めます。'],
-  ['02', '既存のものを無理に捨てない', 'ExcelやGoogle Workspaceで十分な部分は残し、困っているところだけを変える方法もよく使います。'],
-  ['03', '利用者が迷わない画面にする', '機能数よりも、次に何をすればいいか分かること、処理中やエラーの状態が分かることを重視します。'],
-  ['04', '後から直せる作りにする', '運用開始後の変更を想定し、データ構造や処理を分けて、追加改修しやすい状態を意識しています。'],
+const process = [
+  ['01', '今の作業を確認', '使っているファイルや操作手順、困っている箇所を確認します。'],
+  ['02', '作る範囲を決める', 'Excelで残せる部分と、新しく作る部分を整理します。'],
+  ['03', '実際の業務で試す', '入力ミスや例外も含め、日常の使い方で確認します。'],
+  ['04', '納品後の変更にも対応', '必要に応じて、使い始めてからの修正や追加にも対応します。'],
 ];
 ---
 <BaseLayout
-  title="制作者について"
-  description="TI AUTOMATION STUDIOの制作者紹介。Excel・GAS・Python・Webによる業務自動化と社内システム開発を、現役SEが相談から対応します。"
+  title="運営者紹介｜開発を担当する現役SEについて"
+  description="TI AUTOMATION STUDIOの運営者、たく０６の紹介。約10年の開発経験をもとに、Excel・VBA・GAS・Python・社内Webシステムの相談から開発まで直接対応します。"
   structuredData={personStructuredData}
 >
-  <section class="page-hero about-page-hero">
-    <div class="container reveal">
-      <p class="eyebrow">制作者について</p>
-      <h1>現役SEが、相談から開発まで<br />直接対応します。</h1>
-      <p>本業では業務システムの開発・改修に約10年携わっています。個人でも、Excel・GAS・Python・Webを使った業務改善や社内ツールの開発を続けています。</p>
-      <div class="about-identity-inline">
-        <div class="brand-avatar brand-avatar-large"><img src="https://dplhqivlpbfks.cloudfront.net/resize/coconala_profile/100x100/970bb72ec72e63a53e816fab082e2a5e6c884a5c72f90b8d2eed30e6332bd001/original/27393760/2762128db84ffa6cd687593b1ed33f2d661271f354f9c8c8b4ecf74e76a2ceaa.png" alt="ココナラで使用しているキャラクターアイコン" width="100" height="100" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span aria-hidden="true">TI</span></div>
-        <div><strong>たく０６ / TI AUTOMATION STUDIO</strong><p>ココナラでもシステム開発・業務改善のご相談を受けています。</p><a href="https://coconala.com/users/5379632" target="_blank" rel="noopener noreferrer">プロフィール・実績を見る ↗</a></div>
+  <div class="about-v2">
+    <header class="about-v2-hero">
+      <div class="container">
+        <nav class="breadcrumb about-v2-breadcrumb" aria-label="パンくずリスト">
+          <a href="/">トップ</a><span>／</span><span>運営者</span>
+        </nav>
+        <div class="about-v2-hero-grid">
+          <div class="about-v2-hero-copy">
+            <p class="about-v2-kicker">運営者について</p>
+            <h1>使う人の仕事を知ってから、<br />仕組みを作ります。</h1>
+            <p class="about-v2-hero-lead">TI AUTOMATION STUDIOを運営している、システムエンジニアのたく０６です。Excelの修正から社内Webシステムの開発まで、相談から制作、納品後の改修まで直接対応しています。</p>
+            <div class="about-v2-hero-links">
+              <a class="about-v2-primary" href="/works/">開発事例を見る <span aria-hidden="true">→</span></a>
+              <a class="about-v2-secondary" href="/contact/">相談する <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <aside class="about-v2-identity" aria-label="運営者のプロフィール">
+            <div class="about-v2-identity-top">
+              <div class="brand-avatar brand-avatar-large about-v2-avatar">
+                <img src="https://dplhqivlpbfks.cloudfront.net/resize/coconala_profile/100x100/970bb72ec72e63a53e816fab082e2a5e6c884a5c72f90b8d2eed30e6332bd001/original/27393760/2762128db84ffa6cd687593b1ed33f2d661271f354f9c8c8b4ecf74e76a2ceaa.png" alt="たく０６のココナラで使用しているプロフィール画像" width="100" height="100" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                <span aria-hidden="true">TI</span>
+              </div>
+              <div><p>運営・開発</p><strong>たく０６</strong><small>TI AUTOMATION STUDIO</small></div>
+            </div>
+            <p class="about-v2-identity-intro">本業でも業務システムの開発・改修に携わる現役SEです。個人では、業務に合わせて小さな自動化から管理システムまで制作しています。</p>
+            <div class="about-v2-identity-facts">
+              <div><span>開発経験</span><strong>約10年</strong></div>
+              <div><span>ココナラ販売実績</span><strong>200件以上</strong></div>
+            </div>
+            <a class="about-v2-profile-link" href="https://coconala.com/users/5379632" target="_blank" rel="noopener noreferrer">ココナラのプロフィール・評価を確認 <span aria-hidden="true">↗</span></a>
+          </aside>
+        </div>
       </div>
-      <div class="about-hero-meta" aria-label="制作者概要">
-        <span>システム開発 約10年</span>
-        <span>ココナラ販売実績 200件以上</span>
-        <span>Excel / GAS / Python / Web / API</span>
-      </div>
-    </div>
-  </section>
+    </header>
 
-  <section class="section">
-    <div class="container about-profile-grid">
-      <aside class="about-profile-summary" aria-label="プロフィール概要">
-        <div><span>年代</span><strong>30代</strong></div>
-        <div><span>本業</span><strong>システムエンジニア</strong></div>
-        <div><span>経験</span><strong>システム開発 約10年</strong></div>
-        <div><span>公開実績</span><strong><a href="https://coconala.com/users/5379632" target="_blank" rel="noopener noreferrer">ココナラで200件以上 ↗</a></strong></div>
-      </aside>
+    <section class="about-v2-section about-v2-position">
+      <div class="container about-v2-split">
+        <div><p class="about-v2-kicker">仕事の考え方</p><h2>新しく作る前に、<br />今の使い方を見ます。</h2></div>
+        <div class="about-v2-readable">
+          <p>相談をいただいたとき、最初から「Webにしましょう」「GASで作りましょう」と決めることはありません。今のファイルと操作を見て、何を残し、どこを変えれば仕事がしやすくなるかを考えます。</p>
+          <p>Excelのまま直した方がいいこともあれば、複数人で使うためにWeb化した方がいいこともあります。使う人や作業の手順に合っていないと、機能が揃っていても結局使われなくなるからです。</p>
+          <p>特に意識しているのは、入力しやすさ、処理中の分かりやすさ、間違えたときの戻しやすさ。運用する人の手間が減ることを大切にしています。</p>
+        </div>
+      </div>
+    </section>
 
-      <div class="about-story">
-        <p class="eyebrow">このサイトで受けている仕事</p>
-        <h2 class="section-title">業務で使うExcelやスプレッドシートを、必要なところから改善しています。</h2>
-        <p>相談で多いのは、転記や集計を毎月繰り返している、Excelが複雑になって触れる人が限られている、入力した内容からPDFを作りたい、複数人で使える管理画面がほしい、といった業務です。</p>
-        <p>最初から「GASで作る」「Webシステムにする」と決めることはあまりありません。現在のファイルや作業手順を確認して、Excelを残すのか、GASを使うのか、PythonやWebに分けるのかを決めています。</p>
-        <p>小さな修正で済むなら、その方が費用も運用負荷も抑えられます。逆に、複数人利用や権限管理が必要でExcelでは無理がある場合は、Web化を提案します。</p>
+    <section class="about-v2-section about-v2-cases">
+      <div class="container">
+        <div class="about-v2-headline">
+          <div><p class="about-v2-kicker">開発事例</p><h2>こんな業務を作ってきました。</h2></div>
+          <a href="/works/" class="about-v2-text-link">開発事例の一覧を見る <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="about-v2-cases-grid">
+          {selectedWorks.map((work) => (
+            <a class="about-v2-case" href={`/works/${work.slug}/`}>
+              <div class="about-v2-case-figure">
+                <img src={work.visual} alt={work.visualAlt} width="1200" height="660" loading="lazy" decoding="async" />
+              </div>
+              <div class="about-v2-case-body">
+                <span>{work.category}</span>
+                <h3>{work.title}</h3>
+                <p>{work.summary}</p>
+                <strong>内容を見る <span aria-hidden="true">→</span></strong>
+              </div>
+            </a>
+          ))}
+        </div>
+        <p class="about-v2-case-note">掲載画像は開発内容をもとに公開用に再構成したものです。お客様の情報は掲載していません。</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section about-section-bordered">
-    <div class="container">
-      <p class="eyebrow">得意なこと</p>
-      <h2 class="section-title">よく対応している開発</h2>
-      <div class="about-capability-grid">
-        {capabilities.map(([no, title, copy]) => (
-          <article class="about-capability">
-            <span>{no}</span>
-            <h3>{title}</h3>
-            <p>{copy}</p>
-          </article>
-        ))}
+    <section class="about-v2-section about-v2-skills">
+      <div class="container">
+        <div class="about-v2-headline">
+          <div><p class="about-v2-kicker">対応分野</p><h2>よく依頼いただく仕事</h2></div>
+          <p>既存のファイルを少し直す相談から、複数人で使うシステムまで対応しています。</p>
+        </div>
+        <div class="about-v2-skill-grid">
+          {capabilities.map(([title,description],index) => (
+            <article class="about-v2-skill">
+              <span>{String(index+1).padStart(2,'0')}</span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="container">
-      <p class="eyebrow">仕事で気を付けていること</p>
-      <h2 class="section-title">作ったあとに現場で使い続けられることを重視しています。</h2>
-      <div class="about-principle-grid">
-        {principles.map(([no, title, copy]) => (
-          <article class="about-principle">
-            <span>{no}</span>
-            <h3>{title}</h3>
-            <p>{copy}</p>
-          </article>
-        ))}
+    <section class="about-v2-section about-v2-process">
+      <div class="container">
+        <div class="about-v2-headline">
+          <div><p class="about-v2-kicker">相談から納品まで</p><h2>依頼の進め方</h2></div>
+          <p>最初から細かい仕様書がなくても、今の作業を教えていただければ必要な内容を整理できます。</p>
+        </div>
+        <ol class="about-v2-process-list">
+          {process.map(([number,title,description]) => (
+            <li>
+              <span>{number}</span>
+              <div><h3>{title}</h3><p>{description}</p></div>
+            </li>
+          ))}
+        </ol>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section about-longterm-section">
-    <div class="container about-longterm-grid">
-      <div>
-        <p class="eyebrow">保守・追加改修</p>
-        <h2 class="section-title">納品後の修正や機能追加にも対応しています。</h2>
+    <section class="about-v2-contact">
+      <div class="container about-v2-contact-grid">
+        <div>
+          <p class="about-v2-kicker">開発のご相談</p>
+          <h2>使っているExcelや、<br />今の業務の話からでも。</h2>
+          <p>どんな作業を減らしたいか、現在どのように運用しているかをお知らせください。対応方法と作業範囲を確認します。</p>
+        </div>
+        <div class="about-v2-contact-actions">
+          <a class="about-v2-primary" href="/contact/">サイトから相談する <span aria-hidden="true">→</span></a>
+          <a class="about-v2-secondary" href="https://coconala.com/users/5379632" target="_blank" rel="noopener noreferrer">ココナラから相談する <span aria-hidden="true">↗</span></a>
+          <a class="about-v2-text-link" href="/price/">料金の目安を見る <span aria-hidden="true">→</span></a>
+        </div>
       </div>
-      <div class="about-longterm-copy">
-        <p>業務システムは、実際に使い始めてから「ここも変えたい」「この作業もつなげたい」と出てくることがよくあります。</p>
-        <p>そのため、納品時点で全部を詰め込むより、まず必要な範囲で運用を始めて、使いながら追加していく進め方も大切にしています。</p>
-        <p>今後は、小規模なWebシステムや業務ツールを作り、その後の保守・改善まで長く関われる案件を増やしていきたいと考えています。</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section about-personal-section">
-    <div class="container about-personal-grid">
-      <div>
-        <p class="eyebrow">仕事以外のこと</p>
-        <h2 class="section-title">少しだけ自己紹介</h2>
-      </div>
-      <div class="about-personal-card">
-        <p>仕事以外ではスポーツ観戦が好きです。お酒も好きなので、休みの日は試合を見ながらゆっくり過ごしていることもあります。</p>
-        <p>本名や勤務先は公開していませんが、依頼前に「どんな人が作るのか」が少しでも分かるように、このページでは仕事の進め方や考え方をできるだけ具体的に書いています。</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta-band about-cta-band">
-    <div class="container cta-band-inner">
-      <div class="about-cta-copy">
-        <p class="eyebrow">問い合わせ</p>
-        <h2>作りたいものが決まっていなくても大丈夫です。</h2>
-        <p>現在のファイルや作業内容が分かれば、どこから改善するか一緒に整理できます。</p>
-      </div>
-      <div class="about-cta-actions">
-        <a class="btn btn-primary" href="/contact">サイトから相談する <span aria-hidden="true">→</span></a>
-        <a class="btn" href="https://coconala.com/users/5379632" target="_blank" rel="noopener noreferrer">ココナラから相談する <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </BaseLayout>
