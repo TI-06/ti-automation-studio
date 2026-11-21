@@ -86,14 +86,14 @@ const faqs = [
   title="業務自動化・Excel/GAS/Python開発"
   description="Excel・GAS・Python・Web・APIを使った業務自動化・社内ツール開発。転記、集計、帳票作成、データ処理、既存VBA・GASの修正まで対応します。"
 >
-  <section class="hero">
+  <section class="hero premium-hero">
     <div class="container hero-grid reveal">
       <div>
-        <p class="eyebrow">業務自動化・社内ツール開発</p>
+        <p class="eyebrow">中小企業・個人事業主のための業務システム開発</p>
         <h1><span class="hero-line">毎日の手作業を、</span><span class="hero-line accent">使いやすい仕組みに。</span></h1>
-        <p class="hero-copy">毎月の集計、請求書、在庫・申請の管理など。今のやり方を確認して、Excelの修正から社内Webシステムの開発まで対応します。</p>
+        <p class="hero-copy">Excelの修正も、社内システムの新規開発も。毎日の仕事に合わせて、必要な機能を、使いやすい形で作ります。</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/contact">まずは無料相談 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" href="/contact">開発について相談する <span aria-hidden="true">→</span></a>
           <a class="btn btn-outline" href="/tools">無料ツールを使う <span aria-hidden="true">→</span></a>
           <a class="btn" href="/works">開発実績を見る <span aria-hidden="true">→</span></a>
         </div>
@@ -127,9 +127,9 @@ const faqs = [
     </div>
   </section>
 
-  <section class="audience-paths section-tight" aria-label="目的から探す">
+  <section class="audience-paths section-tight premium-audience" aria-label="目的から探す">
     <div class="container">
-      <div class="audience-heading"><p class="eyebrow">目的から探す</p><h2>必要なものから、お選びください。</h2></div>
+      <div class="audience-heading"><p class="eyebrow">目的から探す</p><h2>相談したい方も、まず試したい方も。</h2></div>
       <div class="audience-grid">
         <a class="audience-card audience-card-order" href="/works">
           <span class="audience-card-heading"><span class="audience-card-icon" aria-hidden="true"><Icon name="briefcase" size={25} /></span><span class="audience-category">システム開発を頼みたい</span></span>
@@ -147,9 +147,9 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section-tight growth-benefits" aria-label="相談できる内容">
+  <section class="section-tight growth-benefits premium-benefits" aria-label="相談できる内容">
     <div class="container">
-      <div class="benefits-heading"><p class="eyebrow">ご相談いただけること</p><h2>今あるものを活かすところから、新しいシステムまで。</h2></div>
+      <div class="benefits-heading"><p class="eyebrow">ご相談いただけること</p><h2>Excelの修正から、社内システムの開発まで。</h2></div>
       <div class="benefit-grid">
         <a class="benefit-item" href="/services/excel-automation/"><span class="benefit-icon" aria-hidden="true"><Icon name="spreadsheet" size={24} /></span><h3>ExcelやGASの修正</h3><p>エラー、転記、集計、帳票作成。今のファイルを残した改修にも対応します。</p><span class="benefit-link">詳しく見る ↗</span></a>
         <a class="benefit-item" href="/works"><span class="benefit-icon" aria-hidden="true"><Icon name="monitor" size={24} /></span><h3>社内で使うシステムの開発</h3><p>請求、在庫、車両、受講者など。入力から検索、承認まで業務に合わせます。</p><span class="benefit-link">開発事例を見る ↗</span></a>
@@ -158,10 +158,10 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section premium-tools-section">
     <div class="container">
       <p class="eyebrow">無料ツール</p>
-      <h2 class="section-title">無料ツールも試せます。</h2>
+      <h2 class="section-title">まずは、無料で使ってみる。</h2>
       <p class="section-lead">Excel比較やデータ整理など、単発作業で使いやすいものを掲載しています。</p>
       {featuredTools.length > 0 ? (
         <div class="card-grid">
@@ -181,7 +181,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section premium-requests-section">
     <div class="container">
       <p class="eyebrow">よくあるご相談</p>
       <h2 class="section-title">こうした手作業、減らせます。</h2>
@@ -201,10 +201,10 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section premium-works-section">
     <div class="container">
       <p class="eyebrow">開発実績</p>
-      <h2 class="section-title">開発したシステムを、画面で紹介します。</h2>
+      <h2 class="section-title">開発事例を、画面で紹介します。</h2>
       <p class="section-lead">実際の案件をもとに、画面の動きや業務の流れが分かるよう、顧客情報を伏せたサンプルで紹介しています。</p>
       <div class="card-grid">
         {featuredWorks.map((work) => (
@@ -233,7 +233,7 @@ const faqs = [
     </div>
   </section>
 
-  <section id="services" class="section">
+  <section id="services" class="section premium-services-section">
     <div class="container">
       <p class="eyebrow">対応サービス</p>
       <h2 class="section-title">今の業務に合う方法を選びます。</h2>
@@ -256,10 +256,10 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section premium-pricing-section">
     <div class="container">
       <p class="eyebrow">料金の目安</p>
-      <h2 class="section-title">料金の目安を公開しています。</h2>
+      <h2 class="section-title">開発費用の目安</h2>
       <p class="section-lead">既存ツールの修正からWebシステムまで。内容や作業範囲によって金額は変わるため、まずは概算の参考としてご覧ください。</p>
       <div class="home-price-grid">
         {priceRanges.map(([label, price, copy]) => (
@@ -274,7 +274,7 @@ const faqs = [
     </div>
   </section>
 
-  <section id="process" class="section process-section">
+  <section id="process" class="section process-section premium-process-section">
     <div class="container">
       <p class="eyebrow">ご相談から納品まで</p>
       <h2 class="section-title">仕様書がなくても、相談できます。</h2>
@@ -315,7 +315,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section creator-intro">
+  <section class="section creator-intro premium-creator-section">
     <div class="container creator-intro-grid">
       <div>
         <p class="eyebrow">制作者について</p>

@@ -56,7 +56,7 @@ describe('desktop editorial design refinement', () => {
     }
   });
   it('料金とトップの見出しを読みやすくし、無料ツールプレビュー文字も改善する', () => {
-    expect(home).toContain('料金の目安を公開しています。');
+    expect(home).toContain('開発費用の目安');
     expect(home).toContain('こうした手作業、減らせます。');
     expect(home).toContain('.request-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }');
     expect(price).toContain('border-radius: var(--radius-card)');

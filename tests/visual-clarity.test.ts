@@ -17,7 +17,7 @@ describe('日本語の文字組みと画面画像',()=>{
    expect(css).toContain('body .portfolio-card-visual img');
  });
  it('共通レイアウトから軽量なCSSを読み込む',()=>{
-   expect(read('src/layouts/BaseLayout.astro')).toContain("import '../styles/visual-clarity.css'");
+   expect(read('src/layouts/BaseLayout.astro')).toContain("import '../styles/premium-theme.css'");
    expect(read('scripts/visual-audit.mjs')).toContain('image is cropped');
  });
 });

@@ -10,7 +10,7 @@ const logic = read('src/scripts/portfolio-filter.ts');
 
 describe('サイト導線と事例の絞り込み', () => {
   it('トップの主CTAを相談にし、実績閲覧も残す', () => {
-    expect(home).toContain('class="btn btn-primary" href="/contact">まずは無料相談');
+    expect(home).toContain('class="btn btn-primary" href="/contact">開発について相談する');
     expect(home).toContain('class="btn" href="/works">開発実績を見る');
   });
 
