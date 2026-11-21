@@ -1,0 +1,58 @@
+import {readFileSync,existsSync} from 'node:fs';
+import {describe,expect,it} from 'vitest';
+import {stories,storyCategories} from '../src/data/stories';
+const read=(p:string)=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const list=read('src/pages/stories/index.astro');
+const detail=read('src/pages/stories/[slug].astro');
+const layout=read('src/layouts/BaseLayout.astro');
+const map=read('src/pages/sitemap.xml.ts');
+describe('読みもの13本の品質と導線',()=>{
+ it('技術ガイドと内容が重複しないジャンル別の記事を揃える',()=>{
+  expect(stories.length).toBe(13);
+  expect(storyCategories.length).toBe(6);
+  expect(new Set(stories.map(s=>s.slug)).size).toBe(stories.length);
+  for(const cat of storyCategories)expect(stories.filter(s=>s.category===cat).length).toBeGreaterThanOrEqual(2);
+ });
+ it('各記事は見出し・具体例・画像を備え、本文が短すぎない',()=>{
+  for(const s of stories){
+    expect(s.title.length).toBeGreaterThan(11);
+    expect(s.description.length).toBeGreaterThan(30);
+    expect(s.lead.length).toBeGreaterThan(35);
+    expect(s.blocks.filter(b=>b.type==='h2').length).toBeGreaterThanOrEqual(3);
+    expect(s.blocks.filter(b=>b.type==='p').length).toBeGreaterThanOrEqual(7);
+    expect(s.blocks.some(b=>b.type==='figure')).toBe(true);
+    expect(s.blocks.map(b=>b.type==='p'?b.text:'').join('').length).toBeGreaterThan(700);
+    expect(s.publishedAt).toBe('2026-11-21');
+  }
+ });
+ it('記事ごとの軽量な図解は内容と一致し適切な代替文字を持つ',()=>{
+  for(const s of stories){
+    expect(s.hero).toBe('/story-images/'+s.slug+'.svg');
+    expect(existsSync(new URL('../public'+s.hero,import.meta.url))).toBe(true);
+    const svg=read('public'+s.hero);
+    expect(svg).toContain('<title');
+    expect(svg).toContain('<desc');
+    expect(svg).toContain('width="1200" height="660"');
+    expect(svg.length).toBeLessThan(13000);
+    expect(svg).not.toContain('<script');
+    expect(svg).not.toContain('false<');
+    for(const block of s.blocks.filter(b=>b.type==='figure')){
+      if(block.type==='figure'){
+        expect(block.src).toBe(s.hero);
+        expect(block.alt.length).toBeGreaterThan(15);
+        expect(block.caption.length).toBeGreaterThan(20);
+      }
+    }
+  }
+ });
+ it('記事・一覧・検索用の情報をページに設定',()=>{
+  expect(list).toContain('<StoryCard story={story}');
+  expect(detail).toContain("export const prerender = true");
+  expect(detail).toContain("datePublished:story.publishedAt");
+  expect(detail).toContain("canonical={storyUrl}");
+  expect(detail).toContain('aria-label="記事中の比較表"');
+  expect(detail).toContain('loading="lazy"');
+  expect(layout).toContain('href="/stories/"');
+  expect(map).toContain("...stories.map((story) => `/stories/${story.slug}/`)");
+ });
+});

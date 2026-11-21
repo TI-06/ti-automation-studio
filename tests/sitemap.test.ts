@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { services } from '../src/data/services';
 import { solutions } from '../src/data/solutions';
+import { stories } from '../src/data/stories';
 import { publishedTools } from '../src/data/tools';
 import { works } from '../src/data/works';
 import { GET } from '../src/pages/sitemap.xml';
@@ -18,6 +19,7 @@ const expectedPaths = [
   '/works',
   '/price',
   '/solutions/',
+  '/stories/',
   '/tools',
   '/about',
   '/services/gas-repair',
@@ -25,6 +27,7 @@ const expectedPaths = [
   ...services.map((service) => `/services/${service.slug}/`),
   ...works.map((work) => `/works/${work.slug}`),
   ...solutions.map((solution) => `/solutions/${solution.slug}/`),
+  ...stories.map((story) => `/stories/${story.slug}/`),
   ...publishedTools.map((tool) => tool.href),
 ];
 

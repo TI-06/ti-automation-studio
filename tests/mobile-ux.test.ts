@@ -19,7 +19,7 @@ describe('スマホのサイトナビゲーション', () => {
   it('スマホメニューに全ての主要導線と相談を表示する', () => {
     expect(layout).toContain('<details class="mobile-menu"');
     expect(layout).toContain('aria-label="スマホ用メニュー"');
-    for (const url of ['/services','/works','/price','/tools','/solutions','/about','/contact']) {
+    for (const url of ['/services','/works','/price','/tools','/solutions/','/stories/','/about','/contact']) {
       expect(layout).toContain(`href="${url}"`);
     }
     expect(layout).toContain('class="brand-compact"');
