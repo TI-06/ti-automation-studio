@@ -26,7 +26,28 @@ const relatedWorks = solution.relatedWorkSlugs
 const relatedTools = solution.relatedToolSlugs
   .map((toolSlug) => tools.find((tool) => tool.slug === toolSlug && tool.published))
   .filter((tool): tool is NonNullable<typeof tool> => Boolean(tool));
-const storyForGuide: Record<string, string> = {};
+const storyForGuide: Record<string, string> = {
+  "excel-transfer-automation": "csv-import-stops",
+  "excel-multiple-files-aggregation": "excel-csv-cleanup",
+  "vba-repair-outsourcing": "backup-five-generations",
+  "gas-development-outsourcing": "development-quote-scope",
+  "gas-pdf-automation": "pdf-print-margins",
+  "excel-monthly-aggregation": "excel-csv-cleanup",
+  "excel-pdf-automation": "pdf-print-margins",
+  "vba-development-cost": "development-quote-scope",
+  "excel-macro-performance": "gas-slow-first-check",
+  "spreadsheet-automation": "login-is-not-access-control",
+  "gas-mail-automation": "login-is-not-access-control",
+  "gas-performance": "gas-slow-first-check",
+  "gas-web-app-development": "login-is-not-access-control",
+  "python-excel-automation": "excel-or-web-choice",
+  "csv-bulk-processing": "csv-import-stops",
+  "excel-large-data-processing": "excel-csv-cleanup",
+  "api-integration-cost": "development-quote-scope",
+  "api-business-automation": "csv-import-stops",
+  "manual-work-automation": "tool-not-selling",
+  "business-automation-outsourcing": "development-quote-scope"
+};
 const relatedStory = stories.find((story) => story.slug === storyForGuide[solution.slug]);
 const guideImage = `/guide-images/${solution.slug}.svg`;
 const pageUrl = Astro.site ? new URL(`/solutions/${solution.slug}/`, Astro.site).toString() : `/solutions/${solution.slug}/`;

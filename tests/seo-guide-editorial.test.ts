@@ -55,7 +55,7 @@ describe('SEO Phase 2: all twenty guides have original practical details', () =>
     }
     expect(source).toContain('id={`guide-practical-${index + 1}`}');
     expect(source).toContain('deepDive?.sections.map');
-    expect(source).toContain('dateModified: deepDive ?');
+    expect(source).toContain("dateModified: '2026-11-21'");
   });
   it('具体例をデスクトップは表、スマホはラベル付きで縦積みにする', () => {
     expect(source).toContain('class="solution-practical-example"');
