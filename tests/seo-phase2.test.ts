@@ -94,7 +94,7 @@ describe('SEO Phase 2 content clusters', () => {
     expect(workDetailSource).toContain('relatedWorkSlugs.includes(work.slug)');
     expect(workDetailSource).toContain('関連する業務自動化ガイド');
     expect(repairServiceSource).toContain('relatedGuideSlugs');
-    expect(repairServiceSource).toContain('PRACTICAL GUIDES');
+    expect(repairServiceSource).toContain('関連する読みもの');
   });
 
   it('実績ページに検索結果向けtitleとdescriptionを持たせる', () => {
