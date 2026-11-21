@@ -6,7 +6,7 @@ const aboutSource = readFileSync(new URL('../src/pages/about.astro', import.meta
 describe('制作者ページの人物像と仕事観', () => {
   it('現役SEとしての経験を具体的に伝える', () => {
     expect(aboutSource).toContain('現役SEが、相談から開発まで');
-    expect(aboutSource).toContain('<span>30代</span>');
+    expect(aboutSource).toContain('<strong>30代</strong>');
     expect(aboutSource).toContain('業務システムの開発・改修に約10年');
     expect(aboutSource).toContain('個人でも');
   });
