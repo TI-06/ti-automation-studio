@@ -8,6 +8,7 @@ for (const viewport of configurations) {
  const page=await browser.newPage({viewport,deviceScaleFactor:1});
  await page.goto(target,{waitUntil:'networkidle',timeout:45000});
  await page.evaluate(()=>document.fonts.ready);
+ await page.evaluate(() => document.querySelectorAll('astro-dev-toolbar').forEach(el=>el.remove()));
  await page.waitForTimeout(500);
  const report = await page.evaluate(()=>{
    const elems=['.hero h1','.section-title','.tool-card-preview','.home-work-visual img','.portfolio-card-visual img','.recent-case-note > img'];
@@ -56,6 +57,7 @@ for (const viewport of configurations) {
  for(const [routeName,route,sel] of [['works','/works','.portfolio-featured-card .portfolio-card-visual'],['tools','/tools','.tool-product-card'],['services','/services','.service-index-card'],['about','/about','.about-identity-inline']]){
    await page.goto(new URL(route,target).toString(),{waitUntil:'domcontentloaded',timeout:45000});
    await page.evaluate(()=>document.fonts.ready);
+   await page.evaluate(() => document.querySelectorAll('astro-dev-toolbar').forEach(el=>el.remove()));
    const location=page.locator(sel).first();
    if(await location.count())await location.scrollIntoViewIfNeeded();
    await page.waitForTimeout(300);
