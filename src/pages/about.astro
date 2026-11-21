@@ -10,8 +10,8 @@ const personStructuredData = {
   jobTitle: 'システムエンジニア',
   worksFor: { '@type': 'Organization', name: 'TI AUTOMATION STUDIO' },
   sameAs: ['https://coconala.com/users/5379632'],
-  description: '現役のシステムエンジニアとして約10年、Excel・VBA・GAS・Python・Webを使った業務改善とシステム開発に携わっています。',
-  knowsAbout: ['業務自動化', 'Excel', 'VBA', 'Google Apps Script', 'Python', '社内Webシステム', 'API連携'],
+  description: 'SE歴15年。建設・工事、物流・運送、小売・ECなどの業務経験を活かし、Excel・VBA・GAS・Pythonの自動化、既存システムの改修、業務用Webシステムの開発を行っています。',
+  knowsAbout: ['業務自動化', 'Excel', 'VBA', 'Google Apps Script', 'Python', '社内Webシステム', '既存システム改修', 'システム高速化'],
   url: Astro.site ? new URL('/about', Astro.site).toString() : Astro.url.toString(),
 };
 
@@ -29,15 +29,15 @@ const capabilities = [
   ['帳票・PDF', '既存様式を活かした帳票作成、印刷調整、ファイル保存。'],
 ];
 const process = [
-  ['01', '今の作業を確認', '使っているファイルや操作手順、困っている箇所を確認します。'],
-  ['02', '作る範囲を決める', 'Excelで残せる部分と、新しく作る部分を整理します。'],
-  ['03', '実際の業務で試す', '入力ミスや例外も含め、日常の使い方で確認します。'],
-  ['04', '納品後の変更にも対応', '必要に応じて、使い始めてからの修正や追加にも対応します。'],
+  ['01', 'ご相談・現状確認', 'ココナラのメッセージやメール・チャットでご相談いただけます。必要に応じてオンラインで打ち合わせを行います。'],
+  ['02', '対応範囲とお見積もり', '今のファイルや操作を確認し、作る機能と修正する範囲、費用を整理します。'],
+  ['03', '画面やデモで確認', '開発途中の画面やデモをお見せし、実際の業務に合っているか確認しながら進めます。'],
+  ['04', '納品後の変更もご相談可能', '不具合の修正や操作説明に対応します。追加機能・仕様変更は内容を確認して別途お見積もりします。'],
 ];
 ---
 <BaseLayout
-  title="運営者紹介｜開発を担当する現役SEについて"
-  description="TI AUTOMATION STUDIOの運営者、たく０６の紹介。約10年の開発経験をもとに、Excel・VBA・GAS・Python・社内Webシステムの相談から開発まで直接対応します。"
+  title="運営者紹介｜SE歴15年・業務自動化とシステム開発"
+  description="TI AUTOMATION STUDIOの運営者「たく０６」を紹介。SE歴15年。Excel・VBA・GAS・Pythonの業務自動化、既存システムの改修、業務用Webシステムの開発に対応します。"
   structuredData={personStructuredData}
 >
   <div class="about-v2">
@@ -50,7 +50,8 @@ const process = [
           <div class="about-v2-hero-copy">
             <p class="about-v2-kicker">運営者について</p>
             <h1>使う人の仕事を知ってから、<br />仕組みを作ります。</h1>
-            <p class="about-v2-hero-lead">TI AUTOMATION STUDIOを運営している、システムエンジニアのたく０６です。Excelの修正から社内Webシステムの開発まで、相談から制作、納品後の改修まで直接対応しています。</p>
+            <p class="about-v2-hero-lead">TI AUTOMATION STUDIOを運営している、システムエンジニアのたく０６です。SEとして15年間、新規開発から既存システムの改修・保守まで携わってきました。Excelの小さな修正から業務用Webシステムの開発まで、規模を問わずご相談いただけます。</p>
+            <div class="about-v2-hero-tags" aria-label="主な対応分野"><span>業務自動化</span><span>既存システムの改修</span><span>Webシステム開発</span></div>
             <div class="about-v2-hero-links">
               <a class="about-v2-primary" href="/works/">開発事例を見る <span aria-hidden="true">→</span></a>
               <a class="about-v2-secondary" href="/contact/">相談する <span aria-hidden="true">→</span></a>
@@ -66,7 +67,7 @@ const process = [
             </div>
             <p class="about-v2-identity-intro">本業でも業務システムの開発・改修に携わる現役SEです。個人では、業務に合わせて小さな自動化から管理システムまで制作しています。</p>
             <div class="about-v2-identity-facts">
-              <div><span>開発経験</span><strong>約10年</strong></div>
+              <div><span>SE経験</span><strong>15年</strong></div>
               <div><span>ココナラ販売実績</span><strong>200件以上</strong></div>
             </div>
             <a class="about-v2-profile-link" href="https://coconala.com/users/5379632" target="_blank" rel="noopener noreferrer">ココナラのプロフィール・評価を確認 <span aria-hidden="true">↗</span></a>
@@ -75,13 +76,32 @@ const process = [
       </div>
     </header>
 
+
+    <section class="about-v2-section about-v2-career" aria-labelledby="about-career-heading">
+      <div class="container about-v2-split">
+        <div>
+          <p class="about-v2-kicker">これまでの経験</p>
+          <h2 id="about-career-heading">新しく作る仕事も、<br />今ある仕組みを直す仕事も。</h2>
+        </div>
+        <div class="about-v2-readable">
+          <p>15年間、業務システムの新規開発、既存システムの改修・保守、要件定義や設計に携わってきました。社内SEとしての業務に加え、お客様との打ち合わせや開発内容の提案も経験しています。</p>
+          <p>これまでに携わった業界は、建設・工事、物流・運送、小売・ECなど。業界によって仕事の進め方や必要な機能が違うため、今の業務を理解するところから始めています。</p>
+          <div class="about-v2-industries">
+            <p>経験してきた業界</p>
+            <div><span>建設・工事</span><span>物流・運送</span><span>小売・EC</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="about-v2-section about-v2-position">
       <div class="container about-v2-split">
         <div><p class="about-v2-kicker">仕事の考え方</p><h2>新しく作る前に、<br />今の使い方を見ます。</h2></div>
         <div class="about-v2-readable">
           <p>相談をいただいたとき、最初から「Webにしましょう」「GASで作りましょう」と決めることはありません。今のファイルと操作を見て、何を残し、どこを変えれば仕事がしやすくなるかを考えます。</p>
           <p>Excelのまま直した方がいいこともあれば、複数人で使うためにWeb化した方がいいこともあります。使う人や作業の手順に合っていないと、機能が揃っていても結局使われなくなるからです。</p>
-          <p>特に意識しているのは、入力しやすさ、処理中の分かりやすさ、間違えたときの戻しやすさ。運用する人の手間が減ることを大切にしています。</p>
+          <p>特に意識しているのは、入力しやすさ、処理中の分かりやすさ、間違えたときの戻しやすさ。画面の表示や保存の速さ、不具合が少なく安定して使えることも大切にしています。</p>
+          <p>また、費用をかけて機能を増やすことが目的ではありません。必要な機能を見極め、お客様と相談しながら使いやすい形にしていきます。</p>
         </div>
       </div>
     </section>
@@ -89,9 +109,28 @@ const process = [
     <section class="about-v2-section about-v2-cases">
       <div class="container">
         <div class="about-v2-headline">
-          <div><p class="about-v2-kicker">開発事例</p><h2>こんな業務を作ってきました。</h2></div>
+          <div><p class="about-v2-kicker">開発事例</p><h2>どんな業務を、どう変えたか。</h2></div>
           <a href="/works/" class="about-v2-text-link">開発事例の一覧を見る <span aria-hidden="true">→</span></a>
         </div>
+
+        <article class="about-v2-feature-story">
+          <div class="about-v2-feature-story-copy">
+            <span class="about-v2-feature-label">印象に残っている開発</span>
+            <h3>建設業の請求書・経費精算を、ExcelからWebへ。</h3>
+            <p>Excelで行っていた業務を、ブラウザから使えるシステムへ変更しました。単にExcelの内容を移すのではなく、Web化に合わせて必要な機能を追加し、日々使う画面を調整した案件です。</p>
+            <a href="/works/workflow-report-system/" class="about-v2-text-link">請求・経費精算システムの事例を見る <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="about-v2-feature-outcomes">
+            <p class="about-v2-feature-outcomes-title">実際に改善できたこと</p>
+            <ul>
+              <li>スマートフォンから入力・確認できるようになった</li>
+              <li>入力ミスや確認漏れを減らせた</li>
+              <li>Excelへの転記・集計作業を減らせた</li>
+              <li>請求書や帳票の作成・印刷が楽になった</li>
+            </ul>
+          </div>
+        </article>
+
         <div class="about-v2-cases-grid">
           {selectedWorks.map((work) => (
             <a class="about-v2-case" href={`/works/${work.slug}/`}>
@@ -129,11 +168,25 @@ const process = [
       </div>
     </section>
 
+
+    <section class="about-v2-section about-v2-motivation" aria-labelledby="about-motivation-heading">
+      <div class="container about-v2-split">
+        <div>
+          <p class="about-v2-kicker">個人でも開発を始めた理由</p>
+          <h2 id="about-motivation-heading">もっと違う業界の仕事も、<br />知ってみたかった。</h2>
+        </div>
+        <div class="about-v2-readable">
+          <p>本業とは別に仕事を受けて、経験を増やしたいと思ったことが個人での開発を始めたきっかけです。収入を増やしたいという思いもありました。</p>
+          <p>もう一つは、さまざまな業界のシステムについて学びたかったこと。同じ開発でも、会社や業界が違えば困っていることも違います。これからも業界を限定せず、幅広いご相談に対応していきたいと考えています。</p>
+        </div>
+      </div>
+    </section>
+
     <section class="about-v2-section about-v2-process">
       <div class="container">
         <div class="about-v2-headline">
           <div><p class="about-v2-kicker">相談から納品まで</p><h2>依頼の進め方</h2></div>
-          <p>最初から細かい仕様書がなくても、今の作業を教えていただければ必要な内容を整理できます。</p>
+          <p>最初から仕様書がなくても大丈夫です。普段はココナラのメッセージを中心に、メールやチャットでも連絡を取りながら進めています。</p>
         </div>
         <ol class="about-v2-process-list">
           {process.map(([number,title,description]) => (
@@ -146,12 +199,28 @@ const process = [
       </div>
     </section>
 
+
+    <section class="about-v2-section about-v2-support" aria-labelledby="about-support-heading">
+      <div class="container about-v2-support-grid">
+        <div>
+          <p class="about-v2-kicker">納品後のサポート</p>
+          <h2 id="about-support-heading">納品して終わり、<br />にはしません。</h2>
+          <p>使い始めてからの不明点や、不具合についてもご相談いただけます。</p>
+        </div>
+        <div class="about-v2-support-points">
+          <div><strong>不具合・操作のご相談</strong><p>納品後に見つかった不具合の修正や、操作方法についてのご質問に対応します。</p></div>
+          <div><strong>追加機能・仕様変更</strong><p>新しい機能や変更が必要になった場合は、内容を確認して別途お見積もりします。</p></div>
+          <div><strong>継続的な保守も相談可能</strong><p>運用しながらの改善や継続的なサポートについても、必要に応じてご相談いただけます。</p></div>
+        </div>
+      </div>
+    </section>
+
     <section class="about-v2-contact">
       <div class="container about-v2-contact-grid">
         <div>
           <p class="about-v2-kicker">開発のご相談</p>
           <h2>使っているExcelや、<br />今の業務の話からでも。</h2>
-          <p>どんな作業を減らしたいか、現在どのように運用しているかをお知らせください。対応方法と作業範囲を確認します。</p>
+          <p>Excelの小さな修正、既存システムの改修・高速化、新しいWebシステムの開発まで対応しています。まだ作り方が決まっていなくても、今の仕事で困っていることからお聞かせください。</p>
         </div>
         <div class="about-v2-contact-actions">
           <a class="about-v2-primary" href="/contact/">サイトから相談する <span aria-hidden="true">→</span></a>
