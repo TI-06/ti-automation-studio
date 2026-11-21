@@ -133,6 +133,19 @@ try {
           if (clipped) issues.push(`home@${width}: process card outside readable width`);
         } catch(e) { issues.push(`home@${width}: process layout ${e.message}`); }
       }
+      if (name === 'tools') {
+        const previews=await page.locator('.tool-product-preview img').evaluateAll(imgs =>
+          imgs.map(img=>{
+            const r=img.getBoundingClientRect();
+            return {ratio:r.height/r.width,fit:getComputedStyle(img).objectFit};
+          })
+        );
+        if(previews.length!==4) issues.push(`tools@${width}: expected 4 images, got ${previews.length}`);
+        for(const preview of previews){
+          if(preview.fit!=='contain'||preview.ratio>.8)
+            issues.push(`tools@${width}: image cropped or stretched: ${JSON.stringify(preview)}`);
+        }
+      }
       if (name === 'services') {
         const count = await page.locator('.service-index-card').count();
         if (count !== 5) issues.push(`services@${width}: expected 5 services, got ${count}`);

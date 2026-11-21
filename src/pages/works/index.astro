@@ -9,6 +9,12 @@ const featuredWorks = featuredSlugs
   .map((slug) => works.find((work) => work.slug === slug))
   .filter((work): work is (typeof works)[number] => Boolean(work));
 const otherWorks = works.filter((work) => !featuredSlugs.includes(work.slug));
+const shortToolTitles: Record<string,string> = {
+  'excel-diff':'Excelの変更箇所を比較',
+  'data-cleaner':'CSV・Excelのデータ整理',
+  'dashboard-builder':'Excel・CSVのグラフ作成',
+  'automation-diagnosis':'業務自動化の簡易診断',
+};
 const shortWorkTitles: Record<string,string> = {
   'workflow-report-system':'請求・経費精算システム',
   'construction-site-operations':'建設現場の工程・安全管理',
@@ -173,7 +179,7 @@ const itemList = {
             </div>
             <div class="portfolio-card-body">
               <div class="portfolio-card-meta"><span>無料ツール</span><span>{tool.processing}</span></div>
-              <h3 class="portfolio-card-title">{tool.title}</h3>
+              <h3 class="portfolio-card-title">{shortToolTitles[tool.slug] ?? tool.title}</h3>
               <p class="portfolio-card-copy">{tool.description}</p>
               <div class="tags">{tool.technologies.slice(0, 3).map((tech) => <span class="tag">{tech}</span>)}</div>
               <div class="portfolio-card-footer"><span class="portfolio-card-link">このツールを使う →</span></div>

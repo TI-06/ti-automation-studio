@@ -106,3 +106,8 @@ body .tool-product-preview .preview-row{color:#dbe7f4;}
  body .home-work-card .card-title{font-size:1.23rem;}
  body .portfolio-card-title{font-size:1.25rem;}
 }
+
+/* ツール一覧：画像の切り抜きと黒い背景を避ける */
+body .tool-product-card figure.tool-product-preview{min-height:0;background:#eff5fb;color:#415b77;border-color:#dce6f2}
+body .tool-product-card .tool-product-preview img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;flex:none}
+body .tool-product-card .tool-product-preview figcaption{color:#526a84}
