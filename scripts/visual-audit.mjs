@@ -130,6 +130,8 @@ try {
             const newSource=await page.locator('[data-showcase-image]').getAttribute('src');
             const newTitle=await page.locator('[data-showcase-title]').textContent();
             const pressed=await sceneTabs.nth(1).getAttribute('aria-pressed');
+            const manualAutoplay=await page.locator('[data-showcase-switcher]').getAttribute('data-autoplay');
+            if(manualAutoplay!=='false') issues.push(`home@${width}: manual choice did not stop autoplay`);
             if(newSource!=='/portfolio/vehicle-management-sample.svg'||newTitle!=='車両管理'||pressed!=='true'){
               issues.push(`home@${width}: manual showcase switching failed`);
             }

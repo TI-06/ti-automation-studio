@@ -641,32 +641,112 @@ const faqs = [
 <script>
   const showcase = document.querySelector<HTMLElement>('[data-hero-showcase]');
   const switcher = showcase?.querySelector<HTMLElement>('[data-showcase-switcher]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (showcase && switcher) {
     const image = showcase.querySelector<HTMLImageElement>('[data-showcase-image]');
     const title = showcase.querySelector<HTMLElement>('[data-showcase-title]');
     const summary = showcase.querySelector<HTMLElement>('[data-showcase-summary]');
     const link = showcase.querySelector<HTMLAnchorElement>('[data-showcase-link]');
     const stage = showcase.querySelector<HTMLElement>('[data-showcase-stage]');
-    if (image && title && summary && link && stage) {
+    const buttons = Array.from(switcher.querySelectorAll<HTMLButtonElement>('[data-scene-image]'));
+    if (image && title && summary && link && stage && buttons.length > 1) {
       switcher.dataset.ready = 'true';
-      switcher.querySelectorAll<HTMLButtonElement>('[data-scene-image]').forEach((button) => {
-        button.addEventListener('click', () => {
-          if (button.getAttribute('aria-pressed') === 'true') return;
+      const duration = 5200;
+      let active = 0;
+      let rotationTimer: number | undefined;
+      let visible = !('IntersectionObserver' in window);
+      let hovering = false;
+      let focusing = false;
+      let manuallySelected = false;
+      const pause = () => {
+        window.clearTimeout(rotationTimer);
+        rotationTimer = undefined;
+        switcher.dataset.paused = 'true';
+      };
+      const select = (index: number, manual = false) => {
+        if (manual) manuallySelected = true;
+        if (index !== active) {
+          active = index;
+          const button = buttons[index];
           image.src = button.dataset.sceneImage ?? image.src;
           image.alt = (button.dataset.sceneTitle ?? '') + 'の公開用サンプル画面';
           title.textContent = button.dataset.sceneTitle ?? '';
           summary.textContent = button.dataset.sceneSummary ?? '';
           link.href = button.dataset.sceneLink ?? '/works';
           link.setAttribute('aria-label', (button.dataset.sceneTitle ?? '') + 'の事例を見る');
-          switcher.querySelectorAll('[data-scene-image]').forEach((item) => {
-            item.setAttribute('aria-pressed', String(item === button));
-            item.classList.toggle('is-current', item === button);
+          buttons.forEach((item, i) => {
+            item.setAttribute('aria-pressed', String(i === index));
+            item.classList.toggle('is-current', i === index);
           });
-          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            stage.animate([{opacity:0.55, transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}], {duration:280,easing:'ease-out'});
+          if (!reducedMotion.matches && stage.animate) {
+            stage.animate(
+              [{ opacity: 0.55, transform: 'translateY(14px) scale(.985)' },
+                { opacity: 1, transform: 'translateY(0) scale(1)' }],
+              { duration: 530, easing: 'cubic-bezier(.2,.75,.2,1)' }
+            );
           }
+        }
+      };
+      const schedule = () => {
+        pause();
+        const enabled = !reducedMotion.matches && !manuallySelected;
+        switcher.dataset.autoplay = String(enabled);
+        if (!enabled || !visible || hovering || focusing || document.hidden) return;
+        switcher.dataset.paused = 'false';
+        rotationTimer = window.setTimeout(() => {
+          select((active + 1) % buttons.length);
+          schedule();
+        }, duration);
+      };
+      buttons.forEach((button, index) => {
+        button.addEventListener('click', () => {
+          select(index, true);
+          schedule();
         });
       });
+      showcase.addEventListener('pointerenter', () => { hovering = true; pause(); });
+      showcase.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+      showcase.addEventListener('focusin', () => { focusing = true; pause(); });
+      showcase.addEventListener('focusout', () => {
+        focusing = showcase.contains(document.activeElement);
+        schedule();
+      });
+      document.addEventListener('visibilitychange', schedule);
+      reducedMotion.addEventListener('change', schedule);
+      if ('IntersectionObserver' in window) {
+        const visibility = new IntersectionObserver((entries) => {
+          visible = entries[0]?.isIntersecting ?? false;
+          schedule();
+        }, { threshold: 0.16 });
+        visibility.observe(showcase);
+      } else schedule();
     }
+  }
+
+  // スクロールした場所だけ、軽いフェードと移動で表示する。
+  // JavaScriptが無効な場合は通常表示。見える要素を永久に隠さない。
+  if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+    const targets = document.querySelectorAll<HTMLElement>(
+      '.benefit-item, .audience-card, .tool-card, .home-work-card, .service-linked, ' +
+      '.process-phase-card, .creator-identity, .recent-case-note'
+    );
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const element = entry.target as HTMLElement;
+        element.classList.add('motion-visible');
+        currentObserver.unobserve(element);
+        element.addEventListener('transitionend', (event) => {
+          if (event.target === element && event.propertyName === 'opacity') {
+            element.classList.remove('motion-pending', 'motion-visible');
+          }
+        }, { once: true });
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -18px 0px' });
+    targets.forEach((element, index) => {
+      element.style.setProperty('--motion-delay', `${index % 3 * 85}ms`);
+      element.classList.add('motion-pending');
+      observer.observe(element);
+    });
   }
 </script>
