@@ -133,3 +133,41 @@ body .tool-card .tags span{color:#48617a}
 body .tool-card{gap:13px}
 body .tool-card .card-title{margin-top:7px}
 @media (max-width:640px){.tool-card-preview{aspect-ratio:16/9}}
+
+/* 既存ページに残っていたダークテーマ固定色の修正 */
+body .about-page-hero p,
+body .about-story p,
+body .about-strength-copy p,
+body .about-longterm-copy p,
+body .about-personal-card p,
+body .about-profile-summary p,
+body .service-fit-grid li,
+body .service-related-links a,
+body .service-faq summary,
+body .portfolio-note strong,
+body .portfolio-card-footer,
+body .portfolio-card-copy,
+body .tool-seo-section p,
+body .tool-seo-section li,
+body .tool-product-copy ul { color:#50647b }
+body .about-belief-copy strong,
+body .about-longterm-copy strong,
+body .about-strength-copy strong {color:#223e5d}
+body .about-personal-card {background:#eef4fc;border-color:#d8e4f1}
+body .about-personal-card strong {color:#244361}
+body .about-personal-card p {color:#536a81}
+body .about-personal-note {color:#526981}
+body .case-visual-frame,body .portfolio-case-visual,body .portfolio-card-visual{background:#f0f5fb;border-color:#dce5ef;box-shadow:none}
+body .case-visual-frame figcaption{color:#61748b}
+body .portfolio-image-badge{background:#eef4fd;color:#336193}
+body .portfolio-featured-card,body .portfolio-case-card{color:#19344f}
+body .tool-app-badges span{color:#566e85}
+body .tool-workspace,body .tool-product-preview{
+ --bg:#0d1016; --surface:#161d28; --surface-2:#1d2736;--text:#f5f7fb;
+ --muted:#b8c6d7;--muted-strong:#e3ebf5;--soft:#9eafc4;
+ --accent:#91bcf4;--border:rgba(229,238,250,.18);--line:var(--border);
+ --border-strong:rgba(153,189,238,.35);
+}
+body .tool-workspace{color:#eaf1fa}
+body .tool-workspace h2,body .tool-workspace h3,body .tool-workspace label{color:#f1f5fb}
+body .tool-product-preview{color:#eaf1fa}
