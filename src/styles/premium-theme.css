@@ -887,3 +887,28 @@ body .faq-home-list details{background:transparent;border-bottom:1px solid #D9E1
  body .hero-grid>div:first-child,body .hero-showcase,body .showcase-window{animation:none!important;}
  body .motion-pending{opacity:1!important;transform:none!important;}
 }
+
+
+/* 視覚レビューの修正：改行途中の「に。」を作らず、文字を薄くしない */
+@media(min-width:1060px){
+  body .hero h1{font-size:clamp(3rem,3.65vw,3.65rem);letter-spacing:-.052em;}
+}
+@media(min-width:861px) and (max-width:1059px){
+  body .hero h1{font-size:clamp(2.45rem,3.9vw,3.3rem);letter-spacing:-.055em;}
+}
+@media(max-width:640px){
+  body .hero h1{font-size:clamp(1.7rem,7.9vw,2.5rem);letter-spacing:-.048em;}
+}
+@media(max-width:360px){
+  body .hero h1{font-size:1.64rem;}
+}
+@media(prefers-reduced-motion:no-preference){
+  /* 内容を極端に透過させると読めないため、スクロール演出は移動だけにする */
+  body .motion-pending{
+    opacity:1!important;
+    transform:translateY(12px);
+    transition:transform .36s cubic-bezier(.2,.73,.22,1) var(--motion-delay,0ms);
+  }
+  body .motion-pending.motion-visible{opacity:1!important;transform:translateY(0);}
+  body .motion-pending:not(.motion-visible){color:inherit;}
+}
