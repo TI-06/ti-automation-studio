@@ -39,7 +39,7 @@ export const services: ServiceDefinition[] = [
     eyebrow: 'Excel・VBA',
     hero: '転記・集計・帳票作成など、Excelで繰り返している作業を減らします。',
     visual: '/portfolio/new-excel.svg',
-    visualAlt: '複数のExcel表からデータを集約し、集計・レポート・帳票へ自動変換する業務フローのイメージ',
+    visualAlt: 'Excel入力・集計一覧の公開用サンプル画面',
     problems: [
       '毎日・毎月、同じセルや別ファイルへ転記している',
       '複数ブックを開いて集計し、最後に報告用の表を作っている',
@@ -100,7 +100,7 @@ export const services: ServiceDefinition[] = [
     eyebrow: 'GAS・Google Workspace',
     hero: 'スプレッドシート、Drive、Gmailなどをつないで一連の作業にします。',
     visual: '/portfolio/new-billing.svg',
-    visualAlt: '表計算、メール、ファイル保管、Web画面をGASでつなぎ業務を自動化するイメージ',
+    visualAlt: '請求・経費の申請・承認・帳票出力をまとめる公開用サンプル画面',
     problems: [
       'スプレッドシート入力後にメール送信やファイル作成を手動で行っている',
       '複数人で使う表が増え、どこを更新すればいいか分かりにくい',
@@ -161,7 +161,7 @@ export const services: ServiceDefinition[] = [
     eyebrow: 'Python・データ処理',
     hero: 'CSVやExcelの大量データをまとめて検証・変換・集計します。',
     visual: '/portfolio/new-bulk.svg',
-    visualAlt: '大量のCSVやExcelファイルが処理エンジンを通り、整理済みデータと分析結果へ変換されるイメージ',
+    visualAlt: 'CSVファイルの取込・確認・出力を行う公開用サンプル画面',
     problems: ['CSVやExcelを毎回同じルールで加工している', 'ファイル数が多く、開いて確認するだけで時間がかかる', 'データ形式の違いや入力ミスを目視で探している', '数万〜数十万行の処理でExcelが重くなる'],
     capabilities: [
       { title: '一括変換', description: '複数ファイルをまとめて読み込み、列追加・置換・結合・分割・形式変換を実行します。' },
