@@ -7,6 +7,8 @@ const personStructuredData = {
   '@type': 'Person',
   name: 'TI AUTOMATION STUDIO 制作者',
   jobTitle: 'システムエンジニア',
+  alternateName: 'たく０６',
+  sameAs: ['https://coconala.com/users/5379632'],
   description: '現役SEとして約10年、本業で業務システム開発・改修に携わりながら、Excel・GAS・Python・Web・APIを使った業務改善・自動化にも対応しています。',
   knowsAbout: ['業務自動化', 'Excel', 'VBA', 'Google Apps Script', 'Python', 'Webシステム', 'API連携', 'AI活用'],
   url: Astro.site ? new URL('/about', Astro.site).toString() : Astro.url.toString(),
@@ -30,17 +32,21 @@ const principles = [
 ---
 <BaseLayout
   title="制作者について"
-  description="TI AUTOMATION STUDIOの制作者プロフィール。30代の現役SEとして約10年、Excel・GAS・Python・Web・APIを使った業務改善や社内ツール開発に対応しています。"
+  description="TI AUTOMATION STUDIOの制作者紹介。Excel・GAS・Python・Webによる業務自動化と社内システム開発を、現役SEが相談から対応します。"
   structuredData={personStructuredData}
 >
   <section class="page-hero about-page-hero">
     <div class="container reveal">
       <p class="eyebrow">制作者について</p>
-      <h1>30代の現役SEです。<br />相談から開発まで直接対応しています。</h1>
+      <h1>現役SEが、相談から開発まで<br />直接対応します。</h1>
       <p>本業では業務システムの開発・改修に約10年携わっています。個人でも、Excel・GAS・Python・Webを使った業務改善や社内ツールの開発を続けています。</p>
+      <div class="about-identity-inline">
+        <div class="brand-avatar brand-avatar-large"><img src="https://dplhqivlpbfks.cloudfront.net/resize/coconala_profile/100x100/970bb72ec72e63a53e816fab082e2a5e6c884a5c72f90b8d2eed30e6332bd001/original/27393760/2762128db84ffa6cd687593b1ed33f2d661271f354f9c8c8b4ecf74e76a2ceaa.png" alt="ココナラで使用しているキャラクターアイコン" width="100" height="100" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span aria-hidden="true">TI</span></div>
+        <div><strong>たく０６ / TI AUTOMATION STUDIO</strong><p>ココナラでもシステム開発・業務改善のご相談を受けています。</p><a href="https://coconala.com/users/5379632" target="_blank" rel="noopener noreferrer">プロフィール・実績を見る ↗</a></div>
+      </div>
       <div class="about-hero-meta" aria-label="制作者概要">
         <span>システム開発 約10年</span>
-        <span>個別開発・業務改善 約100件</span>
+        <span>ココナラ販売実績 200件以上</span>
         <span>Excel / GAS / Python / Web / API</span>
       </div>
     </div>
@@ -52,7 +58,7 @@ const principles = [
         <div><span>年代</span><strong>30代</strong></div>
         <div><span>本業</span><strong>システムエンジニア</strong></div>
         <div><span>経験</span><strong>システム開発 約10年</strong></div>
-        <div><span>個別対応</span><strong>開発・業務改善 約100件</strong></div>
+        <div><span>公開実績</span><strong><a href="https://coconala.com/users/5379632" target="_blank" rel="noopener noreferrer">ココナラで200件以上 ↗</a></strong></div>
       </aside>
 
       <div class="about-story">

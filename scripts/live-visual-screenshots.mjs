@@ -21,7 +21,7 @@ for (const viewport of configurations) {
    return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,found};
  });
  console.log('AUDIT_METRICS_'+viewport.width+' '+JSON.stringify(report));
- const shots=[['first',null],['tool','.tool-card-preview'],['works','.home-work-visual']];
+ const shots=[['first',null],['tool','.tool-card-preview'],['works','.home-work-visual'],['character','.creator-identity']];
  for(const [name,selector] of shots){
    if(selector && await page.locator(selector).count()===0)continue;
    if(selector)await page.locator(selector).first().scrollIntoViewIfNeeded();
@@ -29,7 +29,7 @@ for (const viewport of configurations) {
    const b=await page.screenshot({type:'jpeg',quality:52,fullPage:false});
    console.log('AUDIT_IMAGE_'+viewport.width+'_'+name+'='+b.toString('base64'));
  }
- for(const [routeName,route,sel] of [['works','/works','.portfolio-featured-card .portfolio-card-visual'],['tools','/tools','.tool-product-card']]){
+ for(const [routeName,route,sel] of [['works','/works','.portfolio-featured-card .portfolio-card-visual'],['tools','/tools','.tool-product-card'],['services','/services','.service-index-card'],['about','/about','.about-identity-inline']]){
    await page.goto(new URL(route,target).toString(),{waitUntil:'domcontentloaded',timeout:45000});
    await page.evaluate(()=>document.fonts.ready);
    const location=page.locator(sel).first();

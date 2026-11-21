@@ -7,6 +7,12 @@ import { solutions } from '../data/solutions';
 import '../styles/portfolio.css';
 
 const featuredWorkSlugs = ['workflow-report-system', 'construction-site-operations', 'learner-progress-management', 'ec-api-integration'];
+// 元の顧客情報を含まない、実案件に基づく公開用のサンプル画面
+const heroShowcases = [
+  { title:'請求・経費精算管理', summary:'申請・承認・帳票出力を、一つの画面で。', image:'/portfolio/new-billing.svg', href:'/works/workflow-report-system', label:'請求・承認' },
+  { title:'車両管理', summary:'車両台帳から車検期限、点検履歴まで。', image:'/portfolio/vehicle-management-sample.svg', href:'/works', label:'車両管理' },
+  { title:'受講者・講習管理', summary:'申込・受講日・受講状況を分かりやすく。', image:'/portfolio/new-learner.svg', href:'/works/learner-progress-management', label:'受講管理' },
+] as const;
 const featuredWorks = featuredWorkSlugs
   .map((slug) => works.find((work) => work.slug === slug))
   .filter((work): work is (typeof works)[number] => Boolean(work));
@@ -84,20 +90,39 @@ const faqs = [
     <div class="container hero-grid reveal">
       <div>
         <p class="eyebrow">業務自動化・社内ツール開発</p>
-        <h1><span class="hero-line">Excelの手作業を、</span><span class="hero-line accent">使いやすい仕組みに。</span></h1>
-        <p class="hero-copy">転記・集計・帳票作成・データ加工・複数人での管理など、今の業務で時間がかかっている部分を確認し、Excel・GAS・Python・Webを使い分けて改善します。既存ファイルの修正から新しい業務ツールの開発まで対応しています。</p>
+        <h1><span class="hero-line">毎日の手作業を、</span><span class="hero-line accent">使いやすい仕組みに。</span></h1>
+        <p class="hero-copy">毎月の集計、請求書、在庫・申請の管理など。今のやり方を確認して、Excelの修正から社内Webシステムの開発まで対応します。</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="/contact">まずは無料相談 <span aria-hidden="true">→</span></a>
-          <a class="btn" href="/works">開発実績を見る <span aria-hidden="true">→</span></a>
           <a class="btn btn-outline" href="/tools">無料ツールを使う <span aria-hidden="true">→</span></a>
+          <a class="btn" href="/works">開発実績を見る <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-trust-inline">
+          <div class="brand-avatar brand-avatar-small"><img src="https://dplhqivlpbfks.cloudfront.net/resize/coconala_profile/100x100/970bb72ec72e63a53e816fab082e2a5e6c884a5c72f90b8d2eed30e6332bd001/original/27393760/2762128db84ffa6cd687593b1ed33f2d661271f354f9c8c8b4ecf74e76a2ceaa.png" alt="ココナラで使用中のキャラクターアイコン" width="100" height="100" decoding="async" referrerpolicy="no-referrer" /><span aria-hidden="true">TI</span></div>
+          <div><strong>現役SEが直接お話を伺います。</strong><a href="https://coconala.com/users/5379632" target="_blank" rel="noopener noreferrer">ココナラの販売実績200件以上を確認 <span aria-hidden="true">↗</span></a></div>
         </div>
       </div>
       <div class="hero-visual-column">
-        <img class="hero-product-preview" src="/images/hero-workspace.svg" width="1440" height="900" alt="請求管理・車両管理・無料ツールを示す日本語のサンプル画面" decoding="async" fetchpriority="high" />
-        <aside class="hero-side" aria-label="相談できる内容">
-        <strong>こんな段階から相談できます</strong>
-        <p>「毎月同じ作業に時間がかかる」「今のExcelを直したい」「何で作ればいいか分からない」といった段階から相談できます。</p>
-        </aside>
+        <div class="hero-showcase" data-hero-showcase>
+          <div class="showcase-window">
+            <div class="showcase-topbar"><span class="showcase-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>開発画面のサンプル</span><span class="showcase-live"><i aria-hidden="true"></i> 実務の画面を再現</span></div>
+            <div class="showcase-screen" data-showcase-stage>
+              <img src={heroShowcases[0].image} width="1440" height="900" alt="請求・経費精算管理の公開用サンプル画面" fetchpriority="high" decoding="async" data-showcase-image />
+            </div>
+            <div class="showcase-caption">
+              <div><span class="showcase-overline">開発事例から</span><strong data-showcase-title>{heroShowcases[0].title}</strong><p data-showcase-summary>{heroShowcases[0].summary}</p></div>
+              <a data-showcase-link href={heroShowcases[0].href} aria-label="請求・経費精算管理の事例を見る">事例を見る <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="showcase-switcher" data-showcase-switcher aria-label="画面のサンプルを切り替える">
+            {heroShowcases.map((scene, index) => (
+              <button type="button" class:list={['showcase-tab', {'is-current':index===0}]} aria-pressed={index===0}
+                data-scene-image={scene.image} data-scene-title={scene.title} data-scene-summary={scene.summary} data-scene-link={scene.href} data-scene-label={scene.label}>
+                <span class="showcase-tab-number">{String(index+1).padStart(2,'0')}</span>{scene.label}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -122,11 +147,14 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section-tight">
-    <div class="container metrics" aria-label="実績概要">
-      <div class="metric"><span class="metric-value">約10年</span><span class="metric-label">システム開発の実務経験</span></div>
-      <div class="metric"><span class="metric-value">約100件</span><span class="metric-label">個別開発・業務改善の対応実績</span></div>
-      <div class="metric"><span class="metric-value">Excel〜Web</span><span class="metric-label">業務に合わせて技術を選択</span></div>
+  <section class="section-tight growth-benefits" aria-label="相談できる内容">
+    <div class="container">
+      <div class="benefits-heading"><p class="eyebrow">ご相談いただけること</p><h2>今あるものを活かすところから、新しいシステムまで。</h2></div>
+      <div class="benefit-grid">
+        <a class="benefit-item" href="/services/excel-automation/"><span class="benefit-icon" aria-hidden="true"><Icon name="spreadsheet" size={24} /></span><h3>ExcelやGASの修正</h3><p>エラー、転記、集計、帳票作成。今のファイルを残した改修にも対応します。</p><span class="benefit-link">詳しく見る ↗</span></a>
+        <a class="benefit-item" href="/works"><span class="benefit-icon" aria-hidden="true"><Icon name="monitor" size={24} /></span><h3>社内で使うシステムの開発</h3><p>請求、在庫、車両、受講者など。入力から検索、承認まで業務に合わせます。</p><span class="benefit-link">開発事例を見る ↗</span></a>
+        <a class="benefit-item" href="/contact"><span class="benefit-icon" aria-hidden="true"><Icon name="workflow" size={24} /></span><h3>運用に合わせた追加改修</h3><p>動かし始めてからの改善や、使いにくい画面の見直しも相談できます。</p><span class="benefit-link">相談する ↗</span></a>
+      </div>
     </div>
   </section>
 
@@ -176,8 +204,8 @@ const faqs = [
   <section class="section">
     <div class="container">
       <p class="eyebrow">開発実績</p>
-      <h2 class="section-title">業務で使う仕組みを、実例でご紹介します。</h2>
-      <p class="section-lead">顧客名や実データは出していません。どんな作業に困っていて、どこまでシステム化したかを中心にまとめています。</p>
+      <h2 class="section-title">開発したシステムを、画面で紹介します。</h2>
+      <p class="section-lead">実際の案件をもとに、画面の動きや業務の流れが分かるよう、顧客情報を伏せたサンプルで紹介しています。</p>
       <div class="card-grid">
         {featuredWorks.map((work) => (
           <a class="work-card home-work-card" href={`/works/${work.slug}`}>
@@ -188,7 +216,7 @@ const faqs = [
               <h3 class="card-title">{shortWorkTitles[work.slug] ?? work.title}</h3>
               <p class="card-copy">{work.summary}</p>
             </div>
-            <div class="tags">{work.technologies.slice(0, 4).map((tech) => <span class="tag">{tech}</span>)}</div>
+            <div class="tags">{work.technologies.slice(0, 3).map((tech) => <span class="tag">{tech}</span>)}</div>
           </a>
         ))}
       </div>
@@ -294,7 +322,11 @@ const faqs = [
         <h2 class="section-title">相談から開発まで、直接対応します。</h2>
       </div>
       <div class="creator-intro-copy">
-        <p>本業では現役SEとして、業務システムの開発・改修に約10年携わっています。個人でも、Excel・GAS・Python・Webを使った業務改善や社内ツールの開発を続けています。</p>
+        <div class="creator-identity">
+          <div class="brand-avatar brand-avatar-large"><img src="https://dplhqivlpbfks.cloudfront.net/resize/coconala_profile/100x100/970bb72ec72e63a53e816fab082e2a5e6c884a5c72f90b8d2eed30e6332bd001/original/27393760/2762128db84ffa6cd687593b1ed33f2d661271f354f9c8c8b4ecf74e76a2ceaa.png" alt="ココナラでも使用しているキャラクターアイコン" width="100" height="100" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span aria-hidden="true">TI</span></div>
+          <div><strong>TI AUTOMATION STUDIO</strong><p>ココナラでは「たく０６」として活動しています。小さな修正から業務システムまで、直接ご相談を受けています。</p><a href="https://coconala.com/users/5379632" target="_blank" rel="noopener noreferrer">ココナラの実績・評価を確認する ↗</a></div>
+        </div>
+        <p>業務システムの開発・改修を続けている現役SEです。Excel・GAS・Python・Webを、現在の業務に合わせて使い分けています。</p>
         <p>作るものを先に決めるのではなく、現在のファイルや手順を確認して、「どこを変えると作業が減るか」から考える進め方をしています。</p>
         <div class="hero-actions">
           <a class="btn" href="/about">制作者について詳しく見る <span aria-hidden="true">→</span></a>
@@ -336,7 +368,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="cta-band">
+  <section class="cta-band growth-final-cta">
     <div class="container cta-band-inner">
       <div>
         <p class="eyebrow">問い合わせ</p>
@@ -605,3 +637,36 @@ const faqs = [
     }
   }
 </style>
+
+<script>
+  const showcase = document.querySelector<HTMLElement>('[data-hero-showcase]');
+  const switcher = showcase?.querySelector<HTMLElement>('[data-showcase-switcher]');
+  if (showcase && switcher) {
+    const image = showcase.querySelector<HTMLImageElement>('[data-showcase-image]');
+    const title = showcase.querySelector<HTMLElement>('[data-showcase-title]');
+    const summary = showcase.querySelector<HTMLElement>('[data-showcase-summary]');
+    const link = showcase.querySelector<HTMLAnchorElement>('[data-showcase-link]');
+    const stage = showcase.querySelector<HTMLElement>('[data-showcase-stage]');
+    if (image && title && summary && link && stage) {
+      switcher.dataset.ready = 'true';
+      switcher.querySelectorAll<HTMLButtonElement>('[data-scene-image]').forEach((button) => {
+        button.addEventListener('click', () => {
+          if (button.getAttribute('aria-pressed') === 'true') return;
+          image.src = button.dataset.sceneImage ?? image.src;
+          image.alt = (button.dataset.sceneTitle ?? '') + 'の公開用サンプル画面';
+          title.textContent = button.dataset.sceneTitle ?? '';
+          summary.textContent = button.dataset.sceneSummary ?? '';
+          link.href = button.dataset.sceneLink ?? '/works';
+          link.setAttribute('aria-label', (button.dataset.sceneTitle ?? '') + 'の事例を見る');
+          switcher.querySelectorAll('[data-scene-image]').forEach((item) => {
+            item.setAttribute('aria-pressed', String(item === button));
+            item.classList.toggle('is-current', item === button);
+          });
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            stage.animate([{opacity:0.55, transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}], {duration:280,easing:'ease-out'});
+          }
+        });
+      });
+    }
+  }
+</script>
