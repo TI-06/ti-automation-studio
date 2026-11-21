@@ -26,8 +26,8 @@ export const stories: Story[] = [
     "format": "開発現場から",
     "publishedAt": "2026-11-21",
     "updatedAt": "2026-11-21",
-    "hero": "/eyecatches/stories/invoice-after-approval.webp",
-    "heroAlt": "記事の内容を紹介するイメージ画像",
+    "hero": "/eyecatches/stories-v2/invoice-after-approval.webp",
+    "heroAlt": "請求書と提出後の承認・差戻しの流れを描いた画像",
     "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
     "relatedWorkSlug": "workflow-report-system",
     "relatedGuideSlug": "gas-web-app-development",
@@ -46,8 +46,8 @@ export const stories: Story[] = [
       },
       {
         "type": "figure",
-        "src": "/eyecatches/stories/invoice-after-approval.webp",
-        "alt": "記事内容をもとに制作した説明用のイメージ画像",
+        "src": "/eyecatches/stories-v2/invoice-after-approval.webp",
+        "alt": "請求書と提出後の承認・差戻しの流れを描いた画像",
         "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
       },
       {
@@ -137,8 +137,8 @@ export const stories: Story[] = [
     "format": "道具の選び方",
     "publishedAt": "2026-11-21",
     "updatedAt": "2026-11-21",
-    "hero": "/eyecatches/stories/excel-or-web-choice.webp",
-    "heroAlt": "記事の内容を紹介するイメージ画像",
+    "hero": "/eyecatches/stories-v2/excel-or-web-choice.webp",
+    "heroAlt": "Excelの表とWebアプリを比較する画像",
     "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
     "relatedWorkSlug": "excel-business-application",
     "relatedGuideSlug": "manual-work-automation",
@@ -187,8 +187,8 @@ export const stories: Story[] = [
       },
       {
         "type": "figure",
-        "src": "/eyecatches/stories/excel-or-web-choice.webp",
-        "alt": "記事内容をもとに制作した説明用のイメージ画像",
+        "src": "/eyecatches/stories-v2/excel-or-web-choice.webp",
+        "alt": "Excelの表とWebアプリを比較する画像",
         "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
       },
       {
@@ -248,8 +248,8 @@ export const stories: Story[] = [
     "format": "業種ごとの考え方",
     "publishedAt": "2026-11-21",
     "updatedAt": "2026-11-21",
-    "hero": "/eyecatches/stories/vehicle-register-first.webp",
-    "heroAlt": "記事の内容を紹介するイメージ画像",
+    "hero": "/eyecatches/stories-v2/vehicle-register-first.webp",
+    "heroAlt": "車両台帳と修理・点検記録を整理した画像",
     "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
     "relatedGuideSlug": "manual-work-automation",
     "blocks": [
@@ -267,8 +267,8 @@ export const stories: Story[] = [
       },
       {
         "type": "figure",
-        "src": "/eyecatches/stories/vehicle-register-first.webp",
-        "alt": "記事内容をもとに制作した説明用のイメージ画像",
+        "src": "/eyecatches/stories-v2/vehicle-register-first.webp",
+        "alt": "車両台帳と修理・点検記録を整理した画像",
         "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
       },
       {
@@ -353,8 +353,8 @@ export const stories: Story[] = [
     "format": "トラブルの切り分け",
     "publishedAt": "2026-11-21",
     "updatedAt": "2026-11-21",
-    "hero": "/eyecatches/stories/csv-import-stops.webp",
-    "heroAlt": "記事の内容を紹介するイメージ画像",
+    "hero": "/eyecatches/stories-v2/csv-import-stops.webp",
+    "heroAlt": "CSVの文字コードやデータ形式を点検する画像",
     "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
     "relatedToolSlug": "data-cleaner",
     "relatedGuideSlug": "csv-bulk-processing",
@@ -378,8 +378,8 @@ export const stories: Story[] = [
       },
       {
         "type": "figure",
-        "src": "/eyecatches/stories/csv-import-stops.webp",
-        "alt": "記事内容をもとに制作した説明用のイメージ画像",
+        "src": "/eyecatches/stories-v2/csv-import-stops.webp",
+        "alt": "CSVの文字コードやデータ形式を点検する画像",
         "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
       },
       {
@@ -434,8 +434,8 @@ export const stories: Story[] = [
     "format": "使いやすさの話",
     "publishedAt": "2026-11-21",
     "updatedAt": "2026-11-21",
-    "hero": "/eyecatches/stories/mobile-business-forms.webp",
-    "heroAlt": "記事の内容を紹介するイメージ画像",
+    "hero": "/eyecatches/stories-v2/mobile-business-forms.webp",
+    "heroAlt": "現場で使うスマートフォンの業務入力画面を描いた画像",
     "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
     "relatedWorkSlug": "construction-site-operations",
     "blocks": [
@@ -453,8 +453,8 @@ export const stories: Story[] = [
       },
       {
         "type": "figure",
-        "src": "/eyecatches/stories/mobile-business-forms.webp",
-        "alt": "記事内容をもとに制作した説明用のイメージ画像",
+        "src": "/eyecatches/stories-v2/mobile-business-forms.webp",
+        "alt": "現場で使うスマートフォンの業務入力画面を描いた画像",
         "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
       },
       {
@@ -514,8 +514,8 @@ export const stories: Story[] = [
     "format": "処理が遅いとき",
     "publishedAt": "2026-11-21",
     "updatedAt": "2026-11-21",
-    "hero": "/eyecatches/stories/gas-slow-first-check.webp",
-    "heroAlt": "記事の内容を紹介するイメージ画像",
+    "hero": "/eyecatches/stories-v2/gas-slow-first-check.webp",
+    "heroAlt": "GASの処理速度と改善のポイントを表す画像",
     "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
     "relatedGuideSlug": "gas-performance",
     "blocks": [
@@ -554,8 +554,8 @@ export const stories: Story[] = [
       },
       {
         "type": "figure",
-        "src": "/eyecatches/stories/gas-slow-first-check.webp",
-        "alt": "記事内容をもとに制作した説明用のイメージ画像",
+        "src": "/eyecatches/stories-v2/gas-slow-first-check.webp",
+        "alt": "GASの処理速度と改善のポイントを表す画像",
         "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
       },
       {
@@ -610,8 +610,8 @@ export const stories: Story[] = [
     "format": "依頼の前に",
     "publishedAt": "2026-11-21",
     "updatedAt": "2026-11-21",
-    "hero": "/eyecatches/stories/development-quote-scope.webp",
-    "heroAlt": "記事の内容を紹介するイメージ画像",
+    "hero": "/eyecatches/stories-v2/development-quote-scope.webp",
+    "heroAlt": "業務システム開発の見積範囲と確認事項をまとめた画像",
     "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
     "relatedGuideSlug": "business-automation-outsourcing",
     "blocks": [
@@ -635,8 +635,8 @@ export const stories: Story[] = [
       },
       {
         "type": "figure",
-        "src": "/eyecatches/stories/development-quote-scope.webp",
-        "alt": "記事内容をもとに制作した説明用のイメージ画像",
+        "src": "/eyecatches/stories-v2/development-quote-scope.webp",
+        "alt": "業務システム開発の見積範囲と確認事項をまとめた画像",
         "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
       },
       {
@@ -716,8 +716,8 @@ export const stories: Story[] = [
     "format": "無料で試す",
     "publishedAt": "2026-11-21",
     "updatedAt": "2026-11-21",
-    "hero": "/eyecatches/stories/excel-csv-cleanup.webp",
-    "heroAlt": "記事の内容を紹介するイメージ画像",
+    "hero": "/eyecatches/stories-v2/excel-csv-cleanup.webp",
+    "heroAlt": "Excel集計で重複や空欄を確認するイメージ画像",
     "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
     "relatedToolSlug": "data-cleaner",
     "relatedGuideSlug": "csv-bulk-processing",
@@ -762,8 +762,8 @@ export const stories: Story[] = [
       },
       {
         "type": "figure",
-        "src": "/eyecatches/stories/excel-csv-cleanup.webp",
-        "alt": "記事内容をもとに制作した説明用のイメージ画像",
+        "src": "/eyecatches/stories-v2/excel-csv-cleanup.webp",
+        "alt": "Excel集計で重複や空欄を確認するイメージ画像",
         "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
       },
       {
@@ -818,8 +818,8 @@ export const stories: Story[] = [
     "format": "作り手の視点",
     "publishedAt": "2026-11-21",
     "updatedAt": "2026-11-21",
-    "hero": "/eyecatches/stories/tool-not-selling.webp",
-    "heroAlt": "記事の内容を紹介するイメージ画像",
+    "hero": "/eyecatches/stories-v2/tool-not-selling.webp",
+    "heroAlt": "作成したツールを使ってもらうための導線を描いた画像",
     "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
     "relatedToolSlug": "automation-diagnosis",
     "blocks": [
@@ -833,8 +833,8 @@ export const stories: Story[] = [
       },
       {
         "type": "figure",
-        "src": "/eyecatches/stories/tool-not-selling.webp",
-        "alt": "記事内容をもとに制作した説明用のイメージ画像",
+        "src": "/eyecatches/stories-v2/tool-not-selling.webp",
+        "alt": "作成したツールを使ってもらうための導線を描いた画像",
         "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
       },
       {
@@ -899,8 +899,8 @@ export const stories: Story[] = [
     "format": "印刷の落とし穴",
     "publishedAt": "2026-11-21",
     "updatedAt": "2026-11-21",
-    "hero": "/eyecatches/stories/pdf-print-margins.webp",
-    "heroAlt": "記事の内容を紹介するイメージ画像",
+    "hero": "/eyecatches/stories-v2/pdf-print-margins.webp",
+    "heroAlt": "PDFの印刷余白と綴じ穴への対策を示した画像",
     "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
     "relatedWorkSlug": "pdf-document-automation",
     "relatedGuideSlug": "excel-pdf-automation",
@@ -919,8 +919,8 @@ export const stories: Story[] = [
       },
       {
         "type": "figure",
-        "src": "/eyecatches/stories/pdf-print-margins.webp",
-        "alt": "記事内容をもとに制作した説明用のイメージ画像",
+        "src": "/eyecatches/stories-v2/pdf-print-margins.webp",
+        "alt": "PDFの印刷余白と綴じ穴への対策を示した画像",
         "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
       },
       {
@@ -980,8 +980,8 @@ export const stories: Story[] = [
     "format": "仕組みの注意点",
     "publishedAt": "2026-11-21",
     "updatedAt": "2026-11-21",
-    "hero": "/eyecatches/stories/login-is-not-access-control.webp",
-    "heroAlt": "記事の内容を紹介するイメージ画像",
+    "hero": "/eyecatches/stories-v2/login-is-not-access-control.webp",
+    "heroAlt": "ログインとサーバー側の権限確認を表す画像",
     "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
     "relatedGuideSlug": "gas-web-app-development",
     "blocks": [
@@ -995,8 +995,8 @@ export const stories: Story[] = [
       },
       {
         "type": "figure",
-        "src": "/eyecatches/stories/login-is-not-access-control.webp",
-        "alt": "記事内容をもとに制作した説明用のイメージ画像",
+        "src": "/eyecatches/stories-v2/login-is-not-access-control.webp",
+        "alt": "ログインとサーバー側の権限確認を表す画像",
         "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
       },
       {
@@ -1060,8 +1060,8 @@ export const stories: Story[] = [
     "format": "長く使うために",
     "publishedAt": "2026-11-21",
     "updatedAt": "2026-11-21",
-    "hero": "/eyecatches/stories/backup-five-generations.webp",
-    "heroAlt": "記事の内容を紹介するイメージ画像",
+    "hero": "/eyecatches/stories-v2/backup-five-generations.webp",
+    "heroAlt": "バックアップデータを復元して確認する様子を描いた画像",
     "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
     "relatedGuideSlug": "business-automation-outsourcing",
     "blocks": [
@@ -1079,8 +1079,8 @@ export const stories: Story[] = [
       },
       {
         "type": "figure",
-        "src": "/eyecatches/stories/backup-five-generations.webp",
-        "alt": "記事内容をもとに制作した説明用のイメージ画像",
+        "src": "/eyecatches/stories-v2/backup-five-generations.webp",
+        "alt": "バックアップデータを復元して確認する様子を描いた画像",
         "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
       },
       {
@@ -1140,8 +1140,8 @@ export const stories: Story[] = [
     "format": "サイトの見せ方",
     "publishedAt": "2026-11-21",
     "updatedAt": "2026-11-21",
-    "hero": "/eyecatches/stories/small-business-website-trust.webp",
-    "heroAlt": "記事の内容を紹介するイメージ画像",
+    "hero": "/eyecatches/stories-v2/small-business-website-trust.webp",
+    "heroAlt": "制作実績から開発相談へつなぐサイトを描いた画像",
     "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
     "relatedGuideSlug": "business-automation-outsourcing",
     "blocks": [
@@ -1159,8 +1159,8 @@ export const stories: Story[] = [
       },
       {
         "type": "figure",
-        "src": "/eyecatches/stories/small-business-website-trust.webp",
-        "alt": "記事内容をもとに制作した説明用のイメージ画像",
+        "src": "/eyecatches/stories-v2/small-business-website-trust.webp",
+        "alt": "制作実績から開発相談へつなぐサイトを描いた画像",
         "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
       },
       {
