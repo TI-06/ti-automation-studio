@@ -6,10 +6,13 @@
   "scripts": {
     "dev": "astro dev",
     "build": "wrangler types && astro check && astro build",
-    "preview": "astro build && astro preview",
+    "preview": "node scripts/unpack-eyecatches.mjs && astro build && astro preview",
     "test": "vitest run",
-    "deploy": "astro build && wrangler deploy",
-    "cf-typegen": "wrangler types"
+    "deploy": "node scripts/unpack-eyecatches.mjs && astro build && wrangler deploy",
+    "cf-typegen": "wrangler types",
+    "predev": "node scripts/unpack-eyecatches.mjs",
+    "prebuild": "node scripts/unpack-eyecatches.mjs",
+    "pretest": "node scripts/unpack-eyecatches.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "latest",
