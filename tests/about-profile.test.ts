@@ -28,7 +28,7 @@ describe('制作者プロフィール導線', () => {
 describe('制作者についてページ', () => {
   it('経験と対応領域を具体的に説明する', () => {
     expect(existsSync(aboutUrl)).toBe(true);
-    expect(aboutSource).toContain('30代の現役SE');
+    expect(aboutSource).toContain('現役SEが、相談から開発まで');
     expect(aboutSource).toContain('システム開発 約10年');
     expect(aboutSource).toContain('Excel・VBA');
     expect(aboutSource).toContain('Google Apps Script');

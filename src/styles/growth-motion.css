@@ -242,3 +242,11 @@ body .home-work-visual img,body .service-index-card-visual img{transform:none!im
     font-weight:740;font-size:.85rem;min-height:30px;padding:2px 0;
   }
 }
+
+/* 下層ページは最初の事例が早く見える余白に調整 */
+body .page-hero{padding-top:clamp(62px,7.4vw,105px);padding-bottom:clamp(35px,4vw,60px);}
+body .about-page-hero h1{font-size:clamp(2.15rem,3.7vw,3.6rem);font-weight:770;line-height:1.32;letter-spacing:-.045em;}
+@media(max-width:560px){
+  body .page-hero{padding-top:64px;padding-bottom:27px;}
+  body .about-page-hero h1{font-size:clamp(1.85rem,8.1vw,2.3rem);line-height:1.4;}
+}
