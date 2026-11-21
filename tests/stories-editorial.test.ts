@@ -27,7 +27,7 @@ describe('読みもの13本の品質と導線',()=>{
  });
  it('記事ごとの軽量WebP画像は内容に合う代替文字と注記を持つ',()=>{
   for(const s of stories){
-    expect(s.hero).toBe('/eyecatches/'+(new Set(['mobile-business-forms','development-quote-scope','excel-csv-cleanup']).has(s.slug)?'stories-v3':'stories-v2')+'/'+s.slug+'.webp');
+    expect(s.hero).toBe('/eyecatches/'+(new Set(['development-quote-scope','excel-csv-cleanup','tool-not-selling']).has(s.slug)?'stories-v4':(s.slug==='mobile-business-forms'?'stories-v3':'stories-v2'))+'/'+s.slug+'.webp');
     const file=new URL('../public'+s.hero,import.meta.url);
     expect(existsSync(file)).toBe(true);
     const bytes=readFileSync(file);

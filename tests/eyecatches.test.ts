@@ -18,7 +18,7 @@ describe('開発事例・読みもの・技術ガイドのアイキャッチ', (
     expect(images).toHaveLength(41);
     expect(new Set(images).size).toBe(41);
     for (const image of images) {
-      expect(image).toMatch(/^\/eyecatches\/(stories-v2|stories-v3|works-v2|guides)\/[a-z0-9-]+\.webp$/);
+      expect(image).toMatch(/^\/eyecatches\/(stories-v2|stories-v3|stories-v4|works-v2|guides)\/[a-z0-9-]+\.webp$/);
       const f = new URL(`../public${image}`, import.meta.url);
       expect(existsSync(f), image).toBe(true);
       const bytes = readFileSync(f);

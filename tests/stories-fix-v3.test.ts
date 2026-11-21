@@ -10,7 +10,7 @@ describe('読みもの3件の見切れた画像を差し替え', () => {
    const story = stories.find(x=>x.slug===slug);
    expect(story).toBeDefined();
    if (!story) continue;
-   expect(story.hero).toBe(`/eyecatches/stories-v3/${slug}.webp`);
+   expect(story.hero).toBe(`/eyecatches/${slug==='mobile-business-forms'?'stories-v3':'stories-v4'}/${slug}.webp`);
    const bytes=readFileSync(new URL(`../public${story.hero}`,import.meta.url));
    expect(bytes.toString('ascii',0,4)).toBe('RIFF');
    expect(bytes.toString('ascii',8,12)).toBe('WEBP');
