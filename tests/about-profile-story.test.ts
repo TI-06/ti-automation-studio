@@ -5,7 +5,7 @@ const css = readFileSync(new URL('../src/styles/about-editorial.css', import.met
 describe('運営者紹介の実績と仕事の考え方', () => {
   it('本人の公開情報と開発実績を使う', () => {
     expect(about).toContain('たく０６');
-    expect(about).toContain('約10年');
+    expect(about).toContain('15年');
     expect(about).toContain('ココナラ販売実績');
     expect(about).toContain('200件以上');
     expect(about).toContain('selectedWorks.map');

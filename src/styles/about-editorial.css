@@ -108,3 +108,43 @@
 @media(prefers-reduced-motion:reduce) {
   .about-v2-case { transition:none; }
 }
+
+
+/* ヒアリング内容を加えた運営者紹介：追加画像やJavaScriptを使わずに情報を整理 */
+.about-v2-hero-tags { display:flex;flex-wrap:wrap;gap:8px;margin-top:22px; }
+.about-v2-hero-tags span { display:inline-block;border:1px solid #b8cdbd;border-radius:4px;padding:7px 11px;background:#ffffffb8;color:#2b5845;font-size:.77rem;font-weight:700;line-height:1.45; }
+.about-v2-career { background:#fff; }
+.about-v2-industries { margin-top:29px;padding-top:22px;border-top:1px solid var(--av-line); }
+.about-v2-industries p { font-size:.78rem;font-weight:750;color:var(--av-ink);margin:0 0 14px;line-height:1.5; }
+.about-v2-industries > div { display:flex;flex-wrap:wrap;gap:10px; }
+.about-v2-industries span { display:inline-block;background:#f0f4ef;border:1px solid #d5e2d6;padding:9px 14px;border-radius:4px;color:var(--av-ink);font-size:.89rem;font-weight:700; }
+.about-v2-position { border-top:1px solid var(--av-line); }
+.about-v2-feature-story { display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(25px,4vw,55px);background:#fff;border:1px solid #cddbcc;border-radius:8px;padding:clamp(24px,3.4vw,43px);margin:0 0 30px; }
+.about-v2-feature-label { display:inline-block;margin-bottom:15px;font-size:.76rem;font-weight:780;color:#8b6539;letter-spacing:.045em; }
+.about-v2-feature-story h3 { margin:0 0 18px;font-size:clamp(1.4rem,2.2vw,2rem);line-height:1.5;letter-spacing:-.035em; }
+.about-v2-feature-story-copy p { color:var(--av-muted);font-size:.95rem;line-height:1.97;margin:0 0 23px; }
+.about-v2-feature-story .about-v2-text-link { white-space:normal;line-height:1.7; }
+.about-v2-feature-outcomes { background:#f4f6f1;border-left:3px solid #a8bba7;padding:24px 24px 19px;min-width:0; }
+.about-v2-feature-outcomes-title { margin:0 0 19px;color:var(--av-ink);font-size:.89rem;font-weight:800; }
+.about-v2-feature-outcomes ul { margin:0;padding:0;list-style:none; }
+.about-v2-feature-outcomes li { position:relative;padding:0 0 0 24px;margin:0 0 15px;color:var(--av-muted);font-size:.92rem;line-height:1.8; }
+.about-v2-feature-outcomes li::before { content:"✓";position:absolute;top:0;left:0;color:var(--av-accent);font-weight:900; }
+.about-v2-motivation { background:#f7f5f0;border-top:1px solid var(--av-line); }
+.about-v2-support { border-top:1px solid var(--av-line);background:#fff; }
+.about-v2-support-grid { display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(35px,7vw,105px);align-items:start; }
+.about-v2-support-grid > div:first-child > p:last-child { margin:20px 0 0;line-height:1.9;color:var(--av-muted); }
+.about-v2-support-points { border-top:1px solid var(--av-line); }
+.about-v2-support-points > div { padding:20px 0;border-bottom:1px solid var(--av-line); }
+.about-v2-support-points strong { display:block;font-size:1rem;color:var(--av-ink); }
+.about-v2-support-points p { margin:9px 0 0;line-height:1.85;color:var(--av-muted);font-size:.92rem; }
+@media(max-width:950px) {
+  .about-v2-feature-story,.about-v2-support-grid { grid-template-columns:1fr; }
+}
+@media(max-width:650px) {
+  .about-v2-hero-tags { gap:7px;margin-top:17px; }
+  .about-v2-hero-tags span { padding:6px 9px;font-size:.72rem; }
+  .about-v2-feature-story { padding:23px 18px;gap:20px; }
+  .about-v2-feature-outcomes { padding:19px 16px 10px; }
+  .about-v2-feature-outcomes li { font-size:.87rem; }
+  .about-v2-industries span { font-size:.84rem; }
+}

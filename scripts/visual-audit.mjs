@@ -204,8 +204,13 @@ try {
         if (count !== 5) issues.push(`services@${width}: expected 5 services, got ${count}`);
       }
       if (name === 'about') {
-        const cardCount = await page.locator('.about-capability').count();
+        // 運営者紹介の現行レイアウトに合わせてチェックする（旧 .about-capability は未使用）。
+        const cardCount = await page.locator('.about-v2-skill').count();
         if (cardCount !== 6) issues.push(`about@${width}: expected 6 capabilities, got ${cardCount}`);
+        const profileCount = await page.locator('.about-v2-identity').count();
+        if (profileCount !== 1) issues.push(`about@${width}: profile card missing`);
+        const caseCount = await page.locator('.about-v2-case').count();
+        if (caseCount !== 3) issues.push(`about@${width}: expected 3 work links, got ${caseCount}`);
       }
       if (name.startsWith('guide')) {
         try {
