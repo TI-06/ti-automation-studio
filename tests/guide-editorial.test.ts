@@ -8,6 +8,7 @@ describe('技術ガイド20本の図解と導線', () => {
     for (const solution of solutions) {
       const file = new URL(`../public/guide-images/${solution.slug}.svg`, import.meta.url);
       expect(existsSync(file), solution.slug).toBe(true);
+      expect(existsSync(new URL(`../public/guide-images/${solution.slug}-mobile.svg`, import.meta.url)), solution.slug + ' mobile').toBe(true);
       const svg = readFileSync(file, 'utf8');
       expect(svg).toContain('<svg');
       expect(svg).toContain('<title');
@@ -18,6 +19,7 @@ describe('技術ガイド20本の図解と導線', () => {
   });
   it('記事は図解・比較表・関連読みものに対応している', () => {
     expect(source).toContain('src={guideImage}');
+    expect(source).toContain('solution.slug}-mobile.svg');
     expect(source).toContain('solution-method-table');
     expect(source).toContain('relatedStory');
     expect(source).toContain("dateModified: '2026-11-21'");

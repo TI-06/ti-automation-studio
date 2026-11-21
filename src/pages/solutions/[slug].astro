@@ -68,7 +68,10 @@ const structuredData = [
         <p class="solution-lead">{solution.lead}</p>
         <div class="solution-answer"><span>まず結論</span><p>{solution.answer}</p></div>
         <figure class="solution-guide-visual">
-          <img src={guideImage} alt={`${solution.title}の進め方と確認項目をまとめた図解`} width="1200" height="630" loading="eager" decoding="async" />
+          <picture>
+            <source media="(max-width: 700px)" srcset={`/guide-images/${solution.slug}-mobile.svg`} type="image/svg+xml" />
+            <img src={guideImage} alt={`${solution.title}の具体的なデータや手順を示した図解`} width="1200" height="710" loading="eager" decoding="async" />
+          </picture>
           <figcaption>図は説明用に整理したもので、実際の顧客情報や業務データは使用していません。</figcaption>
         </figure>
         {deepDive && <p class="solution-reader-intro">{deepDive.intro}</p>}
