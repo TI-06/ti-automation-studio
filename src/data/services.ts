@@ -38,7 +38,7 @@ export const services: ServiceDefinition[] = [
     description: 'Excelの転記・月次集計・VBAマクロ修正・PDF帳票出力に対応。既存ブックの関数や操作を活かし、業務に合った自動化の方法と費用を整理します。',
     eyebrow: 'Excel・VBA',
     hero: '転記・集計・帳票作成など、Excelで繰り返している作業を減らします。',
-    visual: '/service-visuals/excel-automation.svg',
+    visual: '/portfolio/new-excel.svg',
     visualAlt: '複数のExcel表からデータを集約し、集計・レポート・帳票へ自動変換する業務フローのイメージ',
     problems: [
       '毎日・毎月、同じセルや別ファイルへ転記している',
@@ -99,7 +99,7 @@ export const services: ServiceDefinition[] = [
     description: 'Google Apps Script（GAS）でスプレッドシート・Drive・Gmailを連携。申請・承認、通知、PDF生成、社内Webアプリの設計・改修まで対応します。',
     eyebrow: 'GAS・Google Workspace',
     hero: 'スプレッドシート、Drive、Gmailなどをつないで一連の作業にします。',
-    visual: '/service-visuals/gas-automation.svg',
+    visual: '/portfolio/new-billing.svg',
     visualAlt: '表計算、メール、ファイル保管、Web画面をGASでつなぎ業務を自動化するイメージ',
     problems: [
       'スプレッドシート入力後にメール送信やファイル作成を手動で行っている',
@@ -160,7 +160,7 @@ export const services: ServiceDefinition[] = [
     description: 'Pythonで大量のCSV・Excelを検証・整形・結合・一括集計。文字コード、列形式、重複、欠損値を扱い、エラー行を確認できる業務処理を設計します。',
     eyebrow: 'Python・データ処理',
     hero: 'CSVやExcelの大量データをまとめて検証・変換・集計します。',
-    visual: '/service-visuals/python-data-processing.svg',
+    visual: '/portfolio/new-bulk.svg',
     visualAlt: '大量のCSVやExcelファイルが処理エンジンを通り、整理済みデータと分析結果へ変換されるイメージ',
     problems: ['CSVやExcelを毎回同じルールで加工している', 'ファイル数が多く、開いて確認するだけで時間がかかる', 'データ形式の違いや入力ミスを目視で探している', '数万〜数十万行の処理でExcelが重くなる'],
     capabilities: [
@@ -207,7 +207,7 @@ export const services: ServiceDefinition[] = [
     description: 'REST APIやOAuthを使った外部サービス連携に対応。ECの商品登録、在庫・注文データ同期、取得・更新、エラーの再処理を業務に合わせて設計します。',
     eyebrow: 'API・外部連携',
     hero: '外部サービス間の登録・取得をAPIでつなぎ、二重入力を減らします。',
-    visual: '/service-visuals/api-integration.svg',
+    visual: '/portfolio/new-ec.svg',
     visualAlt: '複数のEC・Webサービスが認証されたAPI連携ハブを通じて安全にデータ同期するイメージ',
     problems: ['同じ商品・顧客情報を複数サービスへ入力している', 'CSV出力と取込を人が繰り返している', 'APIを使いたいがOAuth認証やトークン管理が分からない', '自動登録に失敗したとき、原因や対象データを追えない'],
     capabilities: [
@@ -254,7 +254,7 @@ export const services: ServiceDefinition[] = [
     description: 'Excel・スプレッドシートから請求書、見積書、報告書、安全日誌などのPDFを自動作成。帳票レイアウト、改ページ、ファイル名、保存先まで設計します。',
     eyebrow: 'PDF・帳票',
     hero: '入力済みデータから帳票やPDFを作成し、保存まで自動化します。',
-    visual: '/service-visuals/pdf-document-automation.svg',
+    visual: '/portfolio/new-pdf.svg',
     visualAlt: '入力データから複数種類の帳票やPDFを自動生成し、保存・送信する業務フローのイメージ',
     problems: ['同じ内容を複数の帳票へ何度も転記している', '毎日・毎週、同じ形式のPDFを手作業で作っている', '印刷範囲や改ページの調整に時間がかかる', 'ファイル名や保存フォルダのルールが人によって違う'],
     capabilities: [
