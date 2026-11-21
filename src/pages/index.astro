@@ -736,11 +736,13 @@ const faqs = [
         const element = entry.target as HTMLElement;
         element.classList.add('motion-visible');
         currentObserver.unobserve(element);
-        element.addEventListener('transitionend', (event) => {
+        const finishReveal = (event: TransitionEvent) => {
           if (event.target === element && event.propertyName === 'opacity') {
             element.classList.remove('motion-pending', 'motion-visible');
+            element.removeEventListener('transitionend', finishReveal);
           }
-        }, { once: true });
+        };
+        element.addEventListener('transitionend', finishReveal);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -18px 0px' });
     targets.forEach((element, index) => {

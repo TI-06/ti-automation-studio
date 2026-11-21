@@ -4,6 +4,7 @@ on:
     branches:
       - 'fix/20261121-visual-cropping-typography'
       - 'redesign/20261121-conversion-motion'
+      - 'fix/20261121-visible-motion'
     paths:
       - 'scripts/live-visual-screenshots.mjs'
       - '.github/workflows/live-visual-screenshots.yml'
@@ -14,6 +15,7 @@ on:
       - 'src/styles/growth-motion.css'
       - 'src/pages/about.astro'
       - 'src/data/services.ts'
+      - 'scripts/live-visual-screenshots.mjs'
   workflow_dispatch:
 jobs:
   capture:

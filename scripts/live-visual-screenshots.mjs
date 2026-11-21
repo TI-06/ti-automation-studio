@@ -21,7 +21,27 @@ for (const viewport of configurations) {
    return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,found};
  });
  console.log('AUDIT_METRICS_'+viewport.width+' '+JSON.stringify(report));
- const shots=[['first',null],['tool','.tool-card-preview'],['works','.home-work-visual'],['character','.creator-identity']];
+ // 画面が自動で切り替わることを証明するため、切替前と後を撮影する。
+ const showcase=page.locator('[data-hero-showcase]');
+ if(await showcase.count()){
+   await showcase.scrollIntoViewIfNeeded();
+   await page.waitForTimeout(500);
+   const before=await page.locator('[data-showcase-image]').getAttribute('src');
+   const beforeShot=await page.screenshot({type:'jpeg',quality:62,fullPage:false});
+   console.log('MOTION_BEFORE_'+viewport.width+'='+beforeShot.toString('base64'));
+   await page.waitForTimeout(5700);
+   const after=await page.locator('[data-showcase-image]').getAttribute('src');
+   const afterShot=await page.screenshot({type:'jpeg',quality:62,fullPage:false});
+   console.log('MOTION_AFTER_'+viewport.width+'='+afterShot.toString('base64'));
+   console.log('MOTION_AUTO_'+viewport.width+' '+JSON.stringify({before,after,changed:before!==after}));
+   if(before===after)throw new Error('Automatic motion did not switch the showcased system');
+   const tabs=page.locator('[data-showcase-switcher] [data-scene-image]');
+   await tabs.last().click();
+   const autoplay=await page.locator('[data-showcase-switcher]').getAttribute('data-autoplay');
+   console.log('MOTION_MANUAL_'+viewport.width+' '+JSON.stringify({autoplay,selected:await page.locator('[data-showcase-title]').textContent()}));
+   if(autoplay!=='false') throw new Error('Manual selection did not pause automatic motion');
+ }
+  const shots=[['first',null],['tool','.tool-card-preview'],['works','.home-work-visual'],['character','.creator-identity']];
  for(const [name,selector] of shots){
    if(selector && await page.locator(selector).count()===0)continue;
    if(selector)await page.locator(selector).first().scrollIntoViewIfNeeded();
