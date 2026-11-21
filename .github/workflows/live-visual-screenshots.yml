@@ -5,6 +5,7 @@ on:
       - 'fix/20261121-visual-cropping-typography'
       - 'redesign/20261121-conversion-motion'
       - 'fix/20261121-visible-motion'
+      - 'design/20261121-premium-editorial'
     paths:
       - 'scripts/live-visual-screenshots.mjs'
       - '.github/workflows/live-visual-screenshots.yml'
@@ -13,6 +14,7 @@ on:
       - 'src/pages/tools/index.astro'
       - 'src/styles/visual-clarity.css'
       - 'src/styles/growth-motion.css'
+      - 'src/styles/premium-theme.css'
       - 'src/pages/about.astro'
       - 'src/data/services.ts'
       - 'scripts/live-visual-screenshots.mjs'
