@@ -7,7 +7,7 @@ describe('読みもの13記事の専用アイキャッチ', () => {
     const digests = new Set<string>();
     let total = 0;
     for (const story of stories) {
-      expect(story.hero).toBe(`/eyecatches/stories-v2/${story.slug}.webp`);
+      expect(story.hero).toBe(`/eyecatches/${new Set(['mobile-business-forms','development-quote-scope','excel-csv-cleanup']).has(story.slug) ? 'stories-v3' : 'stories-v2'}/${story.slug}.webp`);
       const file = new URL(`../public${story.hero}`, import.meta.url);
       const bytes = readFileSync(file);
       expect(bytes.toString('ascii',0,4)).toBe('RIFF');

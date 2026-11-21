@@ -434,7 +434,7 @@ export const stories: Story[] = [
     "format": "使いやすさの話",
     "publishedAt": "2026-11-21",
     "updatedAt": "2026-11-21",
-    "hero": "/eyecatches/stories-v2/mobile-business-forms.webp",
+    "hero": "/eyecatches/stories-v3/mobile-business-forms.webp",
     "heroAlt": "現場で使うスマートフォンの業務入力画面を描いた画像",
     "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
     "relatedWorkSlug": "construction-site-operations",
@@ -453,7 +453,7 @@ export const stories: Story[] = [
       },
       {
         "type": "figure",
-        "src": "/eyecatches/stories-v2/mobile-business-forms.webp",
+        "src": "/eyecatches/stories-v3/mobile-business-forms.webp",
         "alt": "現場で使うスマートフォンの業務入力画面を描いた画像",
         "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
       },
@@ -610,7 +610,7 @@ export const stories: Story[] = [
     "format": "依頼の前に",
     "publishedAt": "2026-11-21",
     "updatedAt": "2026-11-21",
-    "hero": "/eyecatches/stories-v2/development-quote-scope.webp",
+    "hero": "/eyecatches/stories-v3/development-quote-scope.webp",
     "heroAlt": "業務システム開発の見積範囲と確認事項をまとめた画像",
     "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
     "relatedGuideSlug": "business-automation-outsourcing",
@@ -635,7 +635,7 @@ export const stories: Story[] = [
       },
       {
         "type": "figure",
-        "src": "/eyecatches/stories-v2/development-quote-scope.webp",
+        "src": "/eyecatches/stories-v3/development-quote-scope.webp",
         "alt": "業務システム開発の見積範囲と確認事項をまとめた画像",
         "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
       },
@@ -716,7 +716,7 @@ export const stories: Story[] = [
     "format": "無料で試す",
     "publishedAt": "2026-11-21",
     "updatedAt": "2026-11-21",
-    "hero": "/eyecatches/stories-v2/excel-csv-cleanup.webp",
+    "hero": "/eyecatches/stories-v3/excel-csv-cleanup.webp",
     "heroAlt": "Excel集計で重複や空欄を確認するイメージ画像",
     "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
     "relatedToolSlug": "data-cleaner",
@@ -762,7 +762,7 @@ export const stories: Story[] = [
       },
       {
         "type": "figure",
-        "src": "/eyecatches/stories-v2/excel-csv-cleanup.webp",
+        "src": "/eyecatches/stories-v3/excel-csv-cleanup.webp",
         "alt": "Excel集計で重複や空欄を確認するイメージ画像",
         "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
       },
