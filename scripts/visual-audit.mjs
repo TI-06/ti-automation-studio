@@ -120,6 +120,22 @@ try {
           return el.getBoundingClientRect().height / parseFloat(style.lineHeight);
         });
         if (headlineLines > 3.2) issues.push(`home@${width}: heading wraps to ${headlineLines.toFixed(1)} lines`);
+        // 実績プレビューは自動再生しない。手動切替時に画像・説明・リンクが連動するか。
+        const sceneTabs=page.locator('[data-showcase-switcher] [data-scene-image]');
+        if(await sceneTabs.count()!==3){
+          issues.push(`home@${width}: showcase tab count is not 3`);
+        }else{
+          try{
+            await sceneTabs.nth(1).click();
+            const newSource=await page.locator('[data-showcase-image]').getAttribute('src');
+            const newTitle=await page.locator('[data-showcase-title]').textContent();
+            const pressed=await sceneTabs.nth(1).getAttribute('aria-pressed');
+            if(newSource!=='/portfolio/vehicle-management-sample.svg'||newTitle!=='車両管理'||pressed!=='true'){
+              issues.push(`home@${width}: manual showcase switching failed`);
+            }
+            await sceneTabs.nth(0).click();
+          }catch(error){issues.push(`home@${width}: showcase interaction ${error?.message??error}`);}
+        }
         try {
           const phases = await page.locator('.process-phase-card').count();
           const steps = await page.locator('.process-phase-steps li').count();

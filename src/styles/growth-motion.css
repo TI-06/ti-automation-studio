@@ -233,3 +233,12 @@ body .growth-final-cta .cta-copy{color:#435c76;}
 }
 /* CSSのアニメーションが写真の文字をぼやけさせないよう、画像自体は拡大しない */
 body .home-work-visual img,body .service-index-card-visual img{transform:none!important;}
+
+/* 最初の選択肢は『開発相談』と『無料ツール』を対等に。事例は補助リンク。 */
+@media(min-width:861px){
+  body .hero .hero-actions a[href="/works"]{
+    flex:0 0 100%;width:fit-content;justify-content:flex-start;
+    background:transparent;border:0;box-shadow:none;color:#1e5e9d;
+    font-weight:740;font-size:.85rem;min-height:30px;padding:2px 0;
+  }
+}
