@@ -30,7 +30,7 @@ export const tools: Tool[] = [
     href: '/tools/excel-diff',
     published: true,
     featured: true,
-    visual: '/portfolio/tool-excel-diff.svg',
+    visual: '/portfolio/new-tool-excel-diff.svg',
     visualAlt: 'Excel差分比較ツールの画面イメージ',
   },
   {
@@ -45,7 +45,7 @@ export const tools: Tool[] = [
     href: '/tools/data-cleaner',
     published: true,
     featured: true,
-    visual: '/portfolio/tool-data-cleaner.svg',
+    visual: '/portfolio/new-tool-data-cleaner.svg',
     visualAlt: 'データ整理・クレンジングツールの画面イメージ',
   },
   {
@@ -60,7 +60,7 @@ export const tools: Tool[] = [
     href: '/tools/dashboard-builder',
     published: true,
     featured: true,
-    visual: '/portfolio/tool-dashboard.svg',
+    visual: '/portfolio/new-tool-dashboard.svg',
     visualAlt: 'ダッシュボード作成ツールの画面イメージ',
   },
   {
@@ -75,7 +75,7 @@ export const tools: Tool[] = [
     href: '/tools/automation-diagnosis',
     published: true,
     featured: true,
-    visual: '/portfolio/tool-automation-diagnosis.svg',
+    visual: '/portfolio/new-tool-diagnosis.svg',
     visualAlt: '業務自動化診断ツールの画面イメージ',
   },
   {

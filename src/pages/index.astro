@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 import { works } from '../data/works';
 import { publishedTools } from '../data/tools';
 import { solutions } from '../data/solutions';
@@ -12,7 +13,7 @@ const featuredWorks = featuredWorkSlugs
 const featuredSolutions = ['excel', 'gas', 'python', 'api', 'automation']
   .map((cluster) => solutions.find((solution) => solution.cluster === cluster))
   .filter((solution): solution is (typeof solutions)[number] => Boolean(solution));
-const featuredTools = publishedTools.slice(0, 3);
+const featuredTools = publishedTools.slice(0, 4);
 
 const commonRequests = [
   ['毎月、同じ転記や集計をしている', '複数のExcel・スプレッドシート・CSVを開いて、同じ手順でまとめている作業。'],
@@ -24,12 +25,12 @@ const commonRequests = [
 ];
 
 const services = [
-  ['Excel・VBA・スプレッドシート', '転記、集計、入力、ファイル作成など、日常的に繰り返している作業を減らします。', '/services/excel-automation/'],
-  ['GAS・Google Workspace', 'スプレッドシート、Drive、Gmailなどをつなぎ、今あるGoogle環境を業務に合わせて使いやすくします。', '/services/gas-automation/'],
-  ['Python・データ処理', 'CSVやExcelの検証、変換、集計、大量処理を自動化します。', '/services/python-data-processing/'],
-  ['社内Webツール', '入力、一覧、検索、承認など、複数人で使う業務画面を必要な機能に絞って作ります。', '/services'],
-  ['API・外部サービス連携', '外部サービスとの認証、データ取得、登録、更新処理をつなぎます。', '/services/api-integration/'],
-  ['PDF・帳票作成', '入力済みデータから定型帳票やPDFを作成し、保存までまとめて自動化します。', '/services/pdf-document-automation/'],
+  ['Excel・VBA・スプレッドシート', '転記、集計、入力、ファイル作成など、日常的に繰り返している作業を減らします。', '/services/excel-automation/', 'spreadsheet'],
+  ['GAS・Google Workspace', 'スプレッドシート、Drive、Gmailなどをつなぎ、今あるGoogle環境を業務に合わせて使いやすくします。', '/services/gas-automation/', 'workflow'],
+  ['Python・データ処理', 'CSVやExcelの検証、変換、集計、大量処理を自動化します。', '/services/python-data-processing/', 'database'],
+  ['社内Webツール', '入力、一覧、検索、承認など、複数人で使う業務画面を必要な機能に絞って作ります。', '/services', 'monitor'],
+  ['API・外部サービス連携', '外部サービスとの認証、データ取得、登録、更新処理をつなぎます。', '/services/api-integration/', 'link'],
+  ['PDF・帳票作成', '入力済みデータから定型帳票やPDFを作成し、保存までまとめて自動化します。', '/services/pdf-document-automation/', 'document'],
 ];
 
 const priceRanges = [
@@ -76,12 +77,36 @@ const faqs = [
         <div class="hero-actions">
           <a class="btn btn-primary" href="/contact">まずは無料相談 <span aria-hidden="true">→</span></a>
           <a class="btn" href="/works">開発実績を見る <span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline" href="/tools">無料ツールを使う <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <aside class="hero-side" aria-label="相談できる内容">
+      <div class="hero-visual-column">
+        <img class="hero-product-preview" src="/images/hero-workspace.svg" width="1440" height="900" alt="請求管理・車両管理・無料ツールを示す日本語のサンプル画面" decoding="async" fetchpriority="high" />
+        <aside class="hero-side" aria-label="相談できる内容">
         <strong>こんな段階から相談できます</strong>
         <p>「毎月同じ作業に時間がかかる」「今のExcelを直したい」「何で作ればいいか分からない」といった段階から相談できます。</p>
-      </aside>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="audience-paths section-tight" aria-label="目的から探す">
+    <div class="container">
+      <div class="audience-heading"><p class="eyebrow">目的から探す</p><h2>必要なものから、お選びください。</h2></div>
+      <div class="audience-grid">
+        <a class="audience-card audience-card-order" href="/works">
+          <span class="audience-card-heading"><span class="audience-card-icon" aria-hidden="true"><Icon name="briefcase" size={25} /></span><span class="audience-category">システム開発を頼みたい</span></span>
+          <strong>業務に合うシステムを作る</strong>
+          <p>Excelの修正からWebシステムまで、開発した事例や対応内容を紹介しています。</p>
+          <span class="audience-link">開発事例を見る <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="audience-card audience-card-tool" href="/tools">
+          <span class="audience-card-heading"><span class="audience-card-icon" aria-hidden="true"><Icon name="tools" size={25} /></span><span class="audience-category">無料ツールを使いたい</span></span>
+          <strong>今すぐ使えるツールを探す</strong>
+          <p>Excelの比較、CSVの整理、集計結果の見える化などをブラウザで試せます。</p>
+          <span class="audience-link">無料ツールを見る <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -90,6 +115,29 @@ const faqs = [
       <div class="metric"><span class="metric-value">約10年</span><span class="metric-label">システム開発の実務経験</span></div>
       <div class="metric"><span class="metric-value">約100件</span><span class="metric-label">個別開発・業務改善の対応実績</span></div>
       <div class="metric"><span class="metric-value">Excel〜Web</span><span class="metric-label">業務に合わせて技術を選択</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">無料ツール</p>
+      <h2 class="section-title">無料ツールも試せます。</h2>
+      <p class="section-lead">Excel比較やデータ整理など、単発作業で使いやすいものを掲載しています。</p>
+      {featuredTools.length > 0 ? (
+        <div class="card-grid">
+          {featuredTools.map((tool) => (
+            <a class="tool-card" href={`/tools/${tool.slug}`}>
+              {tool.visual && <img class="tool-card-preview" src={tool.visual} alt={tool.visualAlt ?? tool.title} width="1440" height="900" loading="lazy" decoding="async" />}
+              <span class="card-arrow" aria-hidden="true">→</span>
+              <div><h3 class="card-title">{tool.title}</h3><p class="card-copy">{tool.description}</p></div>
+              <div class="tags">{tool.technologies.map((tech) => <span class="tag">{tech}</span>)}</div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state">公開できる状態まで確認したツールから順次追加します。</div>
+      )}
+      <div class="hero-actions"><a class="btn" href="/tools">無料ツールを見る <span aria-hidden="true">→</span></a></div>
     </div>
   </section>
 
@@ -133,6 +181,15 @@ const faqs = [
         ))}
       </div>
       <div class="hero-actions"><a class="btn" href="/works">実績一覧を見る <span aria-hidden="true">→</span></a></div>
+      <article class="recent-case-note">
+        <img src="/portfolio/vehicle-management-sample.svg" width="1440" height="900" alt="車両台帳・車検期限を管理する画面の公開用サンプル" loading="lazy" decoding="async" />
+        <div>
+          <span class="case-status">開発中の案件</span>
+          <h3>車両管理システムの開発</h3>
+          <p>車両約100台の管理を想定し、車両台帳、車検期限、整備履歴、事業部別の絞り込みを扱うシステムを開発しています。画像は公開用サンプルです。</p>
+          <a href="/contact">似た内容を相談する <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -142,9 +199,14 @@ const faqs = [
       <h2 class="section-title">今の業務に合う方法を選びます。</h2>
       <p class="section-lead">Excelで十分な業務はそのまま活かし、複数人で使うならWeb化するなど、用途に合わせて構成を決めます。</p>
       <div class="service-grid">
-        {services.map(([title, copy, href]) => (
+        {services.map(([title, copy, href, icon]) => (
           <a class="service service-linked" href={href}>
-            <div><h3>{title}</h3><p>{copy}</p><span class="service-inline-link">詳しく見る →</span></div>
+            <div>
+              <span class="service-feature-icon" aria-hidden="true"><Icon name={icon} size={23}/></span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+              <span class="service-inline-link">詳しく見る →</span>
+            </div>
           </a>
         ))}
       </div>
@@ -183,7 +245,7 @@ const faqs = [
             <div class="process-phase-head">
               <span class="process-phase-number" aria-hidden="true">{phase.number}</span>
               <div>
-                <span class="process-phase-kicker">PHASE {phase.number}</span>
+                <span class="process-phase-kicker">工程 {phase.number}</span>
                 <h3>{phase.name}</h3>
               </div>
               <span class="process-phase-symbol" aria-hidden="true">↗</span>
@@ -259,28 +321,6 @@ const faqs = [
         ))}
       </div>
       <div class="hero-actions"><a class="btn" href="/solutions">業務自動化ガイドを見る <span aria-hidden="true">→</span></a></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <p class="eyebrow">無料ツール</p>
-      <h2 class="section-title">無料ツールも試せます。</h2>
-      <p class="section-lead">Excel比較やデータ整理など、単発作業で使いやすいものを掲載しています。</p>
-      {featuredTools.length > 0 ? (
-        <div class="card-grid">
-          {featuredTools.map((tool) => (
-            <a class="tool-card" href={`/tools/${tool.slug}`}>
-              <span class="card-arrow" aria-hidden="true">→</span>
-              <div><h3 class="card-title">{tool.title}</h3><p class="card-copy">{tool.description}</p></div>
-              <div class="tags">{tool.technologies.map((tech) => <span class="tag">{tech}</span>)}</div>
-            </a>
-          ))}
-        </div>
-      ) : (
-        <div class="empty-state">公開できる状態まで確認したツールから順次追加します。</div>
-      )}
-      <div class="hero-actions"><a class="btn" href="/tools">無料ツールを見る <span aria-hidden="true">→</span></a></div>
     </div>
   </section>
 

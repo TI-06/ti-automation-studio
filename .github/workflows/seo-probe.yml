@@ -1,0 +1,20 @@
+name: 公開サイトのSEO取得確認
+on:
+  push:
+    branches:
+      - 'redesign/**'
+    paths:
+      - 'scripts/seo-probe.mjs'
+      - '.github/workflows/seo-probe.yml'
+  workflow_dispatch:
+
+jobs:
+  check-live-site:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 公開サイトの応答を確認
+        run: node scripts/seo-probe.mjs

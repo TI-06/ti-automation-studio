@@ -87,7 +87,7 @@ const structuredData = [
       </div>
       <aside class="service-visual" aria-label="修正対応の進め方">
         <div class="repair-visual-card">
-          <span>REPAIR FLOW</span>
+          <span>修正までの流れ</span>
           <strong>現状確認 → 原因特定 → 修正 → 再テスト</strong>
           <p>いきなり作り直さず、まず既存ファイル・コード・運用を確認してから、修正範囲を整理します。</p>
         </div>
@@ -97,14 +97,14 @@ const structuredData = [
 
   <section class="section service-problems">
     <div class="container service-section-grid">
-      <div><p class="eyebrow">COMMON PROBLEMS</p><h2 class="section-title">こんな状態から相談できます。</h2></div>
+      <div><p class="eyebrow">よくあるご相談</p><h2 class="section-title">こんな状態から相談できます。</h2></div>
       <div class="service-check-list">{problems.map((problem) => <div class="service-check-item"><span aria-hidden="true">—</span><p>{problem}</p></div>)}</div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <p class="eyebrow">WHAT WE REPAIR</p><h2 class="section-title">修正・改修できること</h2>
+      <p class="eyebrow">修正できること</p><h2 class="section-title">修正・改修できること</h2>
       <div class="service-capability-grid">
         {scopes.map((scope, index) => <article class="service-capability-card"><span>{String(index + 1).padStart(2, '0')}</span><h3>{scope.title}</h3><p>{scope.description}</p></article>)}
       </div>
@@ -113,14 +113,14 @@ const structuredData = [
 
   <section class="section">
     <div class="container service-section-grid">
-      <div><p class="eyebrow">FIRST CHECK</p><h2 class="section-title">最初に確認するポイント</h2><p class="section-lead">不具合だけを直して別の箇所が壊れないよう、影響範囲を先に確認します。</p></div>
+      <div><p class="eyebrow">最初に確認すること</p><h2 class="section-title">最初に確認するポイント</h2><p class="section-lead">不具合だけを直して別の箇所が壊れないよう、影響範囲を先に確認します。</p></div>
       <ol class="service-example-list">{checks.map((check, index) => <li><span>{String(index + 1).padStart(2, '0')}</span><p>{check}</p></li>)}</ol>
     </div>
   </section>
 
   <section class="section">
     <div class="container service-section-grid">
-      <div><p class="eyebrow">EXAMPLES</p><h2 class="section-title">よくある修正例</h2></div>
+      <div><p class="eyebrow">修正事例</p><h2 class="section-title">よくある修正例</h2></div>
       <ol class="service-example-list">{examples.map((example, index) => <li><span>{String(index + 1).padStart(2, '0')}</span><p>{example}</p></li>)}</ol>
     </div>
   </section>
@@ -128,14 +128,14 @@ const structuredData = [
   {relatedGuides.length > 0 && (
     <section class="section">
       <div class="container">
-        <p class="eyebrow">PRACTICAL GUIDES</p>
+        <p class="eyebrow">関連する読みもの</p>
         <h2 class="section-title">関連する業務自動化ガイド</h2>
         <p class="section-lead">修正依頼の準備、費用、速度改善など、相談前に確認したいポイントを個別に解説しています。</p>
         <div class="card-grid">
           {relatedGuides.map((guide) => (
             <a class="work-card" href={`/solutions/${guide.slug}/`}>
               <span class="card-arrow" aria-hidden="true">↗</span>
-              <div><span class="card-kicker">GUIDE</span><h3 class="card-title">{guide.title}</h3><p class="card-copy">{guide.description}</p></div>
+              <div><span class="card-kicker">解説記事</span><h3 class="card-title">{guide.title}</h3><p class="card-copy">{guide.description}</p></div>
             </a>
           ))}
         </div>
@@ -146,10 +146,10 @@ const structuredData = [
   <section class="section">
     <div class="container service-section-grid">
       <div>
-        <p class="eyebrow">TECHNOLOGY</p><h2 class="section-title">既存環境をできるだけ活かします。</h2>
+        <p class="eyebrow">既存環境の活用</p><h2 class="section-title">既存環境をできるだけ活かします。</h2>
         <div class="tags service-tech-tags">{technologies.map((tech) => <span class="tag">{tech}</span>)}</div>
       </div>
-      <div><p class="eyebrow">RELATED</p><div class="service-related-links"><a href={relatedServiceHref}><span>{relatedServiceLabel}</span><span aria-hidden="true">→</span></a></div></div>
+      <div><p class="eyebrow">関連サービス</p><div class="service-related-links"><a href={relatedServiceHref}><span>{relatedServiceLabel}</span><span aria-hidden="true">→</span></a></div></div>
     </div>
   </section>
 
@@ -162,7 +162,7 @@ const structuredData = [
 
   <section class="cta-band">
     <div class="container cta-band-inner">
-      <div><p class="eyebrow">CONTACT</p><h2>動かない理由が分からない段階でも、<br />現状から整理できます。</h2></div>
+      <div><p class="eyebrow">相談する</p><h2>動かない理由が分からない段階でも、<br />現状から整理できます。</h2></div>
       <a class="btn btn-primary" href="/contact">修正内容を送る →</a>
     </div>
   </section>

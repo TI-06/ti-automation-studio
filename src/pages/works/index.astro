@@ -46,7 +46,7 @@ const itemList = {
         </div>
       </div>
       <aside class="portfolio-hero-panel" aria-label="ポートフォリオの見方">
-        <span>PORTFOLIO POLICY</span>
+        <span>事例の掲載について</span>
         <strong>「作ったもの」より、業務でどう使うかを重視しています。</strong>
         <p>顧客名・実データ・固有情報は掲載せず、実装した機能と業務フローが伝わるように再構成しています。</p>
       </aside>
@@ -93,7 +93,7 @@ const itemList = {
               <span class="portfolio-image-badge">画面構成イメージ</span>
             </div>
             <div class="portfolio-card-body">
-              <div class="portfolio-card-meta"><span>CASE {String(index + 1).padStart(2, '0')}</span><span>{work.category}</span></div>
+              <div class="portfolio-card-meta"><span>事例 {String(index + 1).padStart(2, '0')}</span><span>{work.category}</span></div>
               <h2 class="portfolio-card-title">{work.title}</h2>
               <p class="portfolio-card-copy">{work.summary}</p>
               <div class="work-card-insights portfolio-card-insights">
@@ -129,7 +129,7 @@ const itemList = {
               <span class="portfolio-image-badge">画面構成イメージ</span>
             </div>
             <div class="portfolio-card-body">
-              <div class="portfolio-card-meta"><span>CASE {String(index + 4).padStart(2, '0')}</span><span>{work.category}</span></div>
+              <div class="portfolio-card-meta"><span>事例 {String(index + 4).padStart(2, '0')}</span><span>{work.category}</span></div>
               <h2 class="portfolio-card-title">{work.title}</h2>
               <p class="portfolio-card-copy">{work.summary}</p>
               <div class="portfolio-card-footer">
@@ -162,7 +162,7 @@ const itemList = {
               {tool.visual && <img src={tool.visual} alt={tool.visualAlt ?? tool.title} width="1440" height="900" loading="lazy" decoding="async" />}
             </div>
             <div class="portfolio-card-body">
-              <div class="portfolio-card-meta"><span>PUBLIC TOOL</span><span>{tool.processing}</span></div>
+              <div class="portfolio-card-meta"><span>無料ツール</span><span>{tool.processing}</span></div>
               <h3 class="portfolio-card-title">{tool.title}</h3>
               <p class="portfolio-card-copy">{tool.description}</p>
               <div class="tags">{tool.technologies.slice(0, 3).map((tech) => <span class="tag">{tech}</span>)}</div>
@@ -187,6 +187,21 @@ const itemList = {
           <a class="btn" href="/solutions">業務自動化ガイドを見る →</a>
           <a class="btn" href="/services">対応サービスを見る →</a>
           <a class="btn btn-primary" href="/contact">開発について相談する →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section recent-case-section">
+    <div class="container">
+      <p class="eyebrow">開発中の案件</p>
+      <h2 class="section-title">車両管理システムを開発しています。</h2>
+      <div class="recent-case-note">
+        <img src="/portfolio/vehicle-management-sample.svg" width="1440" height="900" alt="車両台帳、車検期限、点検履歴の公開用サンプル画面" loading="lazy" decoding="async" />
+        <div>
+          <span class="case-status">開発中・未納品</span>
+          <h3>車両台帳・車検期限・整備履歴を一つに</h3>
+          <p>車両約100台、複数事業部での利用を想定し、現場の担当者が迷わず更新できる画面を設計しています。掲載画像は実際の顧客データではありません。</p>
+          <a href="/contact">同じような管理業務を相談する →</a>
         </div>
       </div>
     </div>
