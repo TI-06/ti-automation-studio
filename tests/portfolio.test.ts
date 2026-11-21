@@ -14,9 +14,9 @@ describe('visual portfolio', () => {
     expect(works.length).toBeGreaterThanOrEqual(8);
     expect(new Set(works.map((work) => work.slug)).size).toBe(works.length);
     for (const work of works) {
-      expect(work.visual).toMatch(/^\/portfolio\/.+\.svg$/);
+      expect(work.visual).toMatch(/^\/eyecatches\/works\/[a-z0-9-]+\.webp$/);
       expect(work.visualAlt.length).toBeGreaterThan(10);
-      expect(work.visualCaption).toContain('再構成');
+      expect(work.visualCaption).toContain('公開用');
       expect(existsSync(new URL(`../public${work.visual}`, import.meta.url)), work.visual).toBe(true);
     }
   });
@@ -68,17 +68,17 @@ describe('visual portfolio', () => {
     expect(portfolioCss).toContain('.case-visual-frame img');
   });
 
-  it('生成したSVGは固定比率・アクセシブルなtitle/descを持つ', () => {
-    const paths = [
-      ...works.map((work) => work.visual),
-      ...publishedTools.map((tool) => tool.visual!).filter(Boolean),
-    ];
-    for (const path of paths) {
-      const svg = read(`public${path}`);
-      expect(svg).toContain('width="1440"');
-      expect(svg).toContain('height="900"');
-      expect(svg).toContain('<title id="t">');
-      expect(svg).toContain('<desc id="d">');
+  it('事例画像は軽量なWebPで、ツールのSVGは引き続きアクセシブルである', () => {
+    for (const work of works) {
+      const bytes = readFileSync(new URL(`../public${work.visual}`, import.meta.url));
+      expect(bytes.toString('ascii',0,4)).toBe('RIFF');
+      expect(bytes.toString('ascii',8,12)).toBe('WEBP');
+      expect(bytes.length).toBeLessThan(160000);
+    }
+    for (const tool of publishedTools) {
+      const svg = read(`public${tool.visual}`);
+      expect(svg).toContain('<title');
+      expect(svg).toContain('<desc');
     }
   });
 

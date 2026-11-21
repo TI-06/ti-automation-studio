@@ -1,4 +1,4 @@
-import {readFileSync,existsSync} from 'node:fs';
+import {readFileSync,existsSync,statSync} from 'node:fs';
 import {describe,expect,it} from 'vitest';
 import {stories,storyCategories} from '../src/data/stories';
 const read=(p:string)=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
@@ -25,17 +25,17 @@ describe('読みもの13本の品質と導線',()=>{
     expect(s.publishedAt).toBe('2026-11-21');
   }
  });
- it('記事ごとの軽量な図解は内容と一致し適切な代替文字を持つ',()=>{
+ it('記事ごとの軽量WebP画像は内容に合う代替文字と注記を持つ',()=>{
   for(const s of stories){
-    expect(s.hero).toBe('/story-images/'+s.slug+'.svg');
-    expect(existsSync(new URL('../public'+s.hero,import.meta.url))).toBe(true);
-    const svg=read('public'+s.hero);
-    expect(svg).toContain('<title');
-    expect(svg).toContain('<desc');
-    expect(svg).toContain('width="1200" height="660"');
-    expect(svg.length).toBeLessThan(13000);
-    expect(svg).not.toContain('<script');
-    expect(svg).not.toContain('false<');
+    expect(s.hero).toBe('/eyecatches/stories/'+s.slug+'.webp');
+    const file=new URL('../public'+s.hero,import.meta.url);
+    expect(existsSync(file)).toBe(true);
+    const bytes=readFileSync(file);
+    expect(bytes.toString('ascii',0,4)).toBe('RIFF');
+    expect(bytes.toString('ascii',8,12)).toBe('WEBP');
+    expect(statSync(file).size).toBeLessThan(160000);
+    expect(s.heroAlt.length).toBeGreaterThan(10);
+    expect(s.heroCaption).toContain('公開用');
     for(const block of s.blocks.filter(b=>b.type==='figure')){
       if(block.type==='figure'){
         expect(block.src).toBe(s.hero);
