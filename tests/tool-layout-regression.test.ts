@@ -83,7 +83,9 @@ describe('無料ツールのレイアウト回帰', () => {
 
   it('無料ツール一覧のプレビューに8〜9px相当の極小文字を残さない', () => {
     expect(toolsIndex).not.toMatch(/font-size:\s*\.5\drem/);
-    expect(toolsIndex).toContain('.preview-metrics span');
-    expect(toolsIndex).toContain('font-size: .64rem');
+    expect(toolsIndex).toContain('.tool-product-preview img');
+    expect(toolsIndex).toContain('aspect-ratio:16/10');
+    expect(toolsIndex).toContain('object-fit:contain');
+    expect(toolsIndex).toContain('loading="lazy"');
   });
 });

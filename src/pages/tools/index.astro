@@ -4,6 +4,12 @@ import { publishedTools } from '../../data/tools';
 import '../../styles/tool-app.css';
 
 const canonical = Astro.site ? new URL('/tools', Astro.site).toString() : undefined;
+const shortToolTitles: Record<string,string> = {
+  'excel-diff':'Excelの変更箇所を比較',
+  'data-cleaner':'CSV・Excelのデータ整理',
+  'dashboard-builder':'Excel・CSVのグラフ作成',
+  'automation-diagnosis':'業務自動化の簡易診断',
+};
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
@@ -55,55 +61,17 @@ const structuredData = {
               <div class="tool-product-copy">
                 <div class="tool-product-meta"><span>無料</span><span>登録不要</span><span>{tool.processing}</span></div>
                 <p class="card-kicker">{tool.shortLabel}</p>
-                <h2>{tool.title}</h2>
+                <h2>{shortToolTitles[tool.slug] ?? tool.title}</h2>
                 <p>{tool.description}</p>
                 <div class="tags">{tool.formats.map((format) => <span class="tag">{format}</span>)}</div>
                 <ul>{tool.features.map((feature) => <li>{feature}</li>)}</ul>
                 <span class="tool-product-link">このツールを使う →</span>
               </div>
 
-              <div class="tool-product-preview" aria-hidden="true">
-                {tool.slug === 'excel-diff' ? (
-                  <div class="product-preview excel-diff-preview">
-                    <div class="preview-top"><div><span>差分プレビュー</span><strong>2つのExcelを比較</strong></div><small>表示イメージ</small></div>
-                    <div class="preview-metrics three"><div><span>変更</span><strong>31</strong></div><div><span>追加</span><strong>12</strong></div><div><span>削除</span><strong>4</strong></div></div>
-                    <div class="preview-table">
-                      <div class="preview-row preview-head"><span>種類</span><span>項目</span><span>変更前</span><span>変更後</span></div>
-                      <div class="preview-row"><span>変更</span><span>数量</span><span>12</span><span>15</span></div>
-                      <div class="preview-row"><span>追加</span><span>商品コード</span><span>—</span><span>A-104</span></div>
-                      <div class="preview-row"><span>数式</span><span>合計</span><span>=B2*C2</span><span>=B2*D2</span></div>
-                    </div>
-                    <div class="preview-flow"><span>Excelを2つ選択</span><i>→</i><span>差分一覧</span><i>→</i><span>保存</span></div>
-                  </div>
-                ) : tool.slug === 'data-cleaner' ? (
-                  <div class="product-preview data-cleaner-preview">
-                    <div class="preview-top"><div><span>データ健康診断</span><strong>整理候補を先に確認</strong></div><small>表示イメージ</small></div>
-                    <div class="preview-metrics four"><div><span>重複</span><strong>18</strong></div><div><span>前後空白</span><strong>42</strong></div><div><span>空欄</span><strong>7</strong></div><div><span>表記の違い</span><strong>11</strong></div></div>
-                    <div class="cleaner-change-card"><div><span>会社名</span><b>整理候補</b></div><p>「株式会社ＡＢＣ」と「株式会社ABC 」を確認</p><div><span>株式会社ＡＢＣ</span><b>→</b><span>株式会社ABC</span></div></div>
-                    <div class="preview-flow"><span>診断</span><i>→</i><span>変更内容を確認してから適用</span><i>→</i><span>保存</span></div>
-                  </div>
-                ) : tool.slug === 'dashboard-builder' ? (
-                  <div class="product-preview dashboard-builder-preview">
-                    <div class="preview-top"><div><span>自動ダッシュボード</span><strong>売上データを読み込んだ例</strong></div><small>表示イメージ</small></div>
-                    <div class="preview-metrics three"><div><span>売上合計</span><strong>¥12.45M</strong></div><div><span>注文件数</span><strong>1,284</strong></div><div><span>平均単価</span><strong>¥9,697</strong></div></div>
-                    <div class="dashboard-preview-main">
-                      <div class="dashboard-preview-chart"><div><span>月別推移</span><b>+18.4%</b></div><svg viewBox="0 0 280 112" role="presentation"><path class="area" d="M0 91 L40 78 L80 82 L120 56 L160 63 L200 35 L240 42 L280 16 L280 112 L0 112 Z"/><path class="line" d="M0 91 L40 78 L80 82 L120 56 L160 63 L200 35 L240 42 L280 16"/><circle cx="280" cy="16" r="4"/></svg></div>
-                      <div class="dashboard-preview-ranking"><span>店舗ランキング</span><div><b>1</b><em>東京店</em><strong>¥4.8M</strong></div><div><b>2</b><em>大阪店</em><strong>¥3.9M</strong></div><div><b>3</b><em>名古屋店</em><strong>¥2.7M</strong></div></div>
-                    </div>
-                    <div class="preview-flow"><span>Excel / CSV</span><i>→</i><span>KPI・グラフ作成</span><i>→</i><span>保存</span></div>
-                  </div>
-                ) : tool.slug === 'automation-diagnosis' ? (
-                  <div class="product-preview automation-diagnosis-preview">
-                    <div class="preview-top"><div><span>業務自動化診断</span><strong>作業条件から改善候補を整理</strong></div><small>表示イメージ</small></div>
-                    <div class="diagnosis-preview-status"><div><span>自動化適性</span><strong>比較的高い</strong></div><div class="diagnosis-preview-ring"><span>年間工数</span><b>180h</b></div></div>
-                    <div class="diagnosis-preview-analysis"><div><span>自動化しやすい部分</span><strong>転記・集計・帳票</strong></div><div><span>人が残す部分</span><strong>例外時の確認</strong></div></div>
-                    <div class="diagnosis-preview-saving"><div><span>削減シミュレーション</span><b>60%</b></div><div class="diagnosis-preview-bar"><i></i></div><p><span>年間削減時間</span><strong>108h</strong><span>残る作業</span><strong>72h</strong></p></div>
-                    <div class="preview-flow"><span>6ステップで入力</span><i>→</i><span>改善レポート</span><i>→</i><span>PDF保存</span></div>
-                  </div>
-                ) : (
-                  <div class="tool-preview-placeholder"><span>{tool.shortLabel}</span><strong>公開中</strong></div>
-                )}
-              </div>
+              <figure class="tool-product-preview">
+                {tool.visual && <img src={tool.visual} alt={tool.visualAlt ?? tool.title} width="1440" height="900" loading="lazy" decoding="async" />}
+                <figcaption>機能を説明するためのサンプル画面です。</figcaption>
+              </figure>
             </a>
           ))}
         </div>
@@ -124,89 +92,34 @@ const structuredData = {
 </BaseLayout>
 
 <style>
-  .tools-product-hero { padding-bottom: clamp(52px,7vw,84px); }
-  .tools-product-hero h1 span { color: var(--accent); }
-  .tools-product-hero p { max-width: 760px; }
-  .tools-hero-meta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .tools-hero-meta span { padding: 6px 10px; border: 1px solid var(--border); color: #d1cfc8; font-size: .7rem; }
-  .tools-purpose-section { margin-top: clamp(-28px,-3vw,-16px); padding-bottom: clamp(28px,4vw,44px); }
-  .tools-purpose-nav { padding: 18px; border: 1px solid var(--border); background: rgba(255,255,255,.015); }
-  .tools-purpose-nav .eyebrow { margin-bottom: 12px; }
-  .tools-purpose-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
-  .tools-purpose-grid a { min-width: 0; padding: 14px 15px; border: 1px solid var(--border); background: #0b0d10; transition: border-color .2s ease, transform .2s ease, background .2s ease; }
-  .tools-purpose-grid a:hover { border-color: rgba(200,169,107,.55); background: rgba(200,169,107,.035); transform: translateY(-1px); }
-  .tools-purpose-grid span { display: block; color: #ece9e1; font-size: .82rem; font-weight: 600; }
-  .tools-purpose-grid small { display: block; margin-top: 6px; color: var(--muted); font-size: .77rem; line-height: 1.55; }
-  .tools-product-list { display: grid; gap: 18px; }
-  .tool-product-copy .card-kicker { margin: 22px 0 0; }
-  .product-preview { height: 100%; min-height: 300px; display: flex; flex-direction: column; border: 1px solid var(--border); background: #0b0d10; }
-  .preview-top { min-height: 64px; padding: 13px 15px; display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--border); }
-  .preview-top span { display: block; color: var(--accent); font-size: .75rem; letter-spacing: .07em; }
-  .preview-top strong { display: block; margin-top: 5px; color: #e5e2da; font-size: .82rem; font-weight: 600; line-height: 1.45; }
-  .preview-top small { flex: 0 0 auto; color: var(--soft); font-size: .72rem; }
-  .preview-metrics { display: grid; border-bottom: 1px solid var(--border); }
-  .preview-metrics.three { grid-template-columns: repeat(3,1fr); }
-  .preview-metrics.four { grid-template-columns: repeat(4,1fr); }
-  .preview-metrics div { min-width: 0; padding: 12px 11px; border-right: 1px solid var(--border); }
-  .preview-metrics div:last-child { border-right: 0; }
-  .preview-metrics span { display: block; color: var(--muted); font-size: .71rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .preview-metrics strong { display: block; margin-top: 5px; color: #ece9e1; font-size: 1rem; font-weight: 500; }
-  .preview-flow { margin-top: auto; padding: 11px 14px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; border-top: 1px solid var(--border); color: #bdbbb4; font-size: .64rem; line-height: 1.45; }
-  .preview-flow i { color: var(--accent); font-style: normal; }
-  .preview-table { flex: 1; padding: 12px 14px; }
-  .preview-row { min-width: 0; display: grid; grid-template-columns: .65fr 1fr .9fr .9fr; gap: 8px; padding: 9px 5px; border-bottom: 1px solid rgba(242,240,234,.07); color: #c9c7bf; font-size: .69rem; }
-  .preview-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .preview-head { color: var(--soft); font-size: .64rem; }
-  .cleaner-change-card { margin: 14px; padding: 13px; border: 1px solid rgba(200,169,107,.28); background: rgba(200,169,107,.025); }
-  .cleaner-change-card > div { display: grid; grid-template-columns: 1fr auto 1fr; gap: 7px; color: #cac8c1; font-size: .66rem; }
-  .cleaner-change-card > div:first-child { display: flex; justify-content: space-between; }
-  .cleaner-change-card b { color: var(--accent); font-weight: 500; }
-  .cleaner-change-card p { margin: 8px 0; color: var(--muted); font-size: .64rem; }
-  .dashboard-preview-main { flex: 1; display: grid; grid-template-columns: minmax(0,1.35fr) minmax(115px,.75fr); }
-  .dashboard-preview-chart { padding: 12px 14px 9px; border-right: 1px solid var(--border); color: var(--accent); }
-  .dashboard-preview-chart > div { display: flex; justify-content: space-between; color: #d9d6cf; font-size: .66rem; }
-  .dashboard-preview-chart b { color: #aabda9; font-size: .63rem; font-weight: 500; }
-  .dashboard-preview-chart svg { display: block; width: 100%; height: 92px; margin-top: 6px; }
-  .dashboard-preview-chart .area { fill: rgba(200,169,107,.08); }
-  .dashboard-preview-chart .line { fill: none; stroke: currentColor; stroke-width: 2; }
-  .dashboard-preview-chart circle { fill: currentColor; }
-  .dashboard-preview-ranking { padding: 12px; }
-  .dashboard-preview-ranking > span { display: block; margin-bottom: 7px; color: #d9d6cf; font-size: .66rem; font-weight: 600; }
-  .dashboard-preview-ranking > div { display: grid; grid-template-columns: 14px 1fr auto; gap: 5px; padding: 7px 0; border-bottom: 1px solid rgba(242,240,234,.06); font-size: .63rem; }
-  .dashboard-preview-ranking b { color: var(--accent); }
-  .dashboard-preview-ranking em { color: #bdbbb4; font-style: normal; }
-  .dashboard-preview-ranking strong { font-weight: 500; }
-  .diagnosis-preview-status { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); }
-  .diagnosis-preview-status > div { min-height: 82px; padding: 14px; border-right: 1px solid var(--border); }
-  .diagnosis-preview-status > div:last-child { border-right: 0; }
-  .diagnosis-preview-status span { display: block; color: var(--muted); font-size: .64rem; }
-  .diagnosis-preview-status strong { display: block; margin-top: 8px; color: var(--accent); font-size: 1rem; font-weight: 500; }
-  .diagnosis-preview-ring { display: grid; align-content: center; justify-items: center; }
-  .diagnosis-preview-ring b { margin-top: 5px; font-size: 1.35rem; font-weight: 500; }
-  .diagnosis-preview-analysis { display: grid; grid-template-columns: repeat(2,1fr); border-bottom: 1px solid var(--border); }
-  .diagnosis-preview-analysis div { padding: 11px 13px; border-right: 1px solid var(--border); }
-  .diagnosis-preview-analysis div:last-child { border-right: 0; }
-  .diagnosis-preview-analysis span { display: block; color: var(--muted); font-size: .62rem; }
-  .diagnosis-preview-analysis strong { display: block; margin-top: 5px; font-size: .68rem; font-weight: 550; }
-  .diagnosis-preview-saving { padding: 12px 14px; }
-  .diagnosis-preview-saving > div:first-child { display: flex; justify-content: space-between; color: #d9d6cf; font-size: .66rem; }
-  .diagnosis-preview-saving b { color: var(--accent); font-weight: 550; }
-  .diagnosis-preview-bar { height: 3px; margin-top: 9px; background: rgba(255,255,255,.07); }
-  .diagnosis-preview-bar i { display: block; width: 60%; height: 100%; background: var(--accent); }
-  .diagnosis-preview-saving p { margin: 10px 0 0; display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 6px; align-items: center; color: var(--muted); font-size: .62rem; }
-  .diagnosis-preview-saving p strong { color: #e4e1d9; font-size: .62rem; font-weight: 550; }
-  .tool-preview-placeholder { min-height: 220px; height: 100%; display: grid; place-items: center; border: 1px solid var(--border); text-align: center; }
-  .tools-policy-section { margin-top: clamp(28px,5vw,60px); }
-  @media (max-width: 960px) {
-    .tools-purpose-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-    .tool-product-preview { min-height: 300px; }
+  .tools-product-hero{padding-bottom:clamp(50px,7vw,82px)}
+  .tools-product-hero p{max-width:760px}
+  .tools-hero-meta{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+  .tools-hero-meta span{padding:7px 12px;border:1px solid #d8e5f3;border-radius:8px;background:#eef4fc;color:#375675;font-size:.8rem}
+  .tools-purpose-section{margin-top:clamp(-28px,-3vw,-16px);padding-bottom:clamp(28px,4vw,44px)}
+  .tools-purpose-nav{padding:20px;border:1px solid #d9e5f2;border-radius:14px;background:#f8fbff}
+  .tools-purpose-nav .eyebrow{margin-bottom:14px}
+  .tools-purpose-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .tools-purpose-grid a{min-width:0;padding:17px 16px;border:1px solid #dbe6f2;border-radius:10px;background:#fff;transition:border-color .2s ease,background .2s ease}
+  .tools-purpose-grid a:hover{border-color:#99bce9;background:#eff6ff}
+  .tools-purpose-grid span{display:block;color:#214363;font-size:.95rem;font-weight:700;line-height:1.45}
+  .tools-purpose-grid small{display:block;margin-top:7px;color:#50667f;font-size:.8rem;line-height:1.6}
+  .tools-product-list{display:grid;gap:20px}
+  .tool-product-copy .card-kicker{margin:16px 0 0}
+  .tool-product-copy h2{font-size:clamp(1.3rem,2.1vw,1.8rem);line-height:1.5;letter-spacing:-.03em}
+  .tool-product-preview{min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:13px;margin:0;padding:18px;border-left:1px solid #dbe6f2;background:#eff5fb}
+  .tool-product-preview img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#fff;border:1px solid #d8e6f2;border-radius:10px}
+  .tool-product-preview figcaption{margin:0;text-align:center;color:#526a84;font-size:.77rem;line-height:1.5}
+  .tools-policy-section{margin-top:clamp(28px,5vw,60px)}
+  @media(max-width:960px){
+    .tools-purpose-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tool-product-preview{border-left:0;border-top:1px solid #dbe6f2}
   }
-  @media (max-width: 520px) {
-    .tools-purpose-nav { padding: 14px; }
-    .tools-purpose-grid { grid-template-columns: 1fr; }
-    .preview-metrics.four { grid-template-columns: repeat(2,1fr); }
-    .dashboard-preview-main { grid-template-columns: 1fr; }
-    .dashboard-preview-chart { border-right: 0; border-bottom: 1px solid var(--border); }
-    .diagnosis-preview-saving p { grid-template-columns: 1fr auto; }
+  @media(max-width:520px){
+    .tools-purpose-nav{padding:14px}
+    .tools-purpose-grid{grid-template-columns:1fr;gap:8px}
+    .tools-purpose-grid a{padding:13px 15px}
+    .tool-product-preview{padding:14px}
+    .tool-product-copy h2{font-size:1.35rem}
   }
 </style>

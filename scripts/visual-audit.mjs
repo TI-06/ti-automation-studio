@@ -104,6 +104,22 @@ try {
       if (dimensions.overflow > 3) issues.push(`${name}@${width}: document overflow ${dimensions.overflow}px; ${JSON.stringify(dimensions.offenders)}`);
 
       if (name === 'home') {
+        const imageHealth = await page.evaluate(() =>
+          [...document.querySelectorAll('.tool-card-preview, .home-work-visual img')]
+            .map(el => {
+              const rect = el.getBoundingClientRect();
+              return { src:el.getAttribute('src'), width:rect.width, height:rect.height, fit:getComputedStyle(el).objectFit };
+            })
+        );
+        for (const img of imageHealth) {
+          if (img.fit !== 'contain') issues.push(`home@${width}: image is cropped: ${img.src} fit=${img.fit}`);
+          if (img.height > img.width * .8) issues.push(`home@${width}: image too tall: ${img.src} ${Math.round(img.width)}x${Math.round(img.height)}`);
+        }
+        const headlineLines = await page.locator('.hero h1').evaluate(el => {
+          const style=getComputedStyle(el);
+          return el.getBoundingClientRect().height / parseFloat(style.lineHeight);
+        });
+        if (headlineLines > 3.2) issues.push(`home@${width}: heading wraps to ${headlineLines.toFixed(1)} lines`);
         try {
           const phases = await page.locator('.process-phase-card').count();
           const steps = await page.locator('.process-phase-steps li').count();
@@ -116,6 +132,19 @@ try {
           );
           if (clipped) issues.push(`home@${width}: process card outside readable width`);
         } catch(e) { issues.push(`home@${width}: process layout ${e.message}`); }
+      }
+      if (name === 'tools') {
+        const previews=await page.locator('.tool-product-preview img').evaluateAll(imgs =>
+          imgs.map(img=>{
+            const r=img.getBoundingClientRect();
+            return {ratio:r.height/r.width,fit:getComputedStyle(img).objectFit};
+          })
+        );
+        if(previews.length!==4) issues.push(`tools@${width}: expected 4 images, got ${previews.length}`);
+        for(const preview of previews){
+          if(preview.fit!=='contain'||preview.ratio>.8)
+            issues.push(`tools@${width}: image cropped or stretched: ${JSON.stringify(preview)}`);
+        }
       }
       if (name === 'services') {
         const count = await page.locator('.service-index-card').count();

@@ -1,0 +1,37 @@
+name: Audit Live Screenshots
+on:
+  push:
+    branches:
+      - 'fix/20261121-visual-cropping-typography'
+    paths:
+      - 'scripts/live-visual-screenshots.mjs'
+      - '.github/workflows/live-visual-screenshots.yml'
+      - 'src/pages/index.astro'
+      - 'src/pages/works/index.astro'
+      - 'src/pages/tools/index.astro'
+      - 'src/styles/visual-clarity.css'
+  workflow_dispatch:
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Start local preview
+        run: |
+          (npm run dev -- --host 127.0.0.1 --port 4321 > /tmp/site-preview.log 2>&1) &
+          for i in $(seq 1 40); do
+            if curl -fsS -o /dev/null http://127.0.0.1:4321/; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/site-preview.log
+          exit 1
+      - name: Capture latest branch before and after
+        run: SITE_URL=http://127.0.0.1:4321 node scripts/live-visual-screenshots.mjs

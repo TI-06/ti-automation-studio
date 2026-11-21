@@ -60,7 +60,9 @@ describe('desktop editorial design refinement', () => {
     expect(home).toContain('こうした手作業、減らせます。');
     expect(home).toContain('.request-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }');
     expect(price).toContain('border-radius: var(--radius-card)');
-    expect(tools).toContain('font-size: .71rem;');
+    expect(tools).toContain('.tool-product-preview img');
+    expect(tools).toContain('object-fit:contain');
+    expect(tools).not.toContain('font-size:.64rem');
   });
   it('7画面幅と重要ページをChromiumで点検する', () => {
     expect(visualAudit).toContain('[320, 375, 390, 768, 1024, 1440, 1920]');

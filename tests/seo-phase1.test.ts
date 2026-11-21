@@ -17,8 +17,8 @@ const solutionDetailSource = readIfExists('../src/pages/solutions/[slug].astro')
 describe('SEO Phase 1', () => {
   it('トップページが業務自動化の検索意図をtitleとH1で明示する', () => {
     expect(homeSource).toContain('title="業務自動化・Excel/GAS/Python開発"');
-    expect(homeSource).toContain('Excelやスプレッドシートの手作業を、');
-    expect(homeSource).toContain('業務に合う仕組みに変えます。');
+    expect(homeSource).toContain('Excelの手作業を、');
+    expect(homeSource).toContain('使いやすい仕組みに。');
     expect(homeSource).toContain('業務自動化・社内ツール開発');
   });
 
