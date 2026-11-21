@@ -186,6 +186,18 @@ try {
       if (name === 'reading') {
         const tiles = await page.locator('.story-tile').count();
         if (tiles !== 16) issues.push(`reading@${width}: expected 16 cards (featured + 13), got ${tiles}`);
+        const overlappingFeaturedCards=await page.locator('.stories-featured-grid .story-tile').evaluateAll(cards =>
+          cards.filter(card => {
+            const picture=card.querySelector('.story-tile-image');
+            const body=card.querySelector('.story-tile-body');
+            if (!picture || !body) return true;
+            const a=picture.getBoundingClientRect(),b=body.getBoundingClientRect();
+            const overlapX=a.right > b.left+5 && b.right > a.left+5;
+            const overlapY=a.bottom > b.top+5 && b.bottom > a.top+5;
+            return overlapX && overlapY;
+          }).length
+        );
+        if (overlappingFeaturedCards) issues.push(`reading@${width}: image overlaps article title in ${overlappingFeaturedCards} cards`);
       }
       if (name === 'services') {
         const count = await page.locator('.service-index-card').count();
