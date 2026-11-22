@@ -1,0 +1,45 @@
+name: Published Website PC and Mobile Audit
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/published-site-audit.mjs'
+      - '.github/workflows/published-site-audit.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'scripts/published-site-audit.mjs'
+      - '.github/workflows/published-site-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  published-site-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser runner
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Inspect published website at PC and mobile widths
+        env:
+          LIVE_SITE_URL: https://ti-automation-studio.utiltoools.workers.dev/
+        run: node scripts/published-site-audit.mjs
+      - name: Upload screenshots and report even when issues are found
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: published-site-audit
+          path: published-site-audit
+          if-no-files-found: warn
+          retention-days: 14
