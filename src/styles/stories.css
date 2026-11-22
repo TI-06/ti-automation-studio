@@ -146,3 +146,11 @@
  .stories-spotlight{padding-top:55px;padding-bottom:55px;}
  .stories-category-section{padding-block:54px;}
 }
+
+/* 記事一覧のタイトルが「ちょっ｜と」「か｜ら。」で分割されないようにする。 */
+.stories-mobile-br { display: none; }
+@media (max-width: 550px) {
+  .stories-landing-head h1 span { display: block; }
+  .stories-landing-head h1 .stories-mobile-br { display: inline; }
+  .stories-landing-head h1 { font-size: clamp(1.85rem, 7.8vw, 2.4rem); }
+}
