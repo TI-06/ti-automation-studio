@@ -105,6 +105,10 @@ try {
           offenders,
         };
       });
+      // Mobile layout viewport can expand beyond the requested screen width and hide overflow.
+      if (dimensions.viewport > width + 4 || dimensions.documentWidth > width + 4) {
+        issues.push(`${name}@${width}: layout width ${dimensions.viewport}/${dimensions.documentWidth} exceeds requested ${width}px; ${JSON.stringify(dimensions.offenders)}`);
+      }
       if (status !== 200) issues.push(`${name}@${width}: HTTP ${status}`);
       if (dimensions.overflow > 3) issues.push(`${name}@${width}: document overflow ${dimensions.overflow}px; ${JSON.stringify(dimensions.offenders)}`);
 

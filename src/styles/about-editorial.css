@@ -148,3 +148,11 @@
   .about-v2-feature-outcomes li { font-size:.87rem; }
   .about-v2-industries span { font-size:.84rem; }
 }
+
+/* スマホでは意味の切れ目で改行し、一文字だけの行を作らない。 */
+.about-v2-mobile-br { display: none; }
+@media (max-width: 650px) {
+  .about-v2-hero-copy h1 { font-size: clamp(1.88rem, 7.8vw, 2.45rem); line-height: 1.43; }
+  .about-v2-hero-copy h1 br,
+  .about-v2-hero-copy h1 br.about-v2-mobile-br { display: inline; }
+}

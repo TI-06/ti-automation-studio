@@ -514,3 +514,10 @@
 .portfolio-featured-card .portfolio-card-visual,.portfolio-case-card .portfolio-card-visual,.case-visual-frame,.home-work-visual { background: #f5f7f3; }
 .portfolio-featured-card .portfolio-card-visual img,.portfolio-case-card .portfolio-card-visual img,.case-visual-frame img,.home-work-visual img { object-fit: contain; object-position: center; }
 .portfolio-featured-card:hover .portfolio-card-visual img,.portfolio-case-card:hover .portfolio-card-visual img { transform: none; }
+
+/* 320pxの開発実績ページで、見出しの最小幅が画面を広げないようにする。 */
+@media (max-width: 860px) {
+  .portfolio-section-head { grid-template-columns: minmax(0, 1fr); }
+  .portfolio-section-head > * { min-width: 0; }
+  .portfolio-section-head :is(.section-title, .section-lead) { overflow-wrap: anywhere; }
+}
