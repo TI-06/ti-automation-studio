@@ -80,6 +80,23 @@ try {
           visibleLinks:[...document.querySelectorAll('a[href]')].filter(visible).length,
         };
       });
+      if (data.viewport > width + 4 || data.documentWidth > width + 4) {
+        const culprits = await page.evaluate(requestedWidth =>
+          [...document.querySelectorAll('body *')]
+            .map(el => {
+              const r = el.getBoundingClientRect();
+              const st = getComputedStyle(el);
+              return {tag:el.tagName, cls:String(el.className).slice(0,72),
+                left:Math.round(r.left), right:Math.round(r.right),
+                width:Math.round(r.width), minWidth:st.minWidth,
+                whiteSpace:st.whiteSpace, overflowX:st.overflowX,
+                text:(el.textContent??'').trim().replace(/\s+/g,' ').slice(0,52)};
+            })
+            .filter(x => x.right > requestedWidth + 4 || x.width > requestedWidth + 4)
+            .sort((a,b)=>(b.right-a.right) || (b.width-a.width)).slice(0,12), width);
+        errors.push(`${name}@${width}: layout viewport ${data.viewport}px, content ${data.documentWidth}px, expected <= ${width}px; offenders ${JSON.stringify(culprits)}`);
+        process.stdout.write(`OVERFLOW_DIAGNOSTIC ${name}@${width} ${JSON.stringify(culprits)}\n`);
+      }
       if (status !== 200) errors.push(`${name}@${width}: HTTP ${status}`);
       if (data.overflow > 4) errors.push(`${name}@${width}: horizontal overflow ${data.overflow}px ${JSON.stringify(data.offenders)}`);
       if (data.h1.length !== 1) errors.push(`${name}@${width}: expected one H1, got ${data.h1.length}`);
