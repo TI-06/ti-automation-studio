@@ -10,35 +10,22 @@ const sourceConfig = toolSource ? TOOL_CONVERSION_CONFIG[toolSource] : null;
   description="Excel・GAS・Python・Web・API・AIを使った業務改善・自動化について相談できます。仕様が決まっていない段階でも問題ありません。"
   noindex
 >
-  <section class="page-hero">
+  <section class="page-hero contact-page-hero">
     <div class="container reveal">
       <p class="eyebrow">問い合わせ</p>
       <h1>まずは、今の業務を<br />教えてください。</h1>
-      <p>「何を作るか」まで決まっていなくても大丈夫です。現在困っていること、繰り返している作業、使っているExcelやスプレッドシートなどから整理できます。</p>
+      <p>仕様書がなくても大丈夫です。現在の困りごとや使っているファイルについて、そのままご記入ください。</p>
     </div>
   </section>
 
   <section class="section-tight">
     <div class="container contact-layout">
-      <aside>
-        <p class="eyebrow">相談できる内容</p>
-        <div class="about-meta">
-          <div><span>業務自動化</span><strong>Excel / GAS</strong></div>
-          <div><span>Webツール</span><strong>管理画面 / 入力画面</strong></div>
-          <div><span>データ処理</span><strong>Python / CSV</strong></div>
-          <div><span>外部連携</span><strong>API / OAuth</strong></div>
-          <div><span>AI活用</span><strong>業務への組み込み</strong></div>
+      <div class="contact-form-panel">
+        <div class="contact-form-heading">
+          <p class="eyebrow">相談フォーム</p>
+          <h2>困っていることから、教えてください。</h2>
+          <p>お名前や予算が未定でもご相談いただけます。内容とお見積もりを確認してから、依頼するか決められます。</p>
         </div>
-        <p class="section-lead">本名・住所・電話番号の公開はしていません。入力いただいた内容は相談対応のためにのみ利用します。</p>
-
-        <div class="coconala-choice">
-          <span>ココナラでの取引を希望する方</span>
-          <p>ココナラ上でのメッセージ・決済を希望する場合は、プロフィールからそのままご相談いただけます。</p>
-          <a class="btn" href="https://coconala.com/users/5379632" target="_blank" rel="noopener noreferrer">ココナラから依頼する <span aria-hidden="true">↗</span></a>
-        </div>
-      </aside>
-
-      <div>
         {sourceConfig && (
           <div class="contact-source-context">
             <span>ツール診断結果</span>
@@ -113,11 +100,42 @@ const sourceConfig = toolSource ? TOOL_CONVERSION_CONFIG[toolSource] : null;
           <button id="submit-button" class="btn btn-primary" type="submit">相談内容を送信する →</button>
         </form>
       </div>
+      <aside class="contact-aside">
+        <p class="eyebrow">相談できる内容</p>
+        <div class="about-meta">
+          <div><span>業務自動化</span><strong>Excel / GAS</strong></div>
+          <div><span>Webツール</span><strong>管理画面 / 入力画面</strong></div>
+          <div><span>データ処理</span><strong>Python / CSV</strong></div>
+          <div><span>外部連携</span><strong>API / OAuth</strong></div>
+          <div><span>AI活用</span><strong>業務への組み込み</strong></div>
+        </div>
+        <p class="section-lead">ご相談内容はお問い合わせへの回答と、必要な場合のお見積もりに使用します。</p>
+
+        <div class="coconala-choice">
+          <span>ココナラでの取引を希望する方</span>
+          <p>ココナラ上でのメッセージ・決済を希望する場合は、プロフィールからそのままご相談いただけます。</p>
+          <a class="btn" href="https://coconala.com/users/5379632" target="_blank" rel="noopener noreferrer">ココナラから依頼する <span aria-hidden="true">↗</span></a>
+        </div>
+      </aside>
     </div>
   </section>
 </BaseLayout>
 
 <style>
+  .contact-page-hero {padding-bottom:clamp(25px,3vw,40px);}
+  .contact-layout {grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:clamp(24px,4vw,64px);align-items:start;}
+  .contact-form-panel {min-width:0;}
+  .contact-form-heading {margin-bottom:24px;border-bottom:1px solid var(--border);padding-bottom:20px;}
+  .contact-form-heading h2 {margin:8px 0 8px;font-size:clamp(1.4rem,2.5vw,1.85rem);line-height:1.4;}
+  .contact-form-heading p:last-child {margin:0;color:var(--muted);line-height:1.75;font-size:.92rem;}
+  .contact-aside {min-width:0;}
+  @media (max-width:760px) {
+    .contact-layout {grid-template-columns:minmax(0,1fr);gap:26px;}
+    .contact-form-heading {margin-bottom:18px;}
+    .contact-page-hero {padding-top:37px!important;padding-bottom:20px!important;}
+    .contact-form-panel {padding:20px 17px!important;}
+    .contact-aside {padding-top:12px;border-top:1px solid var(--border);}
+  }
   .contact-source-context {
     margin-bottom: 22px;
     padding: 20px 22px;

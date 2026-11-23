@@ -255,7 +255,7 @@ img { max-width: 100%; display: block; }
 }
 
 /* Editorial consistency for interactive inquiry, footer and section transitions. */
-.contact-layout > div:last-child {
+.contact-layout > .contact-form-panel {
   min-width: 0;
   padding: clamp(24px,3vw,36px);
   border: 1px solid var(--border);
@@ -277,7 +277,7 @@ img { max-width: 100%; display: block; }
 .contact-layout .coconala-choice,
 .contact-layout .contact-source-context { border-radius: var(--radius-card); }
 @media (max-width: 560px) {
-  .contact-layout > div:last-child { padding: 22px 18px; }
+  .contact-layout > .contact-form-panel { padding: 22px 18px; }
 }
 /* Avoid distracting motion for keyboard and motion-sensitive visitors. */
 @media (prefers-reduced-motion: reduce) {
