@@ -9,11 +9,11 @@ import type { DashboardWidget, DashboardWidgetResult } from '../../../lib/tools/
 Chart.register(...registerables);
 
 const chartInstances = new Map<string, Chart>();
-const ACCENT = '#c8a96b';
-const TEXT = '#d7d4cc';
-const MUTED = '#8f918f';
-const GRID = 'rgba(242,240,234,.09)';
-const PALETTE = ['#c8a96b', '#8ea6b8', '#b89888', '#9baa91', '#a79abc', '#c0b17c', '#7fa4a2', '#b18e9c'];
+const ACCENT = '#1d6056';
+const TEXT = '#234537';
+const MUTED = '#4f6659';
+const GRID = 'rgba(40,80,52,.14)';
+const PALETTE = ['#1d6056', '#5e9b88', '#cda35d', '#86aeb5', '#7c936f', '#b9816d', '#8792bc', '#a59178'];
 
 function chartType(kind: DashboardWidget['kind']): ChartType {
   if (kind === 'line') return 'line';
@@ -34,14 +34,14 @@ export function buildDashboardChartSpec(
         label: widget.title,
         data: result.values,
         backgroundColor: result.values.map((_, index) => PALETTE[index % PALETTE.length]),
-        borderColor: '#111317',
+        borderColor: '#ffffff',
         borderWidth: 2,
       }
     : {
         label: widget.title,
         data: result.values,
         borderColor: ACCENT,
-        backgroundColor: type === 'line' ? 'rgba(200,169,107,.14)' : 'rgba(200,169,107,.72)',
+        backgroundColor: type === 'line' ? 'rgba(29,96,86,.13)' : 'rgba(29,96,86,.72)',
         pointBackgroundColor: ACCENT,
         pointBorderColor: '#111317',
         pointRadius: type === 'line' ? 3 : 0,
