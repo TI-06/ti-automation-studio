@@ -1,0 +1,139 @@
+/* 無料ツールをサイトの明るいデザインへ統一。ツール画面だけを対象にする。 */
+@media screen {
+  body .tool-page .tool-app-shell,
+  body .tool-page .tool-app-grid,
+  body .tool-page .tool-workspace,
+  body .tool-page .dashboard-app,
+  body .tool-page .diagnosis-app {
+    --bg:#f7f8f4; --surface:#fff; --surface-2:#edf4ed; --text:#182f24;
+    --muted:#496456; --muted-strong:#274d3d; --soft:#536d5e;
+    --accent:#1d6056; --border:#cdddcf; --line:#cdddcf; --border-strong:#93b4a0;
+    color:#182f24;
+  }
+  body .tool-page .tool-app-shell {background:#fff;border-color:#d2ded2;box-shadow:0 14px 40px rgba(21,64,43,.06);}
+  body .tool-page .tool-app-bar {background:#fff;border-color:#d2ded2;padding:clamp(20px,2.7vw,33px);}
+  body .tool-page .tool-app-heading h1 {color:#182e22;font-weight:720;}
+  body .tool-page .tool-app-subtitle {color:#506658;}
+  body .tool-page .tool-app-kicker {color:#1d6056;}
+  body .tool-page .tool-app-badges span {background:#edf4ec;color:#2e5b45;border-color:#d1dfd1;}
+  body .tool-page .tool-panel,body .tool-page .tool-inspector,
+  body .tool-page .diagnosis-side {background:#f2f6f0;color:#243b2d;border-color:#d2dfd2;}
+  body .tool-page .tool-panel-title {color:#173c2c;}
+  body .tool-page .tool-panel-copy {color:#4c6556;}
+  body .tool-page .tool-panel-section,body .tool-page .tool-panel + .tool-panel {border-color:#d7e3d7;}
+  body .tool-page .tool-file-zone {background:#fff;border-color:#a9c5b1;border-radius:5px;}
+  body .tool-page .tool-file-zone:hover,body .tool-page .tool-file-zone:focus-within {border-color:#1d6056;background:#f7faf5;}
+  body .tool-page .tool-file-zone strong {color:#214330;}
+  body .tool-page .tool-file-zone :is(small,input[type=file]),body .tool-page .tool-file-name,
+  body .tool-page .tool-privacy-note {color:#4a6253;}
+  body .tool-page .tool-file-zone input[type=file]::file-selector-button {
+    color:#1d5141;background:#e8f3e9;border:1px solid #a1bda8;border-radius:4px;
+    min-height:42px;padding:7px 11px;cursor:pointer;
+  }
+  body .tool-page .tool-field :is(span,label,legend),
+  body .tool-page .tool-choice,body .tool-page .tool-button-secondary {color:#315441;}
+  body .tool-page .tool-button {background:#fff;color:#2e5943;border:1px solid #b7cebb;border-radius:5px;font-weight:650;}
+  body .tool-page .tool-button:hover:not(:disabled) {background:#eef6ee;border-color:#1d6056;color:#1d5040;}
+  body .tool-page .tool-button-primary {background:#1d6056;border-color:#1d6056;color:#fff;}
+  body .tool-page .tool-button-primary:hover:not(:disabled) {background:#144b3e;color:#fff;}
+  body .tool-page .tool-button-danger {color:#9b4937;}
+  body .tool-page :is(.tool-field select,.tool-field input[type=text],.tool-field input[type=search],
+    .tool-field input[type=number],.tool-filter-bar select,.tool-filter-bar input,.tool-key-row select) {
+    background:#fff;color:#213d2d;border-color:#b6cdbb;border-radius:4px;
+  }
+  body .tool-page :is(button,input,select,textarea):focus-visible {outline:2px solid #1d6056;outline-offset:2px;}
+  body .tool-page .tool-workspace,body .tool-page .dashboard-app,body .tool-page .diagnosis-app {background:#fff;color:#1e392a;}
+  body .tool-page .tool-workspace :is(h2,h3,label) {color:#1c3829;}
+  body .tool-page .tool-workspace-head,body .tool-page .tool-table-wrap {border-color:#d4e0d3;}
+  body .tool-page .tool-summary-grid {background:#d4e0d3;border-color:#d4e0d3;}
+  body .tool-page .tool-summary-item {background:#fff;color:#1c3c2d;}
+  body .tool-page .tool-summary-item:hover {background:#f0f6ef;}
+  body .tool-page .tool-summary-label {color:#4e6657;}
+  body .tool-page .tool-summary-value {color:#155041;font-weight:730;}
+  body .tool-page .tool-table-wrap {background:#fff;}
+  body .tool-page .tool-table th {background:#edf4ed;color:#234a36;}
+  body .tool-page .tool-table td {color:#264031;}
+  body .tool-page .tool-table tbody tr:hover,
+  body .tool-page .tool-table tbody tr[aria-selected=true] {background:#eaf3e9;}
+  body .tool-page .tool-empty-state,body .tool-page .tool-empty-state strong {color:#445f4f;}
+  body .tool-page .tool-inspector-row :is(strong,code) {color:#264936;}
+  body .tool-page .tool-value-before {background:#fff;}
+  body .tool-page .tool-value-after {background:#eff7ef;}
+  body .tool-page .tool-progress {background:#eff5ee;}
+  body .tool-page .tool-progress-track {background:#dce8dc;}
+  body .tool-page .tool-row-warning {color:#735632;background:#faf4e8;}
+  body .tool-page .tool-error-message {color:#9b4038;}
+  body .tool-page .tool-seo-section :is(p,li) {color:#485e4d;}
+  body .tool-page .tool-mobile-view-nav {background:#e8f0e7;border-color:#cbdacc;}
+  body .tool-page .tool-mobile-view-nav button {background:#fff;color:#305844;border-color:#bfd2c1;}
+  body .tool-page .tool-mobile-view-nav button[aria-pressed=true] {background:#1d6056;color:#fff;border-color:#1d6056;}
+  body .tool-page .dashboard-source-bar,body .tool-page .dashboard-toolbar,
+  body .tool-page .dashboard-filter-section {background:#f2f7f0;border-color:#d2dfd2;}
+  body .tool-page .dashboard-toolbar {background:rgba(248,250,246,.97);}
+  body .tool-page :is(.dashboard-columns-panel,.dashboard-column-card,.dashboard-filter-section,
+    .dashboard-board,.dashboard-widget,.dashboard-widget-dialog,.dashboard-confirm-dialog) {
+    background:#fff;color:#183c2a;border-color:#d1e0d1;
+  }
+  body .tool-page .dashboard-board {background:#f8faf7;}
+  body .tool-page .dashboard-filter-card > span,
+  body .tool-page .dashboard-filter-checks label {color:#365945;}
+  body .tool-page :is(.dashboard-filter-card select,.dashboard-filter-card input,.dashboard-column-card select,
+    .dashboard-dialog-grid select,.dashboard-dialog-grid input) {background:#fff;color:#1a3b2a;border-color:#bed2c1;}
+  body .tool-page .dashboard-tabs button {color:#355746;}
+  body .tool-page .dashboard-tabs button[aria-selected=true] {background:#1d6056;color:#fff;}
+  body .tool-page :is(.dashboard-board-heading h2,.dashboard-widget-title,.dashboard-widget-kpi strong,
+    .dashboard-ranking-row,.dashboard-aggregate-table) {color:#193c2d;}
+  body .tool-page .dashboard-widget-tools button {color:#355646;border-color:#c7d9c9;}
+  body .tool-page .dashboard-export-menu > summary {color:#2d5641;}
+  body .tool-page .diagnosis-meta-bar {background:#eff5ed;border-color:#cbdccd;}
+  body .tool-page .diagnosis-progress-label span:first-child {color:#1d6056;}
+  body .tool-page .diagnosis-progress-track {background:#d6e7d8;}
+  body .tool-page .diagnosis-side-note,body .tool-page .diagnosis-rule-note {color:#506757;}
+  body .tool-page .diagnosis-step-list span,body .tool-page .diagnosis-step-list span::before {color:#466753;}
+  body .tool-page :is(.diagnosis-question,.diagnosis-choice,.diagnosis-report,.diagnosis-seo-card) {
+    background:#fff;color:#234632;border-color:#d0ded0;
+  }
+  body .tool-page :is(.diagnosis-question > label,.diagnosis-question > legend,.diagnosis-question-title,
+    .diagnosis-choice,.diagnosis-choice strong,.diagnosis-report-section li) {color:#2d503a;}
+  body .tool-page .diagnosis-step-head p {color:#506c57;}
+  body .tool-page :is(.diagnosis-question input[type=number],.diagnosis-question input[type=text],
+    .diagnosis-question select) {background:#fff;color:#1a3b2c;border-color:#b7cebc;border-radius:5px;}
+  body .tool-page .diagnosis-choice:has(input:checked) {background:#edf7eb;border-color:#1d6056;}
+  body .tool-page .diagnosis-result-metric strong,body .tool-page .diagnosis-report h2 {color:#193f2e;}
+  body .tool-page .diagnosis-error {background:#fff1ee;color:#a04234;}
+  body .tool-page .diagnosis-warning {background:#faf6ed;color:#7b592c;}
+  body .tool-page .diagnosis-rate-buttons button {color:#315544;}
+  body .tool-page .diagnosis-rate-buttons button[aria-pressed=true] {background:#eaf3e8;color:#174c3b;}
+  body .tool-page .diagnosis-saving-metrics strong {color:#173e2e;}
+  body .tool-page .diagnosis-seo-card :is(p,li),body .tool-page .diagnosis-report-section p,
+  body .tool-page .diagnosis-report-meta,body .tool-page .diagnosis-disclaimer {color:#4f6554;}
+}
+body .page-hero.tools-product-hero {padding-top:clamp(34px,4vw,55px);padding-bottom:clamp(22px,3vw,36px);}
+body .tools-product-hero h1 {font-size:clamp(2rem,3.15vw,2.85rem);line-height:1.28;}
+body .tools-product-hero p {margin-top:12px;}
+body .tools-hero-meta {margin-top:14px;}
+body .tools-purpose-section {margin-top:0;padding-bottom:0;}
+body .tools-purpose-nav {padding:14px;background:#f2f7f0;border:1px solid #d3e1d2;}
+body .tools-purpose-nav .eyebrow {margin-bottom:8px;}
+body .tools-purpose-grid a {padding:12px;background:#fff;border-color:#cedecd;}
+body .tools-purpose-grid a:hover {background:#ebf4e9;border-color:#1d6056;}
+body .tools-purpose-grid span {color:#1c4531;}
+body .tools-purpose-grid small {color:#506756;margin-top:3px;}
+body .tools-purpose-section + .section-tight {padding-top:clamp(20px,3vw,34px);}
+body .tool-product-copy ul {margin-top:13px;color:#46604d;}
+body .tool-product-meta span {font-size:.75rem;background:#edf4eb;color:#285342;}
+body .tool-product-link {font-size:.95rem;font-weight:740;color:#1d6056;}
+body .tool-product-preview {background:#eff5ed;}
+body .tool-product-preview figcaption {color:#4c6252;}
+body .premium-tools-section .home-free-tool-cta {
+  display:inline-flex;gap:8px;margin-top:12px;padding:9px 0;width:max-content;
+  color:#1d6056;font-size:.94rem;font-weight:750;border-bottom:1px solid #96b6a2;
+}
+@media(max-width:600px){
+ body .tools-purpose-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+ body .tools-purpose-grid a {padding:10px;min-height:55px;}
+ body .tools-purpose-grid small {font-size:.72rem;}
+ body .tool-product-copy {padding:22px 18px;}
+ body .tool-product-preview {min-height:0;padding:12px;}
+ body .tool-page .tool-app-heading h1 {font-size:clamp(1.4rem,6.2vw,2rem);}
+}
