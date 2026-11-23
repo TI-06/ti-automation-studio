@@ -41,7 +41,9 @@ try{
             opacity:s.opacity,fontSize:s.fontSize,lineHeight:s.lineHeight,
             rect:{x:Math.round(r.x),y:Math.round(r.y),width:Math.round(r.width),height:Math.round(r.height)}};
         };
-        const imgs=[...document.images].filter(img=>img.getBoundingClientRect().height>0)
+        const imgs=[...document.images].filter(img=>{const r=img.getBoundingClientRect();
+          return r.height>0 && r.top<innerHeight+100 && r.bottom>-100;
+        })
           .map(img=>({src:img.currentSrc.split('/').pop(),loaded:img.complete&&img.naturalWidth>0}));
         return {title:document.title,width:innerWidth,docWidth:document.documentElement.scrollWidth,
           h1:[...document.querySelectorAll('h1')].map(x=>x.textContent?.trim()),
