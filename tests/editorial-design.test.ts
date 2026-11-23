@@ -57,8 +57,9 @@ describe('desktop editorial design refinement', () => {
   });
   it('料金とトップの見出しを読みやすくし、無料ツールプレビュー文字も改善する', () => {
     expect(home).toContain('開発費用の目安');
-    expect(home).toContain('こうした手作業、減らせます。');
-    expect(home).toContain('.request-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }');
+    expect(home).toContain('手作業がどう変わったか、事例で紹介します。');
+    expect(home).toContain('class="home-work-outcome"');
+    expect(home).not.toContain('premium-requests-section');
     expect(price).toContain('border-radius: var(--radius-card)');
     expect(tools).toContain('.tool-product-preview img');
     expect(tools).toContain('object-fit:contain');
