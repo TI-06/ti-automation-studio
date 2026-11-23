@@ -160,3 +160,12 @@ body main .tools-product-hero .tools-hero-meta span {
  body main .tools-purpose-section .tools-purpose-grid span {font-size:.9rem;}
  body main .tools-purpose-section .tools-purpose-grid small {font-size:.68rem;line-height:1.4;}
 }
+
+/* 小さな補足文もスマホで読みやすい大きさへ。 */
+body .tool-page .tool-panel-copy {font-size:.85rem;}
+body .tool-page .tool-file-zone small,
+body .tool-page .tool-file-name,
+body .tool-page .tool-privacy-note,
+body .tool-page .diagnosis-rule-note,
+body .tool-page .diagnosis-side-note {font-size:.8rem;line-height:1.65;}
+body .tool-page .tool-file-zone input[type=file] {font-size:.8rem;}
