@@ -912,3 +912,11 @@ body .faq-home-list details{background:transparent;border-bottom:1px solid #D9E1
   body .motion-pending.motion-visible{opacity:1!important;transform:translateY(0);}
   body .motion-pending:not(.motion-visible){color:inherit;}
 }
+
+/* 初めて訪れた人が費用と実績を迷わず確認できるようにする。 */
+body .hero-decision-links {margin:12px 0 0;font-size:.85rem;line-height:1.6;}
+body .hero-decision-links a {color:#1d6056;text-decoration:underline;text-underline-offset:4px;font-weight:700;}
+body .hero-decision-links a:hover {color:#0b453c;}
+body .premium-works-section .home-work-outcome {margin:12px 0 0;padding:10px 12px;border-left:3px solid #a08b57;background:#f2f5ee;color:#285244;font-size:.86rem;line-height:1.7;}
+body .premium-works-section .home-work-outcome strong {font-weight:750;}
+@media(max-width:640px){body .hero-decision-links{font-size:.79rem;}}

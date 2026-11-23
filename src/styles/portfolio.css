@@ -521,3 +521,10 @@
   .portfolio-section-head > * { min-width: 0; }
   .portfolio-section-head :is(.section-title, .section-lead) { overflow-wrap: anywhere; }
 }
+
+/* 改善したことを案件の最初に明示し、画像だけの一覧にしない。 */
+.portfolio-impact-first {margin:16px 0 14px;padding:14px 16px;background:#edf3ec;border-left:3px solid #1d6056;}
+.portfolio-impact-first span {display:block;color:#31594c;font-size:.72rem;font-weight:750;margin-bottom:5px;}
+.portfolio-impact-first strong {display:block;color:#183d33;font-size:clamp(.98rem,1.5vw,1.11rem);line-height:1.65;}
+.portfolio-case-impact {color:#2b5749;margin:10px 0 0;line-height:1.7;font-size:.86rem;border-top:1px solid #e1e8df;padding-top:11px;}
+.portfolio-case-impact strong {color:#18483d;}
