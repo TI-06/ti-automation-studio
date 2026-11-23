@@ -34,15 +34,6 @@ const shortWorkTitles: Record<string,string> = {
   'ec-api-integration':'商品データ・API連携',
 };
 
-const commonRequests = [
-  ['毎月、同じ転記や集計をしている', '複数のExcel・スプレッドシート・CSVを開いて、同じ手順でまとめている作業。'],
-  ['Excelが重い、複雑で触れる人が限られている', '既存の関数やVBAを残しながら、入力や処理の流れを整理したいケース。'],
-  ['入力内容からPDFや帳票を作りたい', '見積書、報告書、申請書など、決まった様式への転記・出力を減らしたいケース。'],
-  ['複数人で使える管理画面がほしい', 'Excelだけでは管理しづらくなった情報を、ブラウザで検索・更新できるようにしたいケース。'],
-  ['外部サービスへの二重入力をなくしたい', 'APIを使って商品情報や各種データの登録・取得を自動化したいケース。'],
-  ['既存のGASやVBAを直したい', 'エラー、速度低下、担当者不在などで止まっている仕組みを調査・改修したいケース。'],
-];
-
 const services = [
   ['Excel・VBA・スプレッドシート', '転記、集計、入力、ファイル作成など、日常的に繰り返している作業を減らします。', '/services/excel-automation/', 'spreadsheet'],
   ['GAS・Google Workspace', 'スプレッドシート、Drive、Gmailなどをつなぎ、今あるGoogle環境を業務に合わせて使いやすくします。', '/services/gas-automation/', 'workflow'],
@@ -100,8 +91,9 @@ const faqs = [
         </div>
         <div class="hero-trust-inline">
           <div class="brand-avatar brand-avatar-small"><img src="https://dplhqivlpbfks.cloudfront.net/resize/coconala_profile/100x100/970bb72ec72e63a53e816fab082e2a5e6c884a5c72f90b8d2eed30e6332bd001/original/27393760/2762128db84ffa6cd687593b1ed33f2d661271f354f9c8c8b4ecf74e76a2ceaa.png" alt="ココナラで使用中のキャラクターアイコン" width="100" height="100" decoding="async" referrerpolicy="no-referrer" /><span aria-hidden="true">TI</span></div>
-          <div><strong>現役SEが直接お話を伺います。</strong><a href="https://coconala.com/users/5379632" target="_blank" rel="noopener noreferrer">ココナラの販売実績200件以上を確認 <span aria-hidden="true">↗</span></a></div>
+          <div><strong>SE歴15年。ご相談から開発まで直接対応します。</strong><a href="https://coconala.com/users/5379632" target="_blank" rel="noopener noreferrer">ココナラの販売実績200件以上を確認 <span aria-hidden="true">↗</span></a></div>
         </div>
+        <p class="hero-decision-links"><a href="/price">料金の目安を見る（小規模な修正 1〜5万円程度） <span aria-hidden="true">→</span></a></p>
       </div>
       <div class="hero-visual-column">
         <div class="hero-showcase" data-hero-showcase>
@@ -182,30 +174,10 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section premium-requests-section">
-    <div class="container">
-      <p class="eyebrow">よくあるご相談</p>
-      <h2 class="section-title">こうした手作業、減らせます。</h2>
-      <p class="section-lead">毎月のExcel集計、入力・承認、帳票作成など、手間のかかる作業から相談できます。</p>
-      <div class="request-grid">
-        {commonRequests.map(([title, copy], index) => (
-          <article class="request-card">
-            <span class="request-card-no">{String(index + 1).padStart(2, '0')}</span>
-            <h3>{title}</h3>
-            <p>{copy}</p>
-          </article>
-        ))}
-      </div>
-      <div class="hero-actions">
-        <a class="btn" href="/contact">今の作業について相談する <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
   <section class="section premium-works-section">
     <div class="container">
       <p class="eyebrow">開発実績</p>
-      <h2 class="section-title">開発事例を、画面で紹介します。</h2>
+      <h2 class="section-title">手作業がどう変わったか、事例で紹介します。</h2>
       <p class="section-lead">実際の案件をもとに、画面の動きや業務の流れが分かるよう、顧客情報を伏せたサンプルで紹介しています。</p>
       <div class="card-grid">
         {featuredWorks.map((work) => (
@@ -216,6 +188,7 @@ const faqs = [
               <span class="card-kicker">{work.category}</span>
               <h3 class="card-title">{shortWorkTitles[work.slug] ?? work.title}</h3>
               <p class="card-copy">{work.summary}</p>
+               <p class="home-work-outcome"><strong>改善：</strong>{work.impact[0]}</p>
             </div>
             <div class="tags">{work.technologies.slice(0, 3).map((tech) => <span class="tag">{tech}</span>)}</div>
           </a>

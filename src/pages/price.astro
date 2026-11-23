@@ -37,21 +37,18 @@ const structuredData = {
   description="Excel・VBA・GAS・Python・Web・APIを使った業務自動化やシステム開発の料金目安。小規模修正から業務ツール、Webシステムまで、見積金額が変わるポイントも説明します。"
   structuredData={structuredData}
 >
-  <section class="service-hero">
-    <div class="container reveal">
-      <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">トップ</a><span>／</span><span>料金・費用の目安</span></nav>
-      <p class="eyebrow">料金について</p>
-      <h1 class="section-title">料金・費用の目安</h1>
-      <p class="section-lead">同じ「自動化」でも、既存ファイルの状態、データ量、利用人数、外部連携の有無で工数が大きく変わります。固定料金に当てはめるのではなく、まず必要な範囲を整理してから見積します。</p>
-    </div>
-  </section>
-
-  <section class="section">
+  <section class="service-hero price-firstview">
     <div class="container">
-      <p class="eyebrow">費用の目安</p>
-      <h2 class="section-title">開発規模ごとの目安</h2>
-      <p class="section-lead">以下は初期検討のための目安です。実際の金額は対象ファイル・作業手順・必要機能を確認して決定します。</p>
-      <div class="price-grid">
+      <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">トップ</a><span>／</span><span>料金・費用の目安</span></nav>
+      <div class="price-firstview-heading">
+        <div>
+          <p class="eyebrow">料金について</p>
+          <h1 class="section-title">料金・費用の目安</h1>
+          <p class="price-firstview-lead">ExcelやGASの小さな修正から、社内向けの業務ツールまで。まずは開発規模ごとの金額をご確認ください。</p>
+        </div>
+        <a class="btn btn-primary" href="/contact">この内容で相談する <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="price-grid price-firstview-grid" aria-label="開発規模別の費用目安">
         {priceRanges.map((item) => (
           <article class="price-card">
             <span>{item.label}</span>
@@ -60,6 +57,7 @@ const structuredData = {
           </article>
         ))}
       </div>
+      <p class="price-firstview-note">表示金額は概算です。実際の費用は、既存ファイルや作業手順、必要な機能を確認してお見積もりします。仕様が決まっていなくてもご相談いただけます。</p>
     </div>
   </section>
 
@@ -148,5 +146,27 @@ const structuredData = {
   .price-check-list li { padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius-control); }
   .price-note { padding: 34px; border: 1px solid var(--border); border-radius: var(--radius-card); background: linear-gradient(115deg, rgba(200,169,107,.09), rgba(200,169,107,.018)); }
   .price-note h2 { margin: 8px 0 14px; }
-  @media (max-width: 760px) { .price-grid { grid-template-columns: 1fr; } .price-note { padding: 24px; } }
+  .price-firstview { padding: clamp(28px, 4vw, 54px) 0 clamp(30px, 4vw, 52px); background: #f7f5f0; border-bottom: 1px solid #d8e1d8; }
+  .price-firstview-heading { display:flex;align-items:end;justify-content:space-between;gap:28px; }
+  .price-firstview-heading h1 { margin: 6px 0 12px; }
+  .price-firstview-heading .btn { flex: 0 0 auto; }
+  .price-firstview-lead { margin:0;max-width:760px;color:#42594e;line-height:1.75; }
+  .price-firstview-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px; }
+  .price-firstview-grid .price-card { background:#fff; padding:20px 18px; border-color:#d5dfd5; }
+  .price-firstview-grid .price-card strong { margin:12px 0 10px;color:#1d6056;font-size:clamp(1.3rem,2vw,1.85rem);white-space:nowrap; }
+  .price-firstview-grid .price-card span { color:#36574c;font-weight:700; }
+  .price-firstview-grid .price-card p { font-size:.85rem;line-height:1.65; }
+  .price-firstview-note { margin:16px 0 0;color:#4b6155;font-size:.86rem;line-height:1.75; }
+  @media (max-width: 900px) {
+    .price-firstview-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+    .price-firstview-heading {align-items:start;flex-direction:column;gap:16px;}
+  }
+  @media (max-width: 760px) { .price-grid { grid-template-columns: 1fr; } .price-firstview-grid {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px;} .price-note { padding: 24px; } }
+  @media (max-width: 430px) {
+    .price-firstview {padding-top:23px;}
+    .price-firstview-grid {grid-template-columns:1fr;gap:9px;}
+    .price-firstview-grid .price-card {padding:15px 17px;}
+    .price-firstview-grid .price-card strong {margin:5px 0 7px;font-size:1.5rem;}
+    .price-firstview-grid .price-card p {font-size:.8rem;}
+  }
 </style>
