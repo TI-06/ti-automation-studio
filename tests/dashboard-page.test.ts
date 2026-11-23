@@ -9,7 +9,7 @@ describe('Excel・CSVダッシュボード作成ページ', () => {
     expect(existsSync(pageUrl)).toBe(true);
     const source = existsSync(pageUrl) ? readFileSync(pageUrl, 'utf-8') : '';
 
-    expect(source).toContain('Excel・CSVからダッシュボードを作成します');
+    expect(source).toContain('Excel・CSVでダッシュボード作成');
     expect(source).toContain('ファイルは外部サーバーへ送信されません');
     expect(source).toContain('data-dashboard-app');
     expect(source).toContain('サンプルデータで試す');

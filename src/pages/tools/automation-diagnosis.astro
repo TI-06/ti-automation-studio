@@ -4,6 +4,7 @@ import ToolResultCTA from '../../components/tools/ToolResultCTA.astro';
 import ToolShell from '../../components/tools/ToolShell.astro';
 import '../../styles/tool-app.css';
 import '../../styles/automation-diagnosis.css';
+import '../../styles/free-tools-light.css';
 
 const canonical = Astro.site ? new URL('/tools/automation-diagnosis', Astro.site).toString() : undefined;
 const structuredData = [
@@ -69,7 +70,7 @@ const structuredData = [
           <div class="diagnosis-meta-bar" data-print-ignore>
             <div class="diagnosis-progress-block">
               <div class="diagnosis-progress-label">
-                <span>DIAGNOSIS</span>
+                <span>診断の進捗</span>
                 <strong data-diagnosis-progress>1 / 6 作業量について</strong>
               </div>
               <div class="diagnosis-progress-track" aria-hidden="true"><span data-diagnosis-progress-bar></span></div>

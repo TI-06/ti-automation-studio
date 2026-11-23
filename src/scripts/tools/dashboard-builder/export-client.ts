@@ -35,7 +35,7 @@ export async function exportDashboardImage(element: HTMLElement, fileName: strin
   const blob = await toBlob(element, {
     cacheBust: true,
     pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
-    backgroundColor: '#0b0d10',
+    backgroundColor: '#ffffff',
     filter: (node) => !(node instanceof HTMLElement && node.hasAttribute('data-export-ignore')),
   });
   if (!blob) throw new Error('画像を生成できませんでした。ブラウザを更新して、もう一度お試しください。');

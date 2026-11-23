@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { publishedTools } from '../../data/tools';
 import '../../styles/tool-app.css';
+import '../../styles/free-tools-light.css';
 
 const canonical = Astro.site ? new URL('/tools', Astro.site).toString() : undefined;
 const shortToolTitles: Record<string,string> = {
@@ -33,7 +34,7 @@ const structuredData = {
     <div class="container reveal">
       <p class="eyebrow">無料ツール</p>
       <h1>ブラウザですぐ使える無料ツール</h1>
-      <p>登録不要。必要なときに、そのまま使えます。公開ツールは使い方と処理条件を明示し、業務で迷いにくい画面を優先して設計しています。</p>
+      <p>Excelの比較、CSVの整理、グラフ作成、自動化診断ができます。会員登録は不要。ファイルはこのブラウザ内で処理します。</p>
       <div class="tools-hero-meta" aria-label="公開ツールの利用条件"><span>無料</span><span>登録不要</span><span>日本語UI</span></div>
     </div>
   </section>
@@ -46,7 +47,7 @@ const structuredData = {
           <a href="/tools/excel-diff"><span>比較する</span><small>2つのExcelの変更箇所を確認</small></a>
           <a href="/tools/data-cleaner"><span>整える</span><small>CSV・Excelの重複や表記を整理</small></a>
           <a href="/tools/dashboard-builder"><span>見える化する</span><small>表データからKPI・グラフを作成</small></a>
-          <a href="/tools/automation-diagnosis"><span>自動化できるか調べる</span><small>工数と自動化適性を診断</small></a>
+          <a href="/tools/automation-diagnosis"><span>自動化診断</span><small>工数と自動化適性を診断</small></a>
         </div>
       </nav>
     </div>
@@ -59,7 +60,7 @@ const structuredData = {
           {publishedTools.map((tool) => (
             <a class="tool-product-card" href={tool.href} aria-label={`${tool.title}を使う`}>
               <div class="tool-product-copy">
-                <div class="tool-product-meta"><span>無料</span><span>登録不要</span><span>{tool.processing}</span></div>
+                <div class="tool-product-meta"><span>{tool.processing}</span></div>
                 <p class="card-kicker">{tool.shortLabel}</p>
                 <h2>{shortToolTitles[tool.slug] ?? tool.title}</h2>
                 <p>{tool.description}</p>

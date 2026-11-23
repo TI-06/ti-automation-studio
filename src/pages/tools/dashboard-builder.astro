@@ -5,6 +5,7 @@ import ToolResultCTA from '../../components/tools/ToolResultCTA.astro';
 import ToolShell from '../../components/tools/ToolShell.astro';
 import '../../styles/tool-app.css';
 import '../../styles/dashboard-builder.css';
+import '../../styles/free-tools-light.css';
 
 const canonical = Astro.site ? new URL('/tools/dashboard-builder', Astro.site).toString() : undefined;
 const structuredData = [
@@ -67,7 +68,7 @@ const structuredData = [
   <section class="tool-page">
     <div class="container dashboard-page-container">
       <ToolShell
-        title="Excel・CSVからダッシュボードを作成します"
+        title="Excel・CSVでダッシュボード作成"
         subtitle="ファイルを選ぶだけで、数値・日付・分類項目を判定し、KPIやグラフを自動で組み立てます。必要な部分だけ後から調整できます。"
         processingLabel="ブラウザ内処理"
       >

@@ -1,0 +1,58 @@
+name: Free Tools Visual QA
+on:
+  pull_request:
+    paths:
+      - 'scripts/free-tools-visual-audit.mjs'
+      - '.github/workflows/free-tools-visual-qa.yml'
+      - 'src/pages/tools/**'
+      - 'src/styles/tool-app.css'
+      - 'src/styles/dashboard-builder.css'
+      - 'src/styles/automation-diagnosis.css'
+      - 'src/styles/premium-theme.css'
+      - 'public/portfolio/**'
+  push:
+    branches: [main]
+    paths:
+      - 'src/pages/tools/**'
+      - 'src/styles/tool-app.css'
+      - 'src/styles/dashboard-builder.css'
+      - 'src/styles/automation-diagnosis.css'
+      - 'src/styles/premium-theme.css'
+      - 'scripts/free-tools-visual-audit.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screenshot-and-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Start branch preview
+        run: |
+          (npm run dev -- --host 127.0.0.1 --port 4321 > /tmp/free-tools-preview.log 2>&1) &
+          for i in $(seq 1 50); do
+            if curl -fsS -o /dev/null http://127.0.0.1:4321/tools; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/free-tools-preview.log
+          exit 1
+      - name: Capture actual free-tools flows at 1440, 390, 320
+        env:
+          AUDIT_BASE_URL: http://127.0.0.1:4321
+        run: node scripts/free-tools-visual-audit.mjs
+      - name: Upload screenshots and interactive QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: free-tools-visual-audit
+          path: free-tools-audit
+          if-no-files-found: warn
+          retention-days: 14
