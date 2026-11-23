@@ -169,3 +169,11 @@ body .tool-page .tool-privacy-note,
 body .tool-page .diagnosis-rule-note,
 body .tool-page .diagnosis-side-note {font-size:.8rem;line-height:1.65;}
 body .tool-page .tool-file-zone input[type=file] {font-size:.8rem;}
+
+/* 利用リンクをはっきり見せ、矢印だけの案内をなくす。 */
+body .premium-tools-section .tool-card .home-free-tool-cta {
+  color:#15584a;font-weight:750;border-bottom:1px solid #8fb59e;
+}
+body .premium-tools-section .tool-card:hover .home-free-tool-cta {
+  color:#0d4839;border-color:#15584a;
+}
