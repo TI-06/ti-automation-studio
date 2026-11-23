@@ -13,7 +13,7 @@ describe('初めての訪問者に伝わる受注導線',()=>{
   expect(price).toContain('grid-template-columns:repeat(4,minmax(0,1fr))');
  });
  it('開発事例は課題より改善を先に見せ、公開用画像だと説明',()=>{
-  expect(works.indexOf('portfolio-impact-first')).toBeLessThan(works.indexOf('改善前の課題'));
+  expect(works.indexOf('<div class="portfolio-impact-first">')).toBeLessThan(works.indexOf('<span>改善前の課題</span>'));
   expect(works).toContain('{work.impact[0]}');
   expect(works).toContain('画面構成イメージ');
   expect(works).toContain('掲載画像について');
