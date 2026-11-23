@@ -4,7 +4,7 @@ import {publishedTools} from '../src/data/tools';
 const source=readFileSync(new URL('../src/pages/tools/index.astro',import.meta.url),'utf8');
 describe('公開ツール一覧',()=>{
  it('用途と利用条件、4つの入口を日本語で示す',()=>{
-  for(const label of ['ブラウザですぐ使える無料ツール','登録不要','このツールを使う','目的から選ぶ','比較する','整える','見える化する','自動化できるか調べる']){
+  for(const label of ['ブラウザですぐ使える無料ツール','登録不要','このツールを使う','目的から選ぶ','比較する','整える','見える化する','自動化診断']){
     expect(source).toContain(label);
   }
   for(const slug of ['excel-diff','data-cleaner','dashboard-builder','automation-diagnosis'])expect(source).toContain('href="/tools/'+slug+'"');
