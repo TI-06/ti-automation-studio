@@ -5,6 +5,7 @@ import path from 'node:path';
 const base = process.env.AUDIT_BASE_URL || 'https://ti-automation-studio.utiltoools.workers.dev/';
 const output = path.resolve('free-tools-audit');
 const pages = [
+  ['home-tools', '/', null],
   ['tools', '/tools', null],
   ['excel', '/tools/excel-diff', '[data-sample]'],
   ['cleaner', '/tools/data-cleaner', '[data-cleaner-sample]'],
@@ -75,6 +76,13 @@ try{
       }
       await page.evaluate(()=>window.scrollTo(0,0));
       await page.screenshot({path:path.join(output,name+'-'+width+'-start.jpg'),type:'jpeg',quality:72,animations:'disabled'});
+      if(name==='home-tools'){
+        const section=page.locator('.premium-tools-section');
+        if(await section.count()){
+          await section.scrollIntoViewIfNeeded();
+          await page.screenshot({path:path.join(output,name+'-'+width+'-section.jpg'),type:'jpeg',quality:74,animations:'disabled'});
+        }else issues.push('home-tools@'+width+': section missing');
+      }
       if(name==='tools'){
         const cards=page.locator('.tool-product-card');
         if(await cards.count()){
