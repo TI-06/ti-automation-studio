@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { publishedTools } from '../../data/tools';
 import '../../styles/tool-app.css';
+import '../../styles/free-tools-light.css';
 
 const canonical = Astro.site ? new URL('/tools', Astro.site).toString() : undefined;
 const shortToolTitles: Record<string,string> = {
@@ -59,7 +60,7 @@ const structuredData = {
           {publishedTools.map((tool) => (
             <a class="tool-product-card" href={tool.href} aria-label={`${tool.title}を使う`}>
               <div class="tool-product-copy">
-                <div class="tool-product-meta"><span>無料</span><span>登録不要</span><span>{tool.processing}</span></div>
+                <div class="tool-product-meta"><span>{tool.processing}</span></div>
                 <p class="card-kicker">{tool.shortLabel}</p>
                 <h2>{shortToolTitles[tool.slug] ?? tool.title}</h2>
                 <p>{tool.description}</p>
