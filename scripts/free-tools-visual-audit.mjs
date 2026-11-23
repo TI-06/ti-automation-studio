@@ -20,7 +20,7 @@ try{
   for(const width of sizes){
     const context=await browser.newContext({
       viewport:{width,height:width===1440?900:844},
-      deviceScaleFactor:1,isMobile:width<500,hasTouch:width<500,reducedMotion:'reduce'
+      deviceScaleFactor:1,isMobile:width<500,hasTouch:width<500,locale:'ja-JP',reducedMotion:'reduce'
     });
     const page=await context.newPage();
     let runtimeErrors=[];
