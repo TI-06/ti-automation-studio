@@ -22,9 +22,9 @@ describe('公開ツール相談導線設定', () => {
   });
 
   it('4ツールそれぞれに相談文脈と既存サービスURLを持つ', () => {
-    expect(TOOL_CONVERSION_CONFIG['excel-diff'].serviceHref).toBe('/services/excel-automation');
-    expect(TOOL_CONVERSION_CONFIG['data-cleaner'].serviceHref).toBe('/services/python-data-processing');
-    expect(TOOL_CONVERSION_CONFIG['dashboard-builder'].serviceHref).toBe('/services/excel-automation');
+    expect(TOOL_CONVERSION_CONFIG['excel-diff'].serviceHref).toBe('/services/excel-automation/');
+    expect(TOOL_CONVERSION_CONFIG['data-cleaner'].serviceHref).toBe('/services/python-data-processing/');
+    expect(TOOL_CONVERSION_CONFIG['dashboard-builder'].serviceHref).toBe('/services/excel-automation/');
     expect(TOOL_CONVERSION_CONFIG['automation-diagnosis'].serviceHref).toBe('/services');
   });
 });

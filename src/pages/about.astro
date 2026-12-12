@@ -53,8 +53,8 @@ const process = [
             <p class="about-v2-hero-lead">TI AUTOMATION STUDIOを運営している、システムエンジニアのたく０６です。SEとして15年間、新規開発から既存システムの改修・保守まで携わってきました。Excelの小さな修正から業務用Webシステムの開発まで、規模を問わずご相談いただけます。</p>
             <div class="about-v2-hero-tags" aria-label="主な対応分野"><span>業務自動化</span><span>既存システムの改修</span><span>Webシステム開発</span></div>
             <div class="about-v2-hero-links">
-              <a class="about-v2-primary" href="/works/">開発事例を見る <span aria-hidden="true">→</span></a>
-              <a class="about-v2-secondary" href="/contact/">相談する <span aria-hidden="true">→</span></a>
+              <a class="about-v2-primary" href="/works">開発事例を見る <span aria-hidden="true">→</span></a>
+              <a class="about-v2-secondary" href="/contact">相談する <span aria-hidden="true">→</span></a>
             </div>
           </div>
           <aside class="about-v2-identity" aria-label="運営者のプロフィール">
@@ -110,7 +110,7 @@ const process = [
       <div class="container">
         <div class="about-v2-headline">
           <div><p class="about-v2-kicker">開発事例</p><h2>どんな業務を、どう変えたか。</h2></div>
-          <a href="/works/" class="about-v2-text-link">開発事例の一覧を見る <span aria-hidden="true">→</span></a>
+          <a href="/works" class="about-v2-text-link">開発事例の一覧を見る <span aria-hidden="true">→</span></a>
         </div>
 
         <article class="about-v2-feature-story">
@@ -118,7 +118,7 @@ const process = [
             <span class="about-v2-feature-label">印象に残っている開発</span>
             <h3>建設業の請求書・経費精算を、ExcelからWebへ。</h3>
             <p>Excelで行っていた業務を、ブラウザから使えるシステムへ変更しました。単にExcelの内容を移すのではなく、Web化に合わせて必要な機能を追加し、日々使う画面を調整した案件です。</p>
-            <a href="/works/workflow-report-system/" class="about-v2-text-link">請求・経費精算システムの事例を見る <span aria-hidden="true">→</span></a>
+            <a href="/works/workflow-report-system" class="about-v2-text-link">請求・経費精算システムの事例を見る <span aria-hidden="true">→</span></a>
           </div>
           <div class="about-v2-feature-outcomes">
             <p class="about-v2-feature-outcomes-title">実際に改善できたこと</p>
@@ -133,7 +133,7 @@ const process = [
 
         <div class="about-v2-cases-grid">
           {selectedWorks.map((work) => (
-            <a class="about-v2-case" href={`/works/${work.slug}/`}>
+            <a class="about-v2-case" href={`/works/${work.slug}`}>
               <div class="about-v2-case-figure">
                 <img src={work.visual} alt={work.visualAlt} width="1200" height="675" loading="lazy" decoding="async" />
               </div>
@@ -223,9 +223,9 @@ const process = [
           <p>Excelの小さな修正、既存システムの改修・高速化、新しいWebシステムの開発まで対応しています。まだ作り方が決まっていなくても、今の仕事で困っていることからお聞かせください。</p>
         </div>
         <div class="about-v2-contact-actions">
-          <a class="about-v2-primary" href="/contact/">サイトから相談する <span aria-hidden="true">→</span></a>
+          <a class="about-v2-primary" href="/contact">サイトから相談する <span aria-hidden="true">→</span></a>
           <a class="about-v2-secondary" href="https://coconala.com/users/5379632" target="_blank" rel="noopener noreferrer">ココナラから相談する <span aria-hidden="true">↗</span></a>
-          <a class="about-v2-text-link" href="/price/">料金の目安を見る <span aria-hidden="true">→</span></a>
+          <a class="about-v2-text-link" href="/price">料金の目安を見る <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>

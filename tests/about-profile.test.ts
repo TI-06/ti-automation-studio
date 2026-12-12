@@ -16,7 +16,7 @@ describe('運営者への導線', () => {
     expect(aboutSource).toContain('開発経験');
     expect(aboutSource).toContain('selectedWorks');
     expect(aboutSource).toContain('https://coconala.com/users/5379632');
-    expect(aboutSource).toContain('/contact/');
+    expect(aboutSource).toContain('/contact');
   });
   it('本人の構造化データと運営者紹介固有のCSSがある', () => {
     expect(aboutSource).toContain("'@type': 'Person'");
