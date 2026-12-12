@@ -2,6 +2,7 @@
 export const significantUpdates: Record<string,string> = {
   '/solutions/': '2026-12-12',
   '/solutions/excel-multiple-files-aggregation/': '2026-12-12',
+  '/solutions/csv-bulk-processing/': '2026-12-12',
   '/works/construction-site-operations': '2026-12-12',
   '/works/excel-business-application': '2026-12-12',
   '/works': '2026-12-12',
