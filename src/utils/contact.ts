@@ -8,6 +8,7 @@ export interface ContactInput {
   timing?: string;
   consent: boolean;
   website?: string;
+  toolSource?: string;
 }
 
 export interface ValidationResult {

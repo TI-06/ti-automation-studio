@@ -20,6 +20,7 @@ describe('技術ガイド20本のアイキャッチと導線', () => {
     expect(source).toContain('width="1200" height="675"');
     expect(source).toContain('solution-method-table');
     expect(source).toContain('relatedStory');
-    expect(source).toContain("dateModified: '2026-11-21'");
+    expect(source).toContain("dateModified: significantUpdates[");
+    expect(source).toContain("?? '2026-11-21'");
   });
 });

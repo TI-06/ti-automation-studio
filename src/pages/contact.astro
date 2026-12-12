@@ -35,6 +35,7 @@ const sourceConfig = toolSource ? TOOL_CONVERSION_CONFIG[toolSource] : null;
         )}
 
         <form id="contact-form" class="form-grid" novalidate>
+          {toolSource && <input type="hidden" name="toolSource" value={toolSource} />}
           <div class="field">
             <label for="name">お名前または会社名 <small>任意</small></label>
             <input id="name" name="name" maxlength="100" autocomplete="name" />
@@ -219,6 +220,7 @@ const sourceConfig = toolSource ? TOOL_CONVERSION_CONFIG[toolSource] : null;
         timing: String(data.get('timing') ?? ''),
         consent: data.get('consent') === 'on',
         website: String(data.get('website') ?? ''),
+        toolSource: String(data.get('toolSource') ?? ''),
       };
 
       button.disabled = true;

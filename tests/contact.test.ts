@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { TOOL_CONVERSION_CONFIG, parseToolSource } from '../src/data/tool-conversion';
+import { TOOL_CONVERSION_CONFIG, parseToolSource, contactSource } from '../src/data/tool-conversion';
 import { validateContactInput } from '../src/utils/contact';
 
 const contactApiSource = readFileSync(new URL('../src/pages/api/contact.ts', import.meta.url), 'utf-8');
@@ -68,6 +68,20 @@ describe('問い合わせAPIのGAS転送', () => {
 });
 
 describe('問い合わせ画面のツール文脈', () => {
+  it('送信元は既存の固定値と公開ツール4種だけに限定する', () => {
+    for (const source of ['excel-diff', 'data-cleaner', 'dashboard-builder', 'automation-diagnosis']) {
+      expect(contactSource(source)).toBe('ti-automation-studio:tool:' + source);
+    }
+    for (const value of [undefined, null, '', 'user@example.com', {source:'excel-diff'}, 'constructor']) {
+      expect(contactSource(value)).toBe('ti-automation-studio');
+    }
+  });
+  it('問い合わせの固定送信元を既存GAS形式で送信し成功時だけ記録する', () => {
+    expect(contactPageSource).toContain('name="toolSource" value={toolSource}');
+    expect(contactPageSource).toContain("toolSource: String(data.get('toolSource') ?? '')");
+    expect(contactApiSource).toContain('source: contactSource(input.toolSource)');
+    expect(contactApiSource.indexOf("console.info('contact_accepted', payload.source)")).toBeGreaterThan(contactApiSource.indexOf('if (!gasResponse.ok || gasResult.ok !== true)'));
+  });
   it('問い合わせsourceは固定4値以外を無視する', () => {
     expect(parseToolSource('excel-diff')).toBe('excel-diff');
     expect(parseToolSource('javascript:alert(1)')).toBeNull();

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { solutions, getSolutionBySlug } from '../../data/solutions';
 import { solutionDeepDives } from '../../data/solution-deep-dives';
+import { significantUpdates } from '../../data/content-updates';
 import { works } from '../../data/works';
 import { tools } from '../../data/tools';
 import { stories } from '../../data/stories';
@@ -62,7 +63,7 @@ const structuredData = [
     headline: solution.title,
     description: solution.description,
     datePublished: solution.publishedAt,
-    dateModified: '2026-11-21',
+    dateModified: significantUpdates[`/solutions/${solution.slug}/`] ?? '2026-11-21',
     inLanguage: 'ja-JP',
     mainEntityOfPage: pageUrl,
     image: articleImageUrl,

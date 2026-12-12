@@ -75,6 +75,13 @@ describe('Google Search Console向けサイトマップ', () => {
     expect(xml).not.toContain('/contact');
   });
 
+  it('本文の更新が確認できたURLにだけ正確なlastmodを付ける', async () => {
+    const { xml } = await getSitemap();
+    expect(xml).toContain(`<loc>${SITE}/solutions/excel-multiple-files-aggregation/</loc>\n    <lastmod>2026-12-12</lastmod>`);
+    expect(xml).toContain(`<loc>${SITE}/stories/vehicle-register-first/</loc>\n    <lastmod>2026-12-12</lastmod>`);
+    expect(xml).toContain(`<loc>${SITE}/</loc>\n  </url>`);
+  });
+
   it('Googleが利用しないpriority/changefreqを出力しない', async () => {
     const { xml } = await getSitemap();
 
