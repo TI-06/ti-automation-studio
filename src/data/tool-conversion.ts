@@ -68,3 +68,9 @@ export function parseToolSource(value: string | null | undefined): ToolSource | 
 export function toolContactHref(source: ToolSource): string {
   return `/contact?source=${source}`;
 }
+
+/** 既存の問い合わせ送信元欄を利用。任意の入力文字列は保存しない。 */
+export function contactSource(value: unknown): string {
+  const source = typeof value === 'string' ? parseToolSource(value) : null;
+  return source ? 'ti-automation-studio:tool:' + source : 'ti-automation-studio';
+}

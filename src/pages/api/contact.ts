@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getSecret } from 'astro:env/server';
+import { contactSource } from '../../data/tool-conversion';
 import { normalizeContactInput, validateContactInput, type ContactInput } from '../../utils/contact';
 
 export const prerender = false;
@@ -47,7 +48,7 @@ export const POST: APIRoute = async ({ request }) => {
   const normalized = normalizeContactInput(input);
   const payload = {
     _secret: sharedSecret,
-    source: 'ti-automation-studio',
+    source: contactSource(input.toolSource),
     receivedAt: new Date().toISOString(),
     name: normalized.name ?? '',
     email: normalized.email,
@@ -83,5 +84,7 @@ export const POST: APIRoute = async ({ request }) => {
     return json({ ok: false, message: '送信に失敗しました。時間をおいてもう一度お試しください。' }, 502);
   }
 
+  // 送信成功時のみ、固定の送信元分類を記録。名前・メール・相談内容・ファイルは記録しない。
+  console.info('contact_accepted', payload.source);
   return json({ ok: true, message: 'お問い合わせを受け付けました。' });
 };

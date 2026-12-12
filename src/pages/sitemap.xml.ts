@@ -5,6 +5,7 @@ import { solutions } from '../data/solutions';
 import { stories } from '../data/stories';
 import { publishedTools } from '../data/tools';
 import { coreCanonicalPaths } from '../lib/canonical-core';
+import { significantUpdates } from '../data/content-updates';
 
 const FALLBACK_SITE = new URL('https://ti-automation-studio.utiltoools.workers.dev');
 
@@ -43,11 +44,14 @@ const collectPaths = () => {
 export const GET: APIRoute = ({ site }) => {
   const base = site ?? FALLBACK_SITE;
   const urls = collectPaths();
+  const storyDates = new Map(stories.map(story => [`/stories/${story.slug}/`, story.updatedAt]));
 
   const body = urls
     .map((path) => {
       const loc = escapeXml(new URL(path, base).toString());
-      return `  <url>\n    <loc>${loc}</loc>\n  </url>`;
+      const lastmod = significantUpdates[path] ?? storyDates.get(path);
+      const dateElement = lastmod && /^\d{4}-\d{2}-\d{2}$/.test(lastmod) ? `\n    <lastmod>${lastmod}</lastmod>` : '';
+      return `  <url>\n    <loc>${loc}</loc>${dateElement}\n  </url>`;
     })
     .join('\n');
 
