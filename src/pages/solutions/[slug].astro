@@ -14,7 +14,8 @@ export function getStaticPaths() {
 
 const { slug } = Astro.params;
 const solution = getSolutionBySlug(slug ?? '');
-if (!solution) return Astro.redirect('/solutions');
+if (!solution) return Astro.redirect('/solutions/');
+const serviceHref = (slug: string) => `/services/${slug}${slug === 'gas-repair' || slug === 'vba-repair' ? '' : '/'}`;
 const deepDive = solutionDeepDives[solution.slug];
 
 const relatedSolutions = solution.relatedSolutionSlugs
@@ -73,7 +74,7 @@ const structuredData = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'トップ', item: Astro.site?.toString() ?? '/' },
-      { '@type': 'ListItem', position: 2, name: '業務自動化のヒント', item: Astro.site ? new URL('/solutions', Astro.site).toString() : '/solutions' },
+      { '@type': 'ListItem', position: 2, name: '業務自動化のヒント', item: Astro.site ? new URL('/solutions/', Astro.site).toString() : '/solutions/' },
       { '@type': 'ListItem', position: 3, name: solution.title, item: pageUrl },
     ],
   },
@@ -83,7 +84,7 @@ const structuredData = [
   <article>
     <header class="solution-hero">
       <div class="container solution-hero-inner reveal">
-        <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">トップ</a><span>／</span><a href="/solutions">業務自動化のヒント</a><span>／</span><span>{solution.title}</span></nav>
+        <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">トップ</a><span>／</span><a href="/solutions/">業務自動化のヒント</a><span>／</span><span>{solution.title}</span></nav>
         <p class="eyebrow">{solution.eyebrow}</p>
         <h1>{solution.title}</h1>
         <p class="solution-lead">{solution.lead}</p>
@@ -288,7 +289,7 @@ const structuredData = [
           <p>サンプルどおりに作るのではなく、現在のファイル・データ量・利用者・例外ケースに合わせて設計します。</p>
         </div>
         <div class="hero-actions">
-          <a class="btn" href={`/services/${solution.relatedServiceSlug}/`}>関連サービスを見る →</a>
+          <a class="btn" href={serviceHref(solution.relatedServiceSlug)}>関連サービスを見る →</a>
           <a class="btn btn-primary" href="/contact">開発について相談する →</a>
         </div>
       </div>

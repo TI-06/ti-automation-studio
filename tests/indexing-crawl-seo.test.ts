@@ -37,7 +37,7 @@ describe('インデックス・クロール改善', () => {
     expect(solutionDetail).toContain('new URL(`/solutions/${solution.slug}/`');
     expect(solutionDetail).toContain('canonical={pageUrl}');
     expect(solutionDetail).toContain('href={`/solutions/${item.slug}/`}');
-    expect(solutionDetail).toContain('href={`/services/${solution.relatedServiceSlug}/`}');
+    expect(solutionDetail).toContain('href={serviceHref(solution.relatedServiceSlug)}');
     expect(workDetail).toContain('href={`/solutions/${guide.slug}/`}');
     expect(repairService).toContain('href={`/solutions/${guide.slug}/`}');
     expect(excelTool).toContain('href="/services/excel-automation/"');

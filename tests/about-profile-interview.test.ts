@@ -23,8 +23,8 @@ describe('ヒアリング反映済みの運営者紹介', () => {
     for (const term of ['ココナラのメッセージ', 'オンライン', '画面やデモ', '不具合の修正', '別途お見積もり', '継続的な保守']) {
       expect(about).toContain(term);
     }
-    expect(about).toContain('href="/contact/"');
-    expect(about).toContain('href="/price/"');
+    expect(about).toContain('href="/contact"');
+    expect(about).toContain('href="/price"');
   });
   it('公開名とプロフィール画像を変えず、画像・スクリプトを追加しない', () => {
     expect(about).toContain("name: 'たく０６'");

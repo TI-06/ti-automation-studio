@@ -23,15 +23,15 @@ describe('SEO navigation links', () => {
   });
 
   test('services index links to solutions and price', () => {
-    expect(servicesIndexSource).toContain('href="/solutions"');
+    expect(servicesIndexSource).toContain('href="/solutions/"');
     expect(servicesIndexSource).toContain('href="/price"');
   });
 
   test('works index links back to the solutions hub', () => {
-    expect(worksIndexSource).toContain('href="/solutions"');
+    expect(worksIndexSource).toContain('href="/solutions/"');
   });
 
   test('tools index links back to the solutions hub', () => {
-    expect(toolsIndexSource).toContain('href="/solutions"');
+    expect(toolsIndexSource).toContain('href="/solutions/"');
   });
 });
