@@ -101,6 +101,37 @@ const breadcrumbData = {
           <ul class="detail-list suitable-list">{work.suitableFor.map((item) => <li>{item}</li>)}</ul>
         </section>
 
+        {work.slug === 'construction-site-operations' && (
+          <section class="detail-section">
+            <p class="detail-section-label">導入を検討されている方へ</p>
+            <h2>工程表と安全日誌を連携する前に決めておきたいこと</h2>
+            <p>例えば、工程表の作業日・現場・工種・協力会社を安全日誌へ引き継ぐ場合、日々変わる作業予定と、確認済みの帳票を同じ扱いにしないことが重要です。</p>
+            <ul class="detail-list">
+              <li>工程表を情報の入力元にし、現場名や協力会社名の表記をそろえる。</li>
+              <li>帳票ごとに自動転記する項目と、現場担当者が確認・追記する項目を分ける。</li>
+              <li>工程が変更された際、作成済み帳票を上書きするか、再作成して確認するかを決める。</li>
+              <li>PDFの保存先・ファイル名・過去の帳票を確認する方法まで整理する。</li>
+            </ul>
+            <p>すべての業務を一度に置き換える必要はありません。現在のExcel工程表と帳票の様式を確認し、転記の多い業務から順に改善する方法もあります。安全に関わる判断や確認は担当者に残します。</p>
+            <div class="hero-actions"><a class="btn" href="/solutions/gas-pdf-automation/">スプレッドシートからPDFを作成する方法</a><a class="btn" href="/stories/mobile-business-forms/">現場のスマホ入力画面を考える</a></div>
+          </section>
+        )}
+        {work.slug === 'excel-business-application' && (
+          <section class="detail-section">
+            <p class="detail-section-label">既存Excelの改修を検討されている方へ</p>
+            <h2>計算結果を変えずにExcel・VBAを改修するための確認手順</h2>
+            <p>古いマクロの速度改善や項目追加では、変更箇所だけでなく既存の出力が変わっていないかも確認します。例えば月次集計表の改修なら、同じ入力データを使って改修前後の集計結果を比較します。</p>
+            <ul class="detail-list">
+              <li>改修前のExcelと入力データを別に保管し、比較できる状態にする。</li>
+              <li>変更する機能と、今まで通りに残す機能を整理する。</li>
+              <li>通常データに加え、空欄・重複・月末・年度切替など業務上の例外も確認する。</li>
+              <li>値・数式・出力件数を比較し、意図した差分だけが発生しているか確認する。</li>
+            </ul>
+            <p>無料のExcel差分比較ツールは値や数式の確認に使えます。VBAコード、書式、マクロの動作そのものは別途確認が必要です。</p>
+            <div class="hero-actions"><a class="btn" href="/tools/excel-diff">Excelの改修前後を比較する</a><a class="btn" href="/solutions/vba-repair-outsourcing/">VBA修正を依頼する際の注意点</a></div>
+          </section>
+        )}
+
         {relatedGuides.length > 0 && (
           <section class="detail-section related-work-guides">
             <p class="detail-section-label">関連ガイド</p>
