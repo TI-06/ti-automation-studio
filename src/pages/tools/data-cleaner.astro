@@ -341,6 +341,19 @@ const structuredData = [
             <p>単純な完全一致だけでなく、重複を判断する列を選べます。会社名＋電話番号のように複数の列を組み合わせることもでき、先頭または最後のどちらを残すか選択できます。削除前には対象行を確認し、個別に除外できます。</p>
           </section>
 
+          <section class="tool-seo-section" id="cleaner-example">
+            <p class="eyebrow">業務での使い方</p>
+            <h2>顧客名簿の重複を削除する前に、表記の違いを確認する</h2>
+            <p>例えば顧客番号「001」と「００１」、会社名の前後に空白がある行が混在すると、同じ顧客でも別の値として扱われることがあります。一方、会社名だけで重複を削除すると、支店や別担当者の記録まで消すおそれがあります。</p>
+            <ol>
+              <li>CSVまたはExcelを読み込み、対象シートを確認します。</li>
+              <li>空白や全角・半角などの変更候補を確認し、業務上必要な修正だけを適用します。</li>
+              <li>顧客番号など、重複を判断する列を選び、残す行を確認してから保存します。</li>
+            </ol>
+            <p>先頭のゼロに意味があるコードや、同姓同名の顧客は一律に変換・削除しないよう注意してください。</p>
+            <div class="hero-actions"><a class="btn" href="/stories/excel-csv-cleanup/">Excel・CSVの整理で注意したいこと</a><a class="btn" href="/solutions/csv-bulk-processing/">毎回のCSV処理を自動化する方法</a></div>
+          </section>
+
           <section class="tool-seo-section" id="cleaner-format">
             <p class="eyebrow">データ整形</p>
             <h2>空白・全角英数字・日付・数値を確認してから統一</h2>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { solutions, type SolutionCluster } from '../../data/solutions';
+import { publishedTools } from '../../data/tools';
 
 const solutionClusters: { key: SolutionCluster; label: string; description: string }[] = [
   { key: 'excel', label: 'Excel・VBA・スプレッドシート', description: '転記、月次集計、PDF、マクロ修正・高速化など、表計算を中心とした業務改善。' },
@@ -36,6 +37,16 @@ const structuredData = {
       <nav class="cluster-nav" aria-label="ガイドのテーマ">
         {solutionClusters.map((cluster) => <a href={`#cluster-${cluster.key}`}>{cluster.label}</a>)}
       </nav>
+    </div>
+  </section>
+
+  <section class="section-tight guide-tool-entry">
+    <div class="container">
+      <h2 class="section-title">まずは手元の作業を無料ツールで試す</h2>
+      <p>Excelの変更箇所を確認する、表記をそろえる、集計する、作業時間を見積もる。いま困っている作業から選べます。登録不要で、ファイルはブラウザ内で処理します。</p>
+      <div class="guide-tool-grid">
+        {publishedTools.map(tool => <a href={tool.href}><strong>{tool.title}</strong><span>{tool.description}</span></a>)}
+      </div>
     </div>
   </section>
 
@@ -90,6 +101,12 @@ const structuredData = {
 </BaseLayout>
 
 <style>
+  .guide-tool-entry p { color: var(--muted); line-height: 1.8; }
+  .guide-tool-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 18px; }
+  .guide-tool-grid a { display: grid; gap: 7px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; overflow-wrap: anywhere; }
+  .guide-tool-grid a:hover, .guide-tool-grid a:focus-visible { border-color: var(--accent); }
+  .guide-tool-grid span { color: var(--muted); font-size: .88rem; line-height: 1.65; }
+  @media(max-width: 640px) { .guide-tool-grid { grid-template-columns: 1fr; } }
   .cluster-nav { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 28px; }
   .cluster-nav a { padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); text-decoration: none; font-size: .84rem; }
   .cluster-nav a:hover { color: var(--text); border-color: rgba(200,169,107,.45); }

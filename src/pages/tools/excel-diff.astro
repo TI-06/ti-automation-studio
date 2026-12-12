@@ -294,6 +294,19 @@ const structuredData = [
             <p>商品コード、社員番号、管理番号など、行を一意に特定できる列を使って照合します。途中に行が追加されても、それ以降をすべて変更扱いにしにくい方式です。複数列の組み合わせにも対応しています。</p>
           </section>
 
+          <section class="tool-seo-section" id="excel-diff-example">
+            <p class="eyebrow">業務での使い方</p>
+            <h2>前月と今月の商品マスタを商品コードで突き合わせる</h2>
+            <p>例えば前月の一覧に A001・A002 があり、今月は A002・A003 があるとします。行番号ではなく商品コードを照合に使うと、A001 は削除、A003 は追加、A002 は価格や名称などの変更だけを確認できます。</p>
+            <ol>
+              <li>変更前と変更後のExcelを選び、比較対象のシートを指定します。</li>
+              <li>行を特定する列に商品コードを選びます。同じコードが重複していないかも確認します。</li>
+              <li>比較結果の追加・削除・変更を確認し、必要な差分を保存します。</li>
+            </ol>
+            <p>数式を修正した帳票の確認にも利用できます。ただし、書式やVBAコードの変更は比較対象外なので別途確認してください。</p>
+            <div class="hero-actions"><a class="btn" href="/solutions/vba-repair-outsourcing/">既存VBAの修正を依頼する際の注意点</a><a class="btn" href="/solutions/excel-transfer-automation/">転記・照合作業の自動化を考える</a></div>
+          </section>
+
           <section class="tool-seo-section" id="excel-diff-formula">
             <p class="eyebrow">数式</p>
             <h2>計算結果だけでなく、数式変更を分けて確認</h2>

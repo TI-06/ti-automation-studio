@@ -27,11 +27,24 @@ const rawUrls = [...sitemap.body.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/gi)].map(m=
 const urls = [...new Set(rawUrls)].filter(u=>{try{return new URL(u).origin===origin}catch{return false}});
 if(sitemap.status!==200 || !urls.length || urls.length!==rawUrls.length){console.error('Sitemap missing, invalid, duplicate or foreign URLs'); process.exitCode=1;}
 const totals=[];
+const graph = new Map();
+const titles = new Map();
+const sitemapSet = new Set(urls);
 for(const [label,agent] of agents){
   const findings=[];
   for(let i=0;i<urls.length;i+=3){
     const rows=await Promise.all(urls.slice(i,i+3).map(u=>inspect(u,agent)));
     for(const row of rows){
+      if(label==='browser' && row.status===200) {
+        const links = new Set();
+        for(const tag of tags(row.body,'a')){
+          const href=decode(attr(tag,'href'));
+          if(!href || href.startsWith('#')) continue;
+          try { const u=new URL(href,row.url); if(u.origin!==origin) continue; u.hash=''; if(!u.search) links.add(u.toString()); } catch {}
+        }
+        graph.set(row.url,links);
+        if(row.title) titles.set(row.url,row.title);
+      }
       const issues=[];
       if(row.error) issues.push('fetch-error');
       if(row.status!==200) issues.push('not-200');
@@ -48,3 +61,23 @@ for(const [label,agent] of agents){
 }
 console.log('SUMMARY',JSON.stringify({sitemapUrls:urls.length,totals}));
 if(totals.some(t=>t.failed)) process.exitCode=1;
+
+const depth = new Map([[origin+'/',0]]);
+const queue=[origin+'/'];
+for(let i=0;i<queue.length;i++){
+  for(const target of graph.get(queue[i])??[]){
+    if(sitemapSet.has(target)&&!depth.has(target)){depth.set(target,depth.get(queue[i])+1);queue.push(target);}
+  }
+}
+const inbound = new Map(urls.map(u=>[u,0]));
+const offSitemap = new Map();
+for(const [source,links] of graph){
+  for(const target of links){
+    if(target===source) continue;
+    if(inbound.has(target)) inbound.set(target,inbound.get(target)+1);
+    else { if(!offSitemap.has(target)) offSitemap.set(target,[]); offSitemap.get(target).push(source); }
+  }
+}
+const groups = new Map();
+for(const [url,title] of titles){if(!groups.has(title)) groups.set(title,[]);groups.get(title).push(url);}
+console.log('LINK_SUMMARY',JSON.stringify({inspected:graph.size,reachable:depth.size,unreachable:urls.filter(u=>!depth.has(u)),maxDepth:Math.max(...depth.values()),pages:urls.map(u=>({url:u,depth:depth.get(u)??null,inbound:inbound.get(u)})),offSitemap:[...offSitemap].map(([url,sources])=>({url,count:sources.length,example:sources[0]})),duplicateTitles:[...groups].filter(([,u])=>u.length>1)}));
