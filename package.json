@@ -15,9 +15,9 @@
     "pretest": "node scripts/unpack-eyecatches.mjs"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "latest",
+    "@astrojs/cloudflare": "14.4.11",
     "@astrojs/sitemap": "latest",
-    "astro": "latest",
+    "astro": "7.5.0",
     "chart.js": "latest",
     "encoding-japanese": "2.2.0",
     "html-to-image": "latest",
