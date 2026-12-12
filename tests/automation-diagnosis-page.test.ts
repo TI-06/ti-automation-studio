@@ -57,7 +57,7 @@ describe('業務自動化診断ページ', () => {
     expect(source).toContain('よくある質問');
     expect(source).toContain('/services');
     expect(source).toContain('/works');
-    expect(source).toContain('/contact');
+    expect(source).toContain("href={toolContactHref('automation-diagnosis')}");
   });
 
   it('専用CSSでA4縦印刷レイアウトを持つ', () => {

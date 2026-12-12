@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ToolProgress from '../../components/tools/ToolProgress.astro';
 import ToolResultCTA from '../../components/tools/ToolResultCTA.astro';
 import ToolShell from '../../components/tools/ToolShell.astro';
+import { toolContactHref } from '../../data/tool-conversion';
 import '../../styles/tool-app.css';
 import '../../styles/dashboard-builder.css';
 import '../../styles/free-tools-light.css';
@@ -217,6 +218,20 @@ const structuredData = [
             <p>1行目に列名があり、その下に明細が並ぶExcel・CSVに向いています。売上日、店舗、担当者、商品カテゴリ、数量、金額などが入っていれば、合計値や推移、分類別集計、ランキングを自動で組み立てます。</p>
           </section>
 
+          <section class="tool-seo-section" id="dashboard-example">
+            <p class="eyebrow">業務での使い方</p>
+            <h2>店舗別の売上データから月次報告用のグラフを作る</h2>
+            <p>売上日・店舗名・商品カテゴリ・売上金額が入った明細を用意します。例えば、同じ商品を複数店舗で扱う場合、全店舗の売上合計だけでなく、店舗別の売上や月別推移を見ると状況を把握しやすくなります。</p>
+            <ol>
+              <li>1行目を列名にしたExcelまたはCSVを読み込みます。合計行は元データから除いておきます。</li>
+              <li>売上日を日付、店舗名を分類、売上金額を数値として認識しているか確認します。</li>
+              <li>売上金額の合計、店舗別の棒グラフ、月別の折れ線グラフを選び、必要な範囲に絞り込みます。</li>
+              <li>結果を確認し、PDFや画像で保存します。同じ列名の翌月データに使う場合は設定も保存しておきます。</li>
+            </ol>
+            <p>返品や値引きの扱いは元データに合わせて決めてください。集計済みの行と明細が混ざると二重計上になるため注意が必要です。</p>
+            <div class="hero-actions"><a class="btn" href="/solutions/excel-monthly-aggregation/">毎月のExcel集計を自動化する方法</a><a class="btn" href="/solutions/excel-multiple-files-aggregation/">複数のExcelファイルをまとめる方法</a></div>
+          </section>
+
           <section class="tool-seo-section" id="dashboard-auto">
             <p class="eyebrow">自動生成の考え方</p>
             <h2>AIへデータを送らず、列の種類と値からルールベースで作成</h2>
@@ -270,7 +285,7 @@ const structuredData = [
             <div class="hero-actions">
               <a class="btn" href="/services/excel-automation/">Excel自動化を見る</a>
               <a class="btn" href="/services/python-data-processing/">データ処理自動化を見る</a>
-              <a class="btn btn-primary" href="/contact">相談する</a>
+              <a class="btn btn-primary" href={toolContactHref('dashboard-builder')}>相談する</a>
             </div>
           </section>
         </div>

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ToolResultCTA from '../../components/tools/ToolResultCTA.astro';
 import ToolShell from '../../components/tools/ToolShell.astro';
+import { toolContactHref } from '../../data/tool-conversion';
 import '../../styles/tool-app.css';
 import '../../styles/automation-diagnosis.css';
 import '../../styles/free-tools-light.css';
@@ -296,8 +297,20 @@ const structuredData = [
             <h2>工数削減シミュレーションの計算方法</h2>
             <p>年間作業時間は「1回あたりの作業時間 × 年間実施回数 × 作業人数」で計算します。削減シミュレーションは、その年間時間に20%・40%・60%・80%の仮定を掛けた参考値です。人件費を入力した場合のみ、同じ割合で年間削減コストも表示します。</p>
           </section>
+          <section class="diagnosis-seo-card diagnosis-seo-wide">
+            <p class="eyebrow">試算例</p>
+            <h2>毎日30分の転記作業を自動化すると何時間減る？</h2>
+            <p>1人が1日30分、年間240日作業する例です。年間の作業時間は120時間、月平均は10時間になります。人件費を1時間2,000円と仮定すると年間24万円相当です。</p>
+            <ul>
+              <li>40%削減できた場合：年間48時間・9万6,000円相当</li>
+              <li>60%削減できた場合：年間72時間・14万4,000円相当</li>
+              <li>80%削減できた場合：年間96時間・19万2,000円相当</li>
+            </ul>
+            <p>これは削減率を仮定した試算であり、現金支出の減少を保証するものではありません。導入費用、保守、例外確認などの時間・費用も別途見込んで判断します。</p>
+            <div class="hero-actions"><a class="btn" href="/solutions/manual-work-automation/">自動化する作業の選び方</a><a class="btn" href="/solutions/business-automation-outsourcing/">外注するときの費用と依頼方法</a></div>
+          </section>
           <section class="diagnosis-seo-card">
-            <p class="eyebrow">TECHNOLOGY</p>
+            <p class="eyebrow">技術の選び方</p>
             <h2>Excel / GAS / Web / APIの使い分け</h2>
             <p>Excel中心ならVBAやPython、Google Workspace中心ならGoogle Apps Script、複数人で同じデータを扱うならWebツール、外部サービスと安定して連携できる場合はAPI連携が候補になります。実際には既存環境や運用人数を見て構成を決めます。</p>
           </section>
@@ -325,7 +338,7 @@ const structuredData = [
             <div class="hero-actions">
               <a class="btn" href="/services">業務自動化サービスを見る</a>
               <a class="btn" href="/works">関連実績を見る</a>
-              <a class="btn btn-primary" href="/contact">開発について相談する</a>
+              <a class="btn btn-primary" href={toolContactHref('automation-diagnosis')}>開発について相談する</a>
             </div>
           </section>
         </div>
