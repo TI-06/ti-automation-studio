@@ -204,6 +204,7 @@ const sourceConfig = toolSource ? TOOL_CONVERSION_CONFIG[toolSource] : null;
   if (form instanceof HTMLFormElement && status instanceof HTMLElement && button instanceof HTMLButtonElement) {
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (button.disabled) return;
       status.textContent = '';
       status.dataset.state = '';
 
@@ -235,9 +236,9 @@ const sourceConfig = toolSource ? TOOL_CONVERSION_CONFIG[toolSource] : null;
         });
         const result = (await response.json()) as ContactResponse;
 
-        if (!response.ok || !result.ok) {
+        if (!response.ok || result?.ok !== true) {
           status.dataset.state = 'error';
-          status.textContent = result.message ?? '送信に失敗しました。入力内容を確認してください。';
+          status.textContent = typeof result?.message === 'string' ? result.message : '送信に失敗しました。入力内容を確認してください。';
           return;
         }
 

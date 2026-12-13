@@ -1,14 +1,9 @@
 import type { APIRoute } from 'astro';
 import { getSecret } from 'astro:env/server';
 import { contactSource } from '../../data/tool-conversion';
-import { normalizeContactInput, validateContactInput, type ContactInput } from '../../utils/contact';
+import { normalizeContactInput, validateContactInput, isContactAccepted } from '../../utils/contact';
 
 export const prerender = false;
-
-type GasResponse = {
-  ok?: boolean;
-  message?: string;
-};
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -18,21 +13,22 @@ function json(body: unknown, status = 200) {
 }
 
 export const POST: APIRoute = async ({ request }) => {
-  let input: ContactInput;
+  let raw: unknown;
   try {
-    input = (await request.json()) as ContactInput;
+    raw = await request.json();
   } catch {
     return json({ ok: false, message: '送信内容を確認してください。' }, 400);
   }
 
-  const validation = validateContactInput(input);
+  const validation = validateContactInput(raw);
   if (!validation.ok) return json({ ok: false, message: '入力内容を確認してください。', errors: validation.errors }, 400);
 
+  const input = validation.input;
   const origin = request.headers.get('origin');
   if (origin) {
     const requestOrigin = new URL(request.url).origin;
     if (origin !== requestOrigin) {
-      console.warn('Rejected contact request from unexpected origin', origin);
+      console.warn('Rejected contact request from unexpected origin');
       return json({ ok: false, message: '送信内容を確認してください。' }, 403);
     }
   }
@@ -66,21 +62,21 @@ export const POST: APIRoute = async ({ request }) => {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(payload),
     });
-  } catch (error) {
-    console.error('Contact forwarding request failed', error);
+  } catch {
+    console.error('Contact forwarding request failed');
     return json({ ok: false, message: '送信に失敗しました。時間をおいてもう一度お試しください。' }, 502);
   }
 
-  let gasResult: GasResponse;
+  let gasResult: unknown;
   try {
-    gasResult = (await gasResponse.json()) as GasResponse;
+    gasResult = await gasResponse.json();
   } catch {
     console.error('Contact forwarding returned a non-JSON response', gasResponse.status);
     return json({ ok: false, message: '送信に失敗しました。時間をおいてもう一度お試しください。' }, 502);
   }
 
-  if (!gasResponse.ok || gasResult.ok !== true) {
-    console.error('Contact forwarding failed', gasResponse.status, gasResult.message ?? 'unknown error');
+  if (!gasResponse.ok || !isContactAccepted(gasResult)) {
+    console.error('Contact forwarding failed', gasResponse.status);
     return json({ ok: false, message: '送信に失敗しました。時間をおいてもう一度お試しください。' }, 502);
   }
 

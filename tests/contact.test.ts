@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { TOOL_CONVERSION_CONFIG, parseToolSource, contactSource } from '../src/data/tool-conversion';
-import { validateContactInput } from '../src/utils/contact';
+import { validateContactInput, normalizeContactInput, isContactAccepted } from '../src/utils/contact';
 
 const contactApiSource = readFileSync(new URL('../src/pages/api/contact.ts', import.meta.url), 'utf-8');
 const contactPageSource = readFileSync(new URL('../src/pages/contact.astro', import.meta.url), 'utf-8');
@@ -51,7 +51,7 @@ describe('問い合わせAPIのGAS転送', () => {
   });
 
   it('GASのJSON結果が失敗なら送信成功にしない', () => {
-    expect(contactApiSource).toContain('gasResult.ok');
+    expect(contactApiSource).toContain('!isContactAccepted(gasResult)');
   });
 
   it('Turnstile APIやSecretに依存しない', () => {
@@ -80,7 +80,7 @@ describe('問い合わせ画面のツール文脈', () => {
     expect(contactPageSource).toContain('name="toolSource" value={toolSource}');
     expect(contactPageSource).toContain("toolSource: String(data.get('toolSource') ?? '')");
     expect(contactApiSource).toContain('source: contactSource(input.toolSource)');
-    expect(contactApiSource.indexOf("console.info('contact_accepted', payload.source)")).toBeGreaterThan(contactApiSource.indexOf('if (!gasResponse.ok || gasResult.ok !== true)'));
+    expect(contactApiSource.indexOf("console.info('contact_accepted', payload.source)")).toBeGreaterThan(contactApiSource.indexOf('if (!gasResponse.ok || !isContactAccepted(gasResult))'));
   });
   it('問い合わせsourceは固定4値以外を無視する', () => {
     expect(parseToolSource('excel-diff')).toBe('excel-diff');
@@ -95,5 +95,45 @@ describe('問い合わせ画面のツール文脈', () => {
     expect(contactPageSource).not.toContain('annualHours');
     expect(contactPageSource).not.toContain('diagnosisScore');
     expect(TOOL_CONVERSION_CONFIG['data-cleaner'].category).toBe('Python・データ処理');
+  });
+});
+
+describe('問い合わせの不正入力と応答', () => {
+  const valid = { email: 'test@example.com', problem: '相談内容です', consent: true };
+  it.each([null, [], 1, 'text', false])('JSONオブジェクト以外を拒否する: %j', value => {
+    expect(validateContactInput(value).ok).toBe(false);
+  });
+  it.each(['email', 'problem', 'name', 'category', 'request', 'budget', 'timing', 'website'])('文字列でない項目を拒否する: %s', field => {
+    for (const value of [123, {}, [], false]) {
+      const result = validateContactInput({ ...valid, [field]: value });
+      expect(result.ok).toBe(false);
+      expect(result.errors[field]).toBeTruthy();
+    }
+  });
+  it.each(['true', 'false', 1, {}, null, undefined])('同意は真偽値true以外を拒否する: %j', consent => {
+    expect(validateContactInput({ ...valid, consent }).ok).toBe(false);
+  });
+  it('正常な入力は従来通り整形し、不明な送信元は安全な固定値へ戻す', () => {
+    const result = validateContactInput({ ...valid, email: ' test@example.com ', name: ' 会社名 ', toolSource: { invalid: true } });
+    expect(result.ok).toBe(true);
+    if (!result.ok) throw new Error('Expected valid input');
+    const normalized = normalizeContactInput(result.input);
+    expect(normalized.email).toBe('test@example.com');
+    expect(normalized.name).toBe('会社名');
+    expect(contactSource(result.input.toolSource)).toBe('ti-automation-studio');
+  });
+  it.each([null, [], {}, false, {ok: false}, {ok: 'true'}, {ok: 1}])('異常応答を成功にしない: %j', value => {
+    expect(isContactAccepted(value)).toBe(false);
+  });
+  it('明示的な成功だけを受け付ける', () => {
+    expect(isContactAccepted({ok: true})).toBe(true);
+  });
+  it('APIは検証済み入力を使用し、転送エラーの詳細をログに残さない', () => {
+    expect(contactApiSource).toContain('const input = validation.input');
+    expect(contactApiSource).not.toContain('gasResult.message');
+    expect(contactApiSource).not.toContain("console.error('Contact forwarding request failed',");
+  });
+  it('送信中のフォーム再送信を抑止する', () => {
+    expect(contactPageSource).toContain('if (button.disabled) return;');
   });
 });
