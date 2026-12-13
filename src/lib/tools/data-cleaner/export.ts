@@ -85,7 +85,7 @@ export function exportCleanerWorkbook(
   XLSX.utils.book_append_sheet(workbook, dataSheet, dataset.sheetName || '整理済みデータ');
 
   if (includeHistory) {
-    XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet(historyRows(dataset, history)), '変更履歴');
+    XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet(historyRows(dataset, history)), '変更履歴', true);
   }
 
   const output = XLSX.write(workbook, { type: 'array', bookType: 'xlsx' }) as ArrayBuffer;

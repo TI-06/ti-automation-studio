@@ -73,6 +73,18 @@ describe('データ整理ツールの保存', () => {
     expect(historyRows.flat().join(' ')).toContain('前後の空白を削除');
   });
 
+  it('元のシート名が変更履歴でも重複しない名前で保存する', async () => {
+    const blob = exportCleanerWorkbook({ ...dataset, sheetName: '変更履歴' }, history, true);
+    const workbook = XLSX.read(await blob.arrayBuffer(), { type: 'array' });
+    expect(workbook.SheetNames).toHaveLength(2);
+    expect(workbook.SheetNames[0]).toBe('変更履歴');
+    expect(workbook.SheetNames[1]).not.toBe('変更履歴');
+    const rows = XLSX.utils.sheet_to_json<unknown[]>(workbook.Sheets[workbook.SheetNames[0]], { header: 1 });
+    expect(rows[1]).toEqual(['株式会社山田', 1200]);
+    const changes = XLSX.utils.sheet_to_json<unknown[]>(workbook.Sheets[workbook.SheetNames[1]], { header: 1 });
+    expect(changes[0]).toEqual(['操作', '行', '列', '変更前', '変更後', '理由']);
+  });
+
   it('保存前サマリーを正しく集計する', () => {
     expect(summarizeCleaning(3, dataset, history)).toEqual({
       originalRows: 3,

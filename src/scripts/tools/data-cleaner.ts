@@ -973,12 +973,22 @@ if (root) {
 
   function exportCsv(): void {
     if (!state.dataset) return;
-    downloadBlob(exportCleanerCsv(state.dataset, exportEncoding.value as CleanerCsvEncoding), `${baseOutputName()}-整理済み-${outputTimestamp()}.csv`);
+    clearError();
+    try {
+      downloadBlob(exportCleanerCsv(state.dataset, exportEncoding.value as CleanerCsvEncoding), `${baseOutputName()}-整理済み-${outputTimestamp()}.csv`);
+    } catch {
+      showError('CSVを保存できませんでした。Shift_JISで保存する場合は、UTF-8を選び直してお試しください。');
+    }
   }
 
   function exportXlsx(): void {
     if (!state.dataset) return;
-    downloadBlob(exportCleanerWorkbook(state.dataset, state.history, includeHistory.checked), `${baseOutputName()}-整理済み-${outputTimestamp()}.xlsx`);
+    clearError();
+    try {
+      downloadBlob(exportCleanerWorkbook(state.dataset, state.history, includeHistory.checked), `${baseOutputName()}-整理済み-${outputTimestamp()}.xlsx`);
+    } catch {
+      showError('Excelを保存できませんでした。データを確認し、必要に応じてCSVで保存してください。');
+    }
   }
 
   worker.addEventListener('message', (event: MessageEvent<WorkerResponse>) => {

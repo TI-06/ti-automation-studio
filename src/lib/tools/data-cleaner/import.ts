@@ -102,13 +102,14 @@ export function parseCsvBytes(bytes: Uint8Array, encoding: 'utf-8' | 'shift_jis'
     throw new Error('CSVの文字コードを読み取れませんでした。UTF-8またはShift_JISを選択し直してください。');
   }
 
-  const workbook = XLSX.read(text, { type: 'string', raw: false, dense: false });
+  // CSVは型情報を持たないため、番号・日付・数式風文字列を勝手に変換しない。
+  const workbook = XLSX.read(text, { type: 'string', raw: true, dense: false });
   const firstSheetName = workbook.SheetNames[0] ?? 'CSV';
   const sheet = workbook.Sheets[firstSheetName];
   if (!sheet) return { sheetName: 'CSV', columns: [], rows: [] };
   const rows = XLSX.utils.sheet_to_json<unknown[]>(sheet, {
     header: 1,
-    raw: false,
+    raw: true,
     defval: null,
     blankrows: false,
   });

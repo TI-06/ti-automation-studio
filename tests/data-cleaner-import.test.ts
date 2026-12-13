@@ -55,6 +55,18 @@ describe('データ整理ツールのファイル読込', () => {
     expect(parsed.dataset.rows[0]).toEqual(['山田', 3]);
   });
 
+  it('CSVの識別番号・日付風文字列・数式風文字列を自動変換しない', () => {
+    const csv = '商品コード,長い番号,日付風,指数風,真偽値風,数式風,金額\n00123,12345678901234567890,1/2,1E5,TRUE,=1+2,001.20\n';
+    const dataset = parseCsvBytes(new TextEncoder().encode(csv), 'utf-8');
+    expect(dataset.rows[0]).toEqual(['00123', '12345678901234567890', '1/2', '1E5', 'TRUE', '=1+2', '001.20']);
+  });
+
+  it('CSVの引用符・カンマ・セル内改行を保持する', () => {
+    const csv = 'コード,備考\r\n0007,"A,B""C\nD"\r\n';
+    const dataset = parseCsvBytes(new TextEncoder().encode(csv), 'utf-8');
+    expect(dataset.rows[0]).toEqual(['0007', 'A,B"C\nD']);
+  });
+
   it('100,000行を超えるCSVは停止する', () => {
     const rows = ['id', ...Array.from({ length: 100001 }, (_, index) => String(index + 1))].join('\n');
     const bytes = new TextEncoder().encode(rows);
