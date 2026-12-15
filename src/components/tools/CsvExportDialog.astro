@@ -1,0 +1,20 @@
+<dialog class="csv-export-dialog" data-csv-export-dialog aria-labelledby="csv-export-title">
+  <form method="dialog" class="csv-export-inner">
+    <h2 id="csv-export-title">CSVの保存前にご確認ください</h2>
+    <p>数式として解釈される可能性のある文字列が含まれています。Excel形式（.xlsx）での保存をおすすめします。</p>
+    <p>元の値のままCSVで保存する場合は、表計算ソフトで直接開かず、文字列として取り込んでください。</p>
+    <div class="csv-export-actions">
+      <button class="tool-button tool-button-primary" value="cancel" autofocus>保存せずに戻る</button>
+      <button class="tool-button tool-button-secondary" value="raw">元の値のままCSVを保存</button>
+    </div>
+  </form>
+</dialog>
+<style>
+.csv-export-dialog { width: min(480px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto; padding: 0; border: 1px solid var(--border, #d9e2df); border-radius: 16px; background: var(--surface, #fff); color: var(--text, #182c28); box-shadow: 0 18px 60px #0003; }
+.csv-export-dialog::backdrop { background: #10262180; }
+.csv-export-inner { padding: 24px; }
+.csv-export-inner h2 { margin: 0 0 14px; font-size: 1.15rem; }
+.csv-export-inner p { line-height: 1.7; margin: 0 0 12px; }
+.csv-export-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.csv-export-actions button { flex: 1 1 180px; white-space: normal; }
+</style>

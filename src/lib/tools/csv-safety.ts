@@ -15,4 +15,3 @@ export function assertCsvTextSafe(rows: Iterable<Iterable<unknown>>): void {
     if (hasCsvFormulaRisk(cell)) throw new CsvFormulaRiskError();
   }
 }
-export const CSV_RAW_CONFIRMATION = '数式として解釈される可能性のある文字列があります。Excel形式（.xlsx）での保存をおすすめします。元の値を変更せずCSVで保存する場合は、表計算ソフトで直接開かず、文字列として取り込んでください。\n\n元の値のままCSVを保存しますか？';

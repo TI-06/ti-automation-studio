@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ToolProgress from '../../components/tools/ToolProgress.astro';
 import ToolResultCTA from '../../components/tools/ToolResultCTA.astro';
 import ToolShell from '../../components/tools/ToolShell.astro';
+import CsvExportDialog from '../../components/tools/CsvExportDialog.astro';
 import { toolContactHref } from '../../data/tool-conversion';
 import '../../styles/tool-app.css';
 import '../../styles/free-tools-light.css';
@@ -151,10 +152,10 @@ const structuredData = [
               <div>
                 <h2 class="tool-panel-title">3. 差分結果</h2>
                 <p class="tool-panel-copy" data-result-status>ファイルと比較条件を選択してください。</p>
+                <p class="tool-panel-copy">番号や文字列を保ちたい場合はExcel形式での保存がおすすめです。</p>
               </div>
               <div class="tool-inline-actions" style="margin-top:0">
                 <button class="tool-button tool-button-secondary" type="button" data-export-csv disabled>CSVで保存</button>
-                <p class="tool-note">CSVをExcelで開くと、番号や数式風の文字列が変換される場合があります。元の文字列を保ちたい場合はExcel形式での保存をおすすめします。</p>
                 <button class="tool-button tool-button-primary" type="button" data-export-xlsx disabled>差分結果をExcelで保存</button>
               </div>
             </div>
@@ -262,6 +263,7 @@ const structuredData = [
         </div>
 
         <ToolResultCTA source="excel-diff" />
+        <CsvExportDialog />
       </ToolShell>
 
       <div class="tool-seo-content">

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import * as XLSX from 'xlsx';
 import { hasCsvFormulaRisk, CsvFormulaRiskError } from '../src/lib/tools/csv-safety';
@@ -28,4 +29,19 @@ describe('CSV保存時の数式風文字列の確認', () => {
     expect(() => exportDiffCsv(diffs)).toThrow(CsvFormulaRiskError);
     expect(await exportDiffCsv(diffs,true).text()).toContain('"=1+2"');
   });
+});
+
+it('両ツールで専用ダイアログを使用し、明示選択なしに元データを保存しない', () => {
+  const dialog=readFileSync(new URL('../src/components/tools/CsvExportDialog.astro',import.meta.url),'utf8');
+  const helper=readFileSync(new URL('../src/scripts/tools/csv-export-confirm.ts',import.meta.url),'utf8');
+  expect(dialog).toContain('value="cancel" autofocus');
+  expect(dialog).toContain('value="raw"');
+  expect(helper).toContain("dialog.returnValue = 'cancel'");
+  expect(helper).toContain("dialog.returnValue === 'raw'");
+  for(const slug of ['excel-diff','data-cleaner']){
+    expect(readFileSync(new URL('../src/pages/tools/'+slug+'.astro',import.meta.url),'utf8')).toContain('<CsvExportDialog />');
+    const source=readFileSync(new URL('../src/scripts/tools/'+slug+'.ts',import.meta.url),'utf8');
+    expect(source).toContain('if (!await confirmRawCsv()) return;');
+    expect(source).not.toContain('window.confirm');
+  }
 });

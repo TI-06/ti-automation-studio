@@ -1,6 +1,7 @@
 import { duplicateRowsToDelete, findDuplicateGroups } from '../../lib/tools/data-cleaner/duplicates';
 import { exportCleanerCsv, exportCleanerWorkbook, summarizeCleaning } from '../../lib/tools/data-cleaner/export';
-import { CsvFormulaRiskError, CSV_RAW_CONFIRMATION } from '../../lib/tools/csv-safety';
+import { CsvFormulaRiskError } from '../../lib/tools/csv-safety';
+import { confirmRawCsv } from './csv-export-confirm';
 import {
   CLEANER_LARGE_ROWS,
   detectCsvEncoding,
@@ -972,7 +973,7 @@ if (root) {
     return `${part('year')}${part('month')}${part('day')}-${part('hour')}${part('minute')}`;
   }
 
-  function exportCsv(): void {
+  async function exportCsv(): Promise<void> {
     if (!state.dataset) return;
     clearError();
     const dataset = state.dataset;
@@ -983,7 +984,7 @@ if (root) {
         blob = exportCleanerCsv(dataset, encoding);
       } catch (error) {
         if (!(error instanceof CsvFormulaRiskError)) throw error;
-        if (!window.confirm(CSV_RAW_CONFIRMATION)) return;
+        if (!await confirmRawCsv()) return;
         blob = exportCleanerCsv(dataset, encoding, true);
       }
       downloadBlob(blob, `${baseOutputName()}-整理済み-${outputTimestamp()}.csv`);

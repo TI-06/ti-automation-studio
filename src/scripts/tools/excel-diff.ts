@@ -1,5 +1,6 @@
 import { exportDiffCsv, exportDiffWorkbook } from '../../lib/tools/excel-diff/export';
-import { CsvFormulaRiskError, CSV_RAW_CONFIRMATION } from '../../lib/tools/csv-safety';
+import { CsvFormulaRiskError } from '../../lib/tools/csv-safety';
+import { confirmRawCsv } from './csv-export-confirm';
 import { createSampleFiles } from '../../lib/tools/excel-diff/sample';
 import type {
   CompareOptions,
@@ -570,7 +571,7 @@ if (root) {
     downloadBlob(blob, `excel-diff-${outputTimestamp()}.xlsx`);
   }
 
-  function exportCsv(): void {
+  async function exportCsv(): Promise<void> {
     if (!state.result) return;
     const diffs = filteredDiffs();
     try {
@@ -579,7 +580,7 @@ if (root) {
         blob = exportDiffCsv(diffs);
       } catch (error) {
         if (!(error instanceof CsvFormulaRiskError)) throw error;
-        if (!window.confirm(CSV_RAW_CONFIRMATION)) return;
+        if (!await confirmRawCsv()) return;
         blob = exportDiffCsv(diffs, true);
       }
       downloadBlob(blob, `excel-diff-${outputTimestamp()}.csv`);

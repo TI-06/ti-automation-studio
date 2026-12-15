@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ToolProgress from '../../components/tools/ToolProgress.astro';
 import ToolResultCTA from '../../components/tools/ToolResultCTA.astro';
 import ToolShell from '../../components/tools/ToolShell.astro';
+import CsvExportDialog from '../../components/tools/CsvExportDialog.astro';
 import { toolContactHref } from '../../data/tool-conversion';
 import '../../styles/tool-app.css';
 import '../../styles/free-tools-light.css';
@@ -291,9 +292,9 @@ const structuredData = [
               </div>
               <label class="tool-field cleaner-save-field"><span>CSVの文字コード</span><select data-export-encoding><option value="utf-8">UTF-8</option><option value="shift_jis">Shift_JIS</option></select></label>
               <label class="tool-choice cleaner-save-choice"><input type="checkbox" data-include-history checked /><span>Excelに変更履歴シートを追加</span></label>
+              <p class="tool-panel-copy">番号や文字列を保ちたい場合はExcel形式での保存がおすすめです。</p>
               <div class="cleaner-action-stack">
                 <button class="tool-button tool-button-secondary" type="button" data-export-cleaner-csv disabled>CSVで保存</button>
-                <p class="tool-note">CSVをExcelで開くと、番号や数式風の文字列が変換される場合があります。元の文字列を保ちたい場合はExcel形式での保存をおすすめします。</p>
                 <button class="tool-button tool-button-primary" type="button" data-export-cleaner-xlsx disabled>Excelで保存</button>
               </div>
             </section>
@@ -318,6 +319,7 @@ const structuredData = [
             </div>
           </div>
         </dialog>
+        <CsvExportDialog />
       </ToolShell>
 
       <div class="tool-seo-content">
