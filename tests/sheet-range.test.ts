@@ -30,7 +30,8 @@ describe('大きなセル範囲の事前検査',()=>{
     expect(()=>parseWorkbook(book(['A1:T60000','A1:T60000']),'large.xlsx')).toThrow('ブック全体');
   });
   it('3ツールとも過大なExcel範囲を展開前に拒否する',()=>{
-    const bytes=book(['A1:XFD100000']);
+    // Keep the generated test workbook just above the bound; the extreme range is tested without writing a file.
+    const bytes=book(['A1:U100000']);
     expect(()=>parseWorkbook(bytes,'large.xlsx')).toThrow('200万セル');
     expect(()=>parseExcelBuffer(bytes,'large.xlsx')).toThrow('200万セル');
     expect(()=>parseDashboardExcel(bytes,'large.xlsx')).toThrow('200万セル');
