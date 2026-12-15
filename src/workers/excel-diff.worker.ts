@@ -5,10 +5,8 @@ import {
   EXCEL_DIFF_STAGES,
   type ExcelDiffWorkerRequest,
   type ExcelDiffWorkerResponse,
-  type NormalizedWorkbook,
-  type WorkbookInspection,
 } from '../lib/tools/excel-diff/types';
-import { LARGE_EXCEL_ROWS, parseWorkbook } from '../lib/tools/excel-diff/workbook';
+import { inspectWorkbook, parseWorkbook } from '../lib/tools/excel-diff/workbook';
 
 const worker = self as unknown as DedicatedWorkerGlobalScope;
 
@@ -24,20 +22,6 @@ function progress(stage: number, current?: number, total?: number): void {
     current,
     total,
   });
-}
-
-function inspect(workbook: NormalizedWorkbook): WorkbookInspection {
-  return {
-    fileName: workbook.fileName,
-    sheetNames: [...workbook.sheetNames],
-    sheets: workbook.sheets.map((sheet) => ({
-      name: sheet.name,
-      rowCount: sheet.rowCount,
-      columnCount: sheet.columnCount,
-      headers: [...sheet.headers],
-      large: sheet.rowCount > LARGE_EXCEL_ROWS,
-    })),
-  };
 }
 
 function japaneseError(error: unknown): ExcelDiffWorkerResponse {
@@ -69,9 +53,9 @@ worker.addEventListener('message', (event: MessageEvent<ExcelDiffWorkerRequest>)
 
     if (request.type === 'inspect') {
       progress(1);
-      const workbook = parseWorkbook(request.buffer, request.fileName);
+      const inspection = inspectWorkbook(request.buffer, request.fileName);
       progress(2);
-      send({ type: 'inspected', target: request.target, inspection: inspect(workbook) });
+      send({ type: 'inspected', target: request.target, inspection });
       return;
     }
 
@@ -81,7 +65,10 @@ worker.addEventListener('message', (event: MessageEvent<ExcelDiffWorkerRequest>)
     progress(2);
 
     const result = compareWorkbooks(before, after, request.options, (current, total) => {
-      progress(3, current, total);
+      // Cap worker messages at roughly 100 progress updates per comparison.
+      if (current === 1 || current === total || current % Math.max(1, Math.ceil(total / 100)) === 0) {
+        progress(3, current, total);
+      }
     });
 
     progress(4);

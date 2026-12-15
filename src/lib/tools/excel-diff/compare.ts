@@ -8,8 +8,6 @@ import type {
   NormalizedWorkbook,
 } from './types';
 
-const KEY_SEPARATOR = '\u001F';
-
 export type KeyColumnValidation =
   | { valid: true }
   | { valid: false; message: string };
@@ -56,7 +54,7 @@ function keyColumnIndexes(sheet: NormalizedSheet, keyColumns: string[]): number[
 }
 
 function internalKey(row: CellPrimitive[], indexes: number[]): string {
-  return indexes.map((index) => normalizeKeyPart(row[index] ?? null)).join(KEY_SEPARATOR);
+  return JSON.stringify(indexes.map((index) => normalizeKeyPart(row[index] ?? null)));
 }
 
 function displayKey(row: CellPrimitive[], indexes: number[]): string {
@@ -92,7 +90,7 @@ export function validateKeyColumns(
       };
     }
 
-    const key = parts.join(KEY_SEPARATOR);
+    const key = JSON.stringify(parts);
     const firstRow = seen.get(key);
     if (firstRow !== undefined) {
       return {
@@ -155,11 +153,12 @@ function compareWorkbookStructure(before: NormalizedWorkbook, after: NormalizedW
 }
 
 function commonColumns(beforeSheet: NormalizedSheet, afterSheet: NormalizedSheet) {
+  const afterIndexes = new Map(afterSheet.headers.map((name, index) => [name, index]));
   return beforeSheet.headers
     .map((columnName, beforeColumnIndex) => ({
       columnName,
       beforeColumnIndex,
-      afterColumnIndex: afterSheet.headers.indexOf(columnName),
+      afterColumnIndex: afterIndexes.get(columnName) ?? -1,
     }))
     .filter((column) => column.afterColumnIndex >= 0);
 }
@@ -343,6 +342,13 @@ export function compareWorkbooks(
   const beforeSheet = getSheet(before, options.sheetName);
   const afterSheet = getSheet(after, options.sheetName);
   if (!beforeSheet || !afterSheet) return buildDiffResult([], structuralDiffs);
+
+  // Matching by header name is ambiguous when a selected sheet repeats a name.
+  for (const sheet of [beforeSheet, afterSheet]) {
+    if (new Set(sheet.headers).size !== sheet.headers.length) {
+      throw new Error('比較するシートの列名に重複があります。列名を区別してから比較してください。');
+    }
+  }
 
   const diffs = options.mode === 'key-columns'
     ? compareRowsByKeys(beforeSheet, afterSheet, options.keyColumns, onProgress)
