@@ -1,4 +1,5 @@
 import * as XLSX from 'xlsx';
+import { checkedSheetArea, checkedRowWidth } from '../sheet-range';
 import {
   CLEANER_LARGE_ROWS,
   CLEANER_MAX_FILE_BYTES,
@@ -55,7 +56,7 @@ function datasetFromRows(rows: unknown[][], sheetName: string): DashboardDataset
     throw new Error('100,000行を超えるデータは処理できません。行数を減らしてからもう一度お試しください。');
   }
 
-  const width = Math.max(headerRow.length, ...dataRows.map((row) => row.length), 0);
+  const width = checkedRowWidth(rows);
   const columns = Array.from({ length: width }, (_, index) => ({
     id: `column-${index + 1}`,
     name: normalizeHeader(headerRow[index], index),
@@ -87,6 +88,7 @@ export function parseDashboardCsv(
   const sheet = workbook.Sheets[sheetName];
   if (!sheet) return { sheetName: 'CSV', columns: [], rows: [] };
 
+  checkedSheetArea(sheet);
   const rows = XLSX.utils.sheet_to_json<unknown[]>(sheet, {
     header: 1,
     raw: false,
@@ -111,6 +113,7 @@ export function parseDashboardExcel(
 
   const sheet = workbook.Sheets[selectedSheet];
   if (!sheet) throw new Error(`${fileName} の「${selectedSheet}」シートを読み込めませんでした。`);
+  checkedSheetArea(sheet);
   const rows = XLSX.utils.sheet_to_json<unknown[]>(sheet, {
     header: 1,
     raw: true,
