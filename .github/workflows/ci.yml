@@ -19,6 +19,26 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Dependency audit (all and production dependencies)
+        shell: bash
+        run: |
+          for scope in all production; do
+            args=()
+            if [ "$scope" = production ]; then args+=(--omit=dev); fi
+            status=0
+            npm audit "${args[@]}" --json > "audit-$scope.json" || status=$?
+            echo "AUDIT_SCOPE=$scope EXIT=$status"
+            node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if(r.error || !r.metadata || !r.vulnerabilities) { console.log("AUDIT_UNAVAILABLE"); process.exit(2); } console.log(JSON.stringify({metadata:r.metadata.vulnerabilities,vulnerabilities:Object.entries(r.vulnerabilities).map(([name,v])=>({name,severity:v.severity,isDirect:v.isDirect,via:v.via,range:v.range,fixAvailable:v.fixAvailable}))}));' "audit-$scope.json" || echo "::warning::Dependency audit unavailable"
+          done
+      - name: Retain dependency audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-audit-${{ github.run_id }}
+          path: audit-*.json
+          retention-days: 30
+          if-no-files-found: warn
+
       - name: Run tests
         run: npm test
 

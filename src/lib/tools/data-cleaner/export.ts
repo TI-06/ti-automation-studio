@@ -1,5 +1,6 @@
 import Encoding from 'encoding-japanese';
 import * as XLSX from 'xlsx';
+import { assertCsvTextSafe } from '../csv-safety';
 import type {
   CleanerCellValue,
   CleanerCsvEncoding,
@@ -23,7 +24,11 @@ function csvText(dataset: CleanerDataset): string {
   return `${lines.join('\r\n')}\r\n`;
 }
 
-export function exportCleanerCsv(dataset: CleanerDataset, encoding: CleanerCsvEncoding): Blob {
+export function exportCleanerCsv(dataset: CleanerDataset, encoding: CleanerCsvEncoding, preserveRaw = false): Blob {
+  if (!preserveRaw) {
+    assertCsvTextSafe([dataset.columns.map(column => column.name)]);
+    assertCsvTextSafe(dataset.rows);
+  }
   const text = csvText(dataset);
   if (encoding === 'utf-8') {
     return new Blob([`\uFEFF${text}`], { type: 'text/csv;charset=utf-8' });

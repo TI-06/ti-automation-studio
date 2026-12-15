@@ -1,4 +1,5 @@
 import * as XLSX from 'xlsx';
+import { assertCsvTextSafe } from '../csv-safety';
 import type { DiffEntry, DiffResult } from './types';
 
 export interface ExportMetadata {
@@ -90,8 +91,9 @@ function csvField(value: unknown): string {
   return `"${text.replaceAll('"', '""')}"`;
 }
 
-export function exportDiffCsv(diffs: DiffEntry[]): Blob {
+export function exportDiffCsv(diffs: DiffEntry[], preserveRaw = false): Blob {
   const rows = diffRows(diffs);
+  if (!preserveRaw) assertCsvTextSafe(rows);
   const csv = rows.map((row) => row.map(csvField).join(',')).join('\r\n');
   return new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8' });
 }
