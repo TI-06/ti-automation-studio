@@ -52,7 +52,7 @@ function japaneseError(error: unknown): ExcelDiffWorkerResponse {
     };
   }
 
-  if (/空欄|重複|100,000行|見つかりません/.test(raw)) {
+  if (/空欄|重複|100,000行|200万セル|セル範囲|見つかりません/.test(raw)) {
     return { type: 'error', title: '比較条件を確認してください', message: raw };
   }
 

@@ -1,4 +1,5 @@
 import * as XLSX from 'xlsx';
+import { checkedSheetArea, checkedRowWidth } from '../sheet-range';
 import type { CleanerCellValue, CleanerDataset } from './types';
 
 export const CLEANER_MAX_FILE_BYTES = 20 * 1024 * 1024;
@@ -80,7 +81,7 @@ function datasetFromRows(rows: unknown[][], sheetName: string): CleanerDataset {
     throw new Error('100,000行を超えるデータは処理できません。行数を減らしてからもう一度お試しください。');
   }
 
-  const width = Math.max(headerRow.length, ...dataRows.map((row) => row.length), 0);
+  const width = checkedRowWidth(rows);
   const columns = Array.from({ length: width }, (_, index) => ({
     id: `column-${index + 1}`,
     name: normalizeHeader(headerRow[index], index),
@@ -107,6 +108,7 @@ export function parseCsvBytes(bytes: Uint8Array, encoding: 'utf-8' | 'shift_jis'
   const firstSheetName = workbook.SheetNames[0] ?? 'CSV';
   const sheet = workbook.Sheets[firstSheetName];
   if (!sheet) return { sheetName: 'CSV', columns: [], rows: [] };
+  checkedSheetArea(sheet);
   const rows = XLSX.utils.sheet_to_json<unknown[]>(sheet, {
     header: 1,
     raw: true,
@@ -135,6 +137,7 @@ export function parseExcelBuffer(
   const sheet = workbook.Sheets[selectedSheet];
   if (!sheet) throw new Error(`${fileName} の「${selectedSheet}」シートを読み込めませんでした。`);
 
+  checkedSheetArea(sheet);
   const rows = XLSX.utils.sheet_to_json<unknown[]>(sheet, {
     header: 1,
     raw: true,

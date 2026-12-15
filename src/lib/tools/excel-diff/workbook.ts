@@ -1,4 +1,5 @@
 import * as XLSX from 'xlsx';
+import { checkedWorkbookArea } from '../sheet-range';
 import type { CellPrimitive, NormalizedSheet, NormalizedWorkbook } from './types';
 
 export const MAX_EXCEL_FILE_BYTES = 20 * 1024 * 1024;
@@ -99,6 +100,8 @@ export function parseWorkbook(buffer: ArrayBuffer, fileName: string): Normalized
     cellDates: true,
   });
 
+  // Check all sheets before allocating dense arrays, including the leading empty area.
+  checkedWorkbookArea(workbook.SheetNames.map(name => workbook.Sheets[name]));
   const sheets = workbook.SheetNames.map((name) => normalizeSheet(name, workbook.Sheets[name]));
 
   return {
