@@ -127,3 +127,23 @@ describe('Excel差分比較', () => {
     ]);
   });
 });
+
+describe('比較の正確性と既存仕様',()=>{
+  it('複合キーに区切り文字を含んでも異なる行を誤って重複扱いしない',()=>{
+    const wb=makeWorkbook('売上',[['A','B','金額'],['x\u001fy','z',10],['x','y\u001fz',20]]);
+    expect(validateKeyColumns(wb.sheets[0],['A','B']).valid).toBe(true);
+    const after=makeWorkbook('売上',[['A','B','金額'],['x','y\u001fz',21],['x\u001fy','z',10]]);
+    const r=compareWorkbooks(wb,after,{mode:'key-columns',sheetName:'売上',keyColumns:['A','B']});
+    expect(r.summary.changed).toBe(1);
+    expect(r.diffs[0].afterValue).toBe(21);
+  });
+  it('重複列名による誤比較を止める',()=>{
+    const wb=makeWorkbook('売上',[['ID','金額','金額'],['A',10,20]]);
+    expect(()=>compareWorkbooks(wb,wb,{mode:'row-number',sheetName:'売上',keyColumns:[]})).toThrow('列名に重複');
+  });
+  it('同じ数式の保存済み計算値だけの差は従来通り無視する',()=>{
+    const a=makeWorkbook('売上',[['ID','合計'],['A',10]],{B2:'1+2'});
+    const b=makeWorkbook('売上',[['ID','合計'],['A',20]],{B2:'1+2'});
+    expect(compareWorkbooks(a,b,{mode:'row-number',sheetName:'売上',keyColumns:[]}).diffs).toEqual([]);
+  });
+});

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { exportDiffCsv, exportDiffWorkbook } from '../src/lib/tools/excel-diff/export';
 import { createSampleFiles } from '../src/lib/tools/excel-diff/sample';
 import type { DiffResult } from '../src/lib/tools/excel-diff/types';
-import { parseWorkbook, validateExcelFile } from '../src/lib/tools/excel-diff/workbook';
+import { inspectWorkbook, parseWorkbook, validateExcelFile } from '../src/lib/tools/excel-diff/workbook';
 
 describe('Excel読込', () => {
   it('20MB超を処理前に拒否する', () => {
@@ -85,5 +85,32 @@ describe('サンプルファイル', () => {
     expect(beforeWorkbook.sheetNames).toContain('売上');
     expect(afterWorkbook.sheetNames).toContain('売上');
     expect(afterWorkbook.sheets[0].rowCount).toBeGreaterThan(beforeWorkbook.sheets[0].rowCount - 2);
+  });
+});
+
+describe('選択時の軽量な情報取得', () => {
+  it('シート寸法・見出し・空白・数式の既存結果を維持する', () => {
+    const wb=XLSX.utils.book_new();
+    const sheet=XLSX.utils.aoa_to_sheet([['コード',null,'合計'],['0001',null,20]]);
+    sheet.C2={t:'n',v:20,f:'10*2'};
+    sheet['!ref']='A1:J100';
+    XLSX.utils.book_append_sheet(wb,sheet,'一覧');
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([]),'空');
+    const bytes=XLSX.write(wb,{type:'array',bookType:'xlsx'}) as ArrayBuffer;
+    const normalized=parseWorkbook(bytes,'sample.xlsx');
+    const info=inspectWorkbook(bytes,'sample.xlsx');
+    expect(info.sheetNames).toEqual(normalized.sheetNames);
+    expect(info.sheets.map(({large,...x})=>x)).toEqual(normalized.sheets.map(({name,rowCount,columnCount,headers})=>({name,rowCount,columnCount,headers})));
+    expect(normalized.sheets[0].rows[1].slice(0,3)).toEqual(['0001',null,20]);
+    expect(normalized.sheets[0].rows[99]).toEqual(Array(10).fill(null));
+    expect(normalized.sheets[0].cells.C2.formula).toBe('10*2');
+  });
+  it('選択時にも行数制限とセル範囲制限を適用する', () => {
+    const wb=XLSX.utils.book_new();
+    const sheet=XLSX.utils.aoa_to_sheet([['ID']]);
+    sheet['!ref']='A1:A100001';
+    XLSX.utils.book_append_sheet(wb,sheet,'一覧');
+    const bytes=XLSX.write(wb,{type:'array',bookType:'xlsx'}) as ArrayBuffer;
+    expect(()=>inspectWorkbook(bytes,'large.xlsx')).toThrow('100,000行');
   });
 });

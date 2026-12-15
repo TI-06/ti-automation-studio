@@ -1,6 +1,6 @@
 import * as XLSX from 'xlsx';
 import { checkedWorkbookArea } from '../sheet-range';
-import type { CellPrimitive, NormalizedSheet, NormalizedWorkbook } from './types';
+import type { CellPrimitive, NormalizedSheet, NormalizedWorkbook, WorkbookInspection } from './types';
 
 export const MAX_EXCEL_FILE_BYTES = 20 * 1024 * 1024;
 export const MAX_EXCEL_ROWS = 100_000;
@@ -63,18 +63,18 @@ function normalizeSheet(name: string, worksheet: XLSX.WorkSheet): NormalizedShee
   const cells: Record<string, { value: CellPrimitive; formula?: string }> = {};
   const formulas: Record<string, string> = {};
 
-  for (let rowIndex = 0; rowIndex < rowCount; rowIndex += 1) {
-    for (let columnIndex = 0; columnIndex < columnCount; columnIndex += 1) {
-      const address = XLSX.utils.encode_cell({ r: rowIndex, c: columnIndex });
-      const cell = worksheet[address] as XLSX.CellObject | undefined;
-      if (!cell) continue;
-
-      const value = normalizeCellValue(cell.v);
-      const formula = typeof cell.f === 'string' ? cell.f : undefined;
-      rows[rowIndex][columnIndex] = value;
-      cells[address] = formula ? { value, formula } : { value };
-      if (formula) formulas[address] = formula;
-    }
+  // Sparse SheetJS worksheet: visit actual cells instead of every coordinate in !ref.
+  for (const address in worksheet) {
+    if (!Object.prototype.hasOwnProperty.call(worksheet, address) || !/^[A-Z]+[1-9][0-9]*$/.test(address)) continue;
+    const { r, c } = XLSX.utils.decode_cell(address);
+    if (r < 0 || c < 0 || r >= rowCount || c >= columnCount) continue;
+    const cell = worksheet[address] as XLSX.CellObject | undefined;
+    if (!cell) continue;
+    const value = normalizeCellValue(cell.v);
+    const formula = typeof cell.f === 'string' ? cell.f : undefined;
+    rows[r][c] = value;
+    cells[address] = formula ? { value, formula } : { value };
+    if (formula) formulas[address] = formula;
   }
 
   const headers = (rows[0] ?? []).map((value, index) => {
@@ -93,15 +93,49 @@ function normalizeSheet(name: string, worksheet: XLSX.WorkSheet): NormalizedShee
   };
 }
 
-export function parseWorkbook(buffer: ArrayBuffer, fileName: string): NormalizedWorkbook {
+function readCheckedWorkbook(buffer: ArrayBuffer): XLSX.WorkBook {
   const workbook = XLSX.read(buffer, {
     type: 'array',
     cellFormula: true,
     cellDates: true,
+    dense: false,
   });
 
   // Check all sheets before allocating dense arrays, including the leading empty area.
   checkedWorkbookArea(workbook.SheetNames.map(name => workbook.Sheets[name]));
+  // Keep the row limit even during metadata-only inspection.
+  for (const name of workbook.SheetNames) {
+    const ref = workbook.Sheets[name]['!ref'];
+    if (ref && XLSX.utils.decode_range(ref).e.r + 1 > MAX_EXCEL_ROWS) {
+      throw new Error('このシートは100,000行を超えているため比較できません。');
+    }
+  }
+  return workbook;
+}
+
+/** File selection only needs dimensions and first-row headers, not normalized data. */
+export function inspectWorkbook(buffer: ArrayBuffer, fileName: string): WorkbookInspection {
+  const workbook = readCheckedWorkbook(buffer);
+  return {
+    fileName,
+    sheetNames: [...workbook.SheetNames],
+    sheets: workbook.SheetNames.map(name => {
+      const sheet = workbook.Sheets[name];
+      const ref = sheet['!ref'];
+      const end = ref ? XLSX.utils.decode_range(ref).e : {r: -1, c: -1};
+      const rowCount = end.r + 1;
+      const columnCount = end.c + 1;
+      const headers = Array.from({length: columnCount}, (_, c) => {
+        const value = normalizeCellValue(sheet[XLSX.utils.encode_cell({r:0,c})]?.v);
+        return (value == null ? '' : String(value).trim()) || `列${c+1}`;
+      });
+      return { name, rowCount, columnCount, headers, large: rowCount > LARGE_EXCEL_ROWS };
+    }),
+  };
+}
+
+export function parseWorkbook(buffer: ArrayBuffer, fileName: string): NormalizedWorkbook {
+  const workbook = readCheckedWorkbook(buffer);
   const sheets = workbook.SheetNames.map((name) => normalizeSheet(name, workbook.Sheets[name]));
 
   return {
