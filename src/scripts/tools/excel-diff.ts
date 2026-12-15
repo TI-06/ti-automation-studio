@@ -1,4 +1,5 @@
 import { exportDiffCsv, exportDiffWorkbook } from '../../lib/tools/excel-diff/export';
+import { CsvFormulaRiskError, CSV_RAW_CONFIRMATION } from '../../lib/tools/csv-safety';
 import { createSampleFiles } from '../../lib/tools/excel-diff/sample';
 import type {
   CompareOptions,
@@ -571,7 +572,20 @@ if (root) {
 
   function exportCsv(): void {
     if (!state.result) return;
-    downloadBlob(exportDiffCsv(filteredDiffs()), `excel-diff-${outputTimestamp()}.csv`);
+    const diffs = filteredDiffs();
+    try {
+      let blob: Blob;
+      try {
+        blob = exportDiffCsv(diffs);
+      } catch (error) {
+        if (!(error instanceof CsvFormulaRiskError)) throw error;
+        if (!window.confirm(CSV_RAW_CONFIRMATION)) return;
+        blob = exportDiffCsv(diffs, true);
+      }
+      downloadBlob(blob, `excel-diff-${outputTimestamp()}.csv`);
+    } catch {
+      showError('CSVを保存できませんでした。Excel形式での保存もお試しください。');
+    }
   }
 
   function resetAll(): void {

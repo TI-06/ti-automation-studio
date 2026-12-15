@@ -1,5 +1,6 @@
 import { duplicateRowsToDelete, findDuplicateGroups } from '../../lib/tools/data-cleaner/duplicates';
 import { exportCleanerCsv, exportCleanerWorkbook, summarizeCleaning } from '../../lib/tools/data-cleaner/export';
+import { CsvFormulaRiskError, CSV_RAW_CONFIRMATION } from '../../lib/tools/csv-safety';
 import {
   CLEANER_LARGE_ROWS,
   detectCsvEncoding,
@@ -974,8 +975,18 @@ if (root) {
   function exportCsv(): void {
     if (!state.dataset) return;
     clearError();
+    const dataset = state.dataset;
+    const encoding = exportEncoding.value as CleanerCsvEncoding;
     try {
-      downloadBlob(exportCleanerCsv(state.dataset, exportEncoding.value as CleanerCsvEncoding), `${baseOutputName()}-整理済み-${outputTimestamp()}.csv`);
+      let blob: Blob;
+      try {
+        blob = exportCleanerCsv(dataset, encoding);
+      } catch (error) {
+        if (!(error instanceof CsvFormulaRiskError)) throw error;
+        if (!window.confirm(CSV_RAW_CONFIRMATION)) return;
+        blob = exportCleanerCsv(dataset, encoding, true);
+      }
+      downloadBlob(blob, `${baseOutputName()}-整理済み-${outputTimestamp()}.csv`);
     } catch {
       showError('CSVを保存できませんでした。Shift_JISで保存する場合は、UTF-8を選び直してお試しください。');
     }
