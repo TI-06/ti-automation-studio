@@ -144,7 +144,15 @@ const faqs = [
     <div class="container">
       <div class="benefits-heading"><p class="eyebrow">ご相談いただけること</p><h2>Excelの修正から、社内システムの開発まで。</h2></div>
       <div class="benefit-grid">
-        <a class="benefit-item" href="/services/excel-automation/"><span class="benefit-icon" aria-hidden="true"><Icon name="spreadsheet" size={24} /></span><h3>ExcelやGASの修正</h3><p>エラー、転記、集計、帳票作成。今のファイルを残した改修にも対応します。</p><span class="benefit-link">詳しく見る ↗</span></a>
+        <div class="benefit-item">
+          <span class="benefit-icon" aria-hidden="true"><Icon name="spreadsheet" size={24} /></span>
+          <h3>ExcelやGASの修正</h3>
+          <p>マクロが途中で止まる、スプレッドシートからメールが届かない。今のファイルを調べて原因を探します。</p>
+          <div class="repair-options">
+            <a href="/services/vba-repair">Excelマクロ・VBAの修正 →</a>
+            <a href="/services/gas-repair">GASの修正 →</a>
+          </div>
+        </div>
         <a class="benefit-item" href="/works"><span class="benefit-icon" aria-hidden="true"><Icon name="monitor" size={24} /></span><h3>社内で使うシステムの開発</h3><p>請求、在庫、車両、受講者など。入力から検索、承認まで業務に合わせます。</p><span class="benefit-link">開発事例を見る ↗</span></a>
         <a class="benefit-item" href="/contact"><span class="benefit-icon" aria-hidden="true"><Icon name="workflow" size={24} /></span><h3>運用に合わせた追加改修</h3><p>動かし始めてからの改善や、使いにくい画面の見直しも相談できます。</p><span class="benefit-link">相談する ↗</span></a>
       </div>
@@ -355,6 +363,9 @@ const faqs = [
 </BaseLayout>
 
 <style>
+  .repair-options { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: auto; }
+  .repair-options a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .repair-options a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   .request-grid, .home-price-grid {
     display: grid;
     gap: 14px;
