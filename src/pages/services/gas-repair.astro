@@ -15,7 +15,7 @@ import RepairServicePage from '../../components/RepairServicePage.astro';
   ]}
   scopes={[
     { title: '実行エラー・権限エラーの修正', description: '例外ログ、権限、トリガー、API仕様変更などを確認し、停止原因を切り分けます。' },
-    { title: '実行時間・処理速度の改善', description: 'Spreadsheetへの細かな読み書きや重複取得を減らし、バッチ処理・キャッシュなどで負荷を整理します。' },
+    { title: '実行時間・処理速度の改善', description: '一覧を開くたびに商品ごとにシートを読んでいないか、呼び出し回数を計測します。一括取得に変更した後は価格変更が反映されるかも確認します。' },
     { title: '既存GASへの機能追加', description: 'メール通知、PDF生成、Drive保存、Webアプリ画面、外部API連携などを既存運用へ追加します。' },
     { title: '運用・保守設定の整理', description: 'トリガー、Script Properties、権限、ログ確認方法など、運用担当者が追える状態へ整えます。' },
   ]}

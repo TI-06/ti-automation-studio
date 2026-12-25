@@ -77,9 +77,9 @@ describe('Google Search Console向けサイトマップ', () => {
 
   it('本文の更新が確認できたURLにだけ正確なlastmodを付ける', async () => {
     const { xml } = await getSitemap();
-    expect(xml).toContain(`<loc>${SITE}/solutions/excel-multiple-files-aggregation/</loc>\n    <lastmod>2026-12-12</lastmod>`);
-    expect(xml).toContain(`<loc>${SITE}/stories/vehicle-register-first/</loc>\n    <lastmod>2026-12-12</lastmod>`);
-    for (const path of ['/', '/tools', '/solutions/']) {
+    expect(xml).toContain(`<loc>${SITE}/solutions/excel-multiple-files-aggregation/</loc>\n    <lastmod>2026-12-25</lastmod>`);
+    expect(xml).toContain(`<loc>${SITE}/stories/vehicle-register-first/</loc>\n    <lastmod>2026-12-25</lastmod>`);
+    for (const path of ['/', '/tools', '/solutions/', '/about', '/works/learner-progress-management', '/services/vba-repair', '/stories/', '/tools/excel-diff']) {
       expect(xml).toContain(`<loc>${SITE}${path}</loc>\n    <lastmod>2026-12-25</lastmod>`);
     }
     expect(xml).toContain(`<loc>${SITE}/price</loc>\n  </url>`);
