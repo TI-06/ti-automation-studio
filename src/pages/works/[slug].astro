@@ -8,6 +8,49 @@ const { slug } = Astro.params;
 const workIndex = works.findIndex((item) => item.slug === slug);
 const work = works[workIndex];
 if (!work) return Astro.redirect('/works');
+const fieldNotes: Record<string, [string, string, string]> = {
+  "workflow-report-system": [
+    "差戻しのあと、どの請求書を見ているか",
+    "請求と経費精算では、提出・承認・差戻しを画面で扱えるようにしました。悩むのは、差戻し前に開いたPDFと修正後の画面が同時に手元にあるときです。",
+    "例えば交通費だけを修正して再提出します。申請者の一覧、承認者の確認画面、再出力したPDFを並べ、金額と状態がどの時点のものか追えるかを確かめます。"
+  ],
+  "inventory-product-tool": [
+    "Excelの並べ替えで、写真まで入れ替わらないか",
+    "商品画像はWebで見たい。一方、価格をまとめて変更するときはExcelが便利です。そこで、画像を確認する画面とExcelの一括編集を併用できるようにしました。",
+    "確認には、名前が同じで色だけ違う商品を2件用意します。Excelで順番を逆にして片方だけ価格を変更し、取り込み後に商品コード・色・画像・価格の組み合わせを確認します。"
+  ],
+  "ec-api-integration": [
+    "登録ボタンをもう一度押してよいのはいつか",
+    "商品登録では、送信するデータの変換と、結果を記録する処理を分けました。必須項目の不足で断られた商品と、送信後に返答が途切れた商品では、次に取る手順が違います。",
+    "後者は既に登録済みかもしれません。再送の前に商品コードで登録先を調べ、登録済みなら結果だけを照合します。確認できない商品は自動再送の対象から外して担当者に回す、という判断ができます。"
+  ],
+  "excel-business-application": [
+    "合計が同じでも、明細を比べる理由",
+    "既存ブックの計算を残し、入力と再計算をボタンにまとめました。こうした改修で気になるのは、合計が一致しても途中の計算が変わることです。",
+    "検算例として、端数を含む明細を2行用意します。各行で丸めてから足す場合と、合計後に丸める場合を比べ、旧版がどちらの順番で処理しているかを確かめます。"
+  ],
+  "pdf-document-automation": [
+    "最終ページに合計欄だけ残ったら",
+    "帳票の自動作成では、明細数に応じた改ページとファイル名の設定をまとめました。明細が全部印刷できても、合計欄だけ別紙になると確認に手間がかかります。",
+    "例えば1ページに明細が10行入る様式なら、9行・10行・11行で出力します。最後の行に長い品名を入れ、折り返したときも品名と金額が同じページに残るかを見ます。"
+  ],
+  "bulk-data-processing": [
+    "エラーの1行を直したあと、何を再実行するか",
+    "一括変換では、確認が必要な行を正常な行から分けました。元の表と出力の行番号は、1件除外しただけでもずれます。",
+    "例えば入力100件のうち1件を保留にしたら、まず出力99件と保留1件を照合します。修正した1件を追加する方法と、100件全部を作り直す方法を混ぜると、正常だった99件まで重複します。"
+  ],
+  "learner-progress-management": [
+    "受講日を変更したら、残席はどう動くか",
+    "受講者管理では、講師用の一覧を拠点別・受講日順にし、申込時の残席計算と手動調整を併用できるようにしました。変更のときは、一覧と残席の両方に目を向けます。",
+    "例えば月曜から水曜へ1人移す場合、月曜の残席は1増え、水曜は1減ります。元の日の名簿から消えたか、変更先に1人だけ載ったか、別の理由で手動調整した枠が残っているかも確認します。"
+  ],
+  "construction-site-operations": [
+    "翌週に同じ作業を入れるとき、何を引き継ぐか",
+    "工程表の現場名・協力会社・作業内容を日々の帳票に利用しました。似た作業が翌週も続くと、入力し直す手間と、前回の情報を残しすぎる心配が両方出てきます。",
+    "確認例は、同じ現場で担当者だけが交代する日です。日付と担当者を変え、当日分の帳票と前週に保存したPDFを見比べます。前週の確認結果まで当日分に引き継いでいないかも見ます。"
+  ]
+};
+const fieldNote = fieldNotes[work.slug];
 const caseNumber = String(workIndex + 1).padStart(2, '0');
 const relatedGuides = solutions.filter((item) => item.relatedWorkSlugs.includes(work.slug)).slice(0, 4);
 const workUrl = Astro.site ? new URL(`/works/${work.slug}`, Astro.site).toString() : `/works/${work.slug}`;
@@ -79,7 +122,14 @@ const breadcrumbData = {
           <p class="detail-lead">{work.overview}</p>
         </section>
 
-        <section class="detail-section"><p class="detail-section-label">ご相談時の課題</p><h2>課題</h2><p>{work.problem}</p></section>
+        {fieldNote && (
+          <section class="detail-section">
+            <p class="detail-section-label">設計の背景と確認例</p>
+            <h2>{fieldNote[0]}</h2>
+            <p>{fieldNote[1]}</p>
+            <p>{fieldNote[2]}</p>
+          </section>
+        )}
 
         <section class="detail-section">
           <p class="detail-section-label">対応した内容</p><h2>対応内容</h2>
