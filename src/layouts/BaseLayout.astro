@@ -273,6 +273,19 @@ const structuredDataItems = [...sharedStructuredData, ...pageStructuredData];
       }
     </style>
     <script>
+      // Keep the local brand mark available when the profile CDN is unreachable.
+      document.querySelectorAll<HTMLImageElement>('.brand-avatar img').forEach((image) => {
+        const useLocalMark = () => {
+          image.alt = 'TI AUTOMATION STUDIO';
+          image.src = '/favicon.svg';
+        };
+        if (image.complete) {
+          if (!image.naturalWidth) useLocalMark();
+        } else {
+          image.addEventListener('error', useLocalMark, { once: true });
+        }
+      });
+
       const mobileMenu = document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
       if (mobileMenu) {
         document.addEventListener('keydown', (event) => {
