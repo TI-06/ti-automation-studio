@@ -52,6 +52,7 @@ const schema=[
           block.type==='figure'?<figure class="story-figure"><img src={block.src} alt={block.alt} width="1200" height="675" loading="lazy" decoding="async"/><figcaption>{block.caption}</figcaption></figure>:
           block.type==='table'?<div class="story-table-wrap" role="region" aria-label="記事中の比較表" tabindex="0"><table><thead><tr>{block.columns.map(c=><th scope="col">{c}</th>)}</tr></thead><tbody>{block.rows.map(row=><tr>{row.map(cell=><td>{cell}</td>)}</tr>)}</tbody></table></div>:null
         )}
+        {story.slug === 'csv-import-stops' && <p>同じ商品コードでも倉庫が違えば別の在庫です。<a href="/solutions/#stock-check"><u>4行の在庫CSVで、二重に取り込んだ行だけを見分ける練習ができます。</u></a></p>}
         <div class="story-end-of-article">
           <p>この記事が役に立ちそうな方へ</p>
           <a href="/stories/">ほかの読みものを見る <span aria-hidden="true">↗</span></a>
