@@ -1,3 +1,4 @@
+import { countTool } from '../../../lib/tool-events';
 import { formatDashboardNumber } from '../../../lib/tools/dashboard-builder/aggregate';
 import { buildInitialDashboardWidgets } from '../../../lib/tools/dashboard-builder/auto-layout';
 import {
@@ -624,7 +625,7 @@ export function initDashboardBuilder(appRoot: HTMLElement): void {
     renderSummary();
     renderWidgets();
     renderDataTable();
-    if (state.dataset && state.widgets.length > 0) resultCta.show();
+    if (state.dataset && state.widgets.length > 0) { resultCta.show(); countTool('dashboard-builder', state.format === 'sample' ? 'sample' : 'result'); }
     else resultCta.hide();
     setBusy(false);
     hideProgress();

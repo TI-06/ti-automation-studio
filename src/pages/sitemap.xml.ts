@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { checks } from '../data/file-checks';
 import { services } from '../data/services';
 import { works } from '../data/works';
 import { solutions } from '../data/solutions';
@@ -29,6 +30,7 @@ const escapeXml = (value: string) =>
 const collectPaths = () => {
   const paths = new Set<string>([
     ...coreCanonicalPaths,
+    ...Object.keys(checks).map(slug => '/tools/'+slug),
     ...standaloneServicePaths,
     ...services.map((service) => `/services/${service.slug}/`),
     ...works.map((work) => `/works/${work.slug}`),

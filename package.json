@@ -17,10 +17,12 @@
   "dependencies": {
     "@astrojs/cloudflare": "14.4.11",
     "@astrojs/sitemap": "latest",
+    "@zip.js/zip.js": "2.29.0",
     "astro": "7.5.0",
     "chart.js": "latest",
     "encoding-japanese": "2.2.0",
     "html-to-image": "latest",
+    "saxes": "6.0.0",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {

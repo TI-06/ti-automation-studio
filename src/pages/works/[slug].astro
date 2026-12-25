@@ -1,4 +1,5 @@
 ---
+import WeeklyDemo from '../../components/WeeklyDemo.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { works } from '../../data/works';
 import { solutions } from '../../data/solutions';
@@ -122,6 +123,7 @@ const breadcrumbData = {
           <p class="detail-lead">{work.overview}</p>
         </section>
 
+        {work.slug === 'construction-site-operations' && <WeeklyDemo />}
         {fieldNote && (
           <section class="detail-section">
             <p class="detail-section-label">設計の背景と確認例</p>

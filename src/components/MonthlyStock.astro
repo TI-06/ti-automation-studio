@@ -44,6 +44,7 @@
   @media(max-width:600px){.inputs{grid-template-columns:1fr}.actions button{width:100%}}
 </style>
 <script>
+  import {countTool} from '../lib/tool-events';
   import {compareStock} from '../lib/monthly-stock';
   const root = document.querySelector<HTMLElement>('#monthly-stock')!;
   const [before,after] = root.querySelectorAll('textarea');
@@ -75,6 +76,7 @@
       }
       output.textContent = '先月 ' + prev + ' → 今月 ' + now + '　前月差 ' + signed(now-prev) + '　片方の月だけにある商品 ' + missing + '件';
       result.hidden = false;
+      countTool('monthly-stock', before.value === before.defaultValue && after.value === after.defaultValue ? 'sample' : 'result');
     } catch(e){output.textContent = e instanceof Error ? e.message : '入力内容を確認してください。';}
     output.scrollIntoView({block:'center'});
   });
