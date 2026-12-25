@@ -32,8 +32,8 @@ const structuredData = {
     <div class="container reveal">
       <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">トップ</a><span>／</span><span>業務自動化のヒント</span></nav>
       <p class="eyebrow">技術ガイド</p>
-      <h1 class="section-title">技術別の業務自動化ガイド</h1>
-      <p class="section-lead">「この作業はどう自動化する？」「どの方法を選べばいい？」を、Excel・VBA・GAS・Python・APIなどの実務目線で整理します。20本のガイドを5つのテーマに分け、方法だけでなく、向いているケース、費用の考え方、失敗しやすいポイントまでまとめています。</p>
+      <h1 class="section-title">Excel・GAS・Pythonで業務を自動化するには</h1>
+      <p class="section-lead">毎月の集計なら、まず元のファイルを見てください。各支店から同じ形式のExcelが届くなら<a href="/solutions/excel-multiple-files-aggregation/"><u>複数ファイルの集計方法</u></a>、取引先ごとにCSVの列の順番が違うなら<a href="/solutions/csv-bulk-processing/"><u>CSVの一括処理と列の整理</u></a>が参考になります。</p>
       <nav class="cluster-nav" aria-label="ガイドのテーマ">
         {solutionClusters.map((cluster) => <a href={`#cluster-${cluster.key}`}>{cluster.label}</a>)}
       </nav>
@@ -42,7 +42,7 @@ const structuredData = {
 
   <section class="section-tight guide-tool-entry">
     <div class="container">
-      <h2 class="section-title">まずは手元の作業を無料ツールで試す</h2>
+      <h2 class="section-title">Excel・CSVの作業を無料で試す</h2>
       <p>Excelの変更箇所を確認する、表記をそろえる、集計する、作業時間を見積もる。いま困っている作業から選べます。登録不要で、ファイルはブラウザ内で処理します。</p>
       <div class="guide-tool-grid">
         {publishedTools.map(tool => <a href={tool.href}><strong>{tool.title}</strong><span>{tool.description}</span></a>)}
@@ -59,6 +59,8 @@ const structuredData = {
             <div><p class="eyebrow">テーマ別</p><h2 class="section-title">{cluster.label}</h2></div>
             <p>{cluster.description}</p>
           </div>
+          {cluster.key === 'excel' && <p class="repair-route">今のマクロが止まる場合は、<a href="/services/vba-repair"><u>Excelマクロ・VBAの修正内容</u></a>をご覧ください。</p>}
+          {cluster.key === 'gas' && <p class="repair-route">自動メールが届かない場合は、<a href="/services/gas-repair"><u>GASのエラー修正と調査の流れ</u></a>を確認できます。</p>}
           <div class="solution-grid">
             {clusterSolutions.map((solution) => (
               <a class="solution-card" href={`/solutions/${solution.slug}/`}>
@@ -68,7 +70,7 @@ const structuredData = {
                   <span>{solution.searchIntent === 'commercial' ? '依頼・費用' : '方法・解説'}</span>
                 </div>
                 <h3>{solution.title}</h3>
-                <p class="solution-card-visual-note">記事ごとの図解と具体例あり</p>
+                
                 <p>{solution.description}</p>
                 <span class="solution-link">詳しく読む →</span>
               </a>
@@ -101,6 +103,7 @@ const structuredData = {
 </BaseLayout>
 
 <style>
+  .repair-route { margin: 0 0 1.25rem; line-height: 1.8; }
   .guide-tool-entry p { color: var(--muted); line-height: 1.8; }
   .guide-tool-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 18px; }
   .guide-tool-grid a { display: grid; gap: 7px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; overflow-wrap: anywhere; }
