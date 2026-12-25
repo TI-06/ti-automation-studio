@@ -1,0 +1,65 @@
+<section id="weekly-demo" class="detail-section">
+  <p class="detail-section-label">操作デモ　／　架空の現場</p>
+  <h2>翌週の予定を作ってみる</h2>
+  <p>青葉ビルの内装工事を例に、担当者が交代する週を試せます。今週の作業名を引き継ぎ、確認結果は翌週に持ち越しません。</p>
+  <div class="weeks">
+    <div>
+      <strong>今週　6月7日（月）</strong>
+      <p>担当　佐藤</p>
+      <label><input type="checkbox" checked /> 資材の搬入 <small>完了</small></label>
+      <label><input type="checkbox" checked /> 壁下地の確認 <small>未完了</small></label>
+      <label><input type="checkbox" /> 養生の撤去 <small>未完了</small></label>
+    </div>
+    <div>
+      <strong>翌週　6月14日（月）</strong>
+      <label>担当者 <select><option>鈴木</option><option>佐藤</option><option>田中</option></select></label>
+      <div aria-live="polite" data-plan></div>
+    </div>
+  </div>
+  <p class="guide">翌週にも行う作業にチェックを入れてください。</p>
+  <button type="button" class="btn btn-primary">選んだ作業を翌週にコピー</button>
+  <button type="button" class="restart">最初に戻す</button>
+  <p><small>実績をもとにした説明用のデモです。予定は保存されません。</small></p>
+  <a href="/contact?source=schedule-demo">自社の工程表や担当者の割り振りを相談する →</a>
+</section>
+<style>
+  #weekly-demo{scroll-margin-top:100px}
+  .weeks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+  .weeks>div{padding:16px;background:#f1f5fa;color:#153451;border:1px solid #cbdae6;border-radius:12px}
+  .weeks>div+div{background:#eef9f4;border-color:#b6d8cc}
+  .weeks label,.weeks [data-plan] :global(div){display:block;padding:10px 0;border-bottom:1px solid #cddcd9}
+  .weeks input{width:18px;height:18px;vertical-align:middle}
+  .weeks small{font-weight:700;white-space:nowrap}
+  .weeks select{font-size:16px;background:#fff;color:#153451;border:1px solid #9baebd;padding:6px;border-radius:6px}
+  #weekly-demo button{cursor:pointer;white-space:normal;max-width:100%;margin:4px 0}
+  .restart{background:none;color:inherit;border:0;padding:12px;text-decoration:underline}
+  #weekly-demo a{display:block;text-decoration:underline;padding-top:12px}
+  @media(max-width:760px){.weeks{grid-template-columns:1fr}}
+</style>
+<script>
+  import {countTool} from '../lib/tool-events';
+  const demo=document.querySelector<HTMLElement>('#weekly-demo');
+  if(demo){
+    const boxes=[...demo.querySelectorAll('input')];
+    const owner=demo.querySelector('select')!;
+    const plan=demo.querySelector<HTMLElement>('[data-plan]')!;
+    const clear=()=>{plan.textContent='コピー前です';};
+    demo.onchange=clear;
+    demo.querySelector('.restart')!.addEventListener('click',()=>{
+      boxes.forEach(b=>b.checked=b.defaultChecked);
+      owner.selectedIndex=0;clear();
+    });
+    demo.querySelector('button')!.addEventListener('click',()=>{
+      const selected=boxes.filter(b=>b.checked);
+      if(!selected.length){plan.textContent='今週の作業を選んでください。';return;}
+      plan.textContent=owner.value+'さんの予定　'+selected.length+'件';
+      for(const box of selected){
+        const row=document.createElement('div');
+        row.textContent=box.nextSibling?.textContent?.trim()+'　未確認';
+        plan.append(row);
+      }
+      countTool('schedule-demo','sample');
+    });
+    clear();
+  }
+</script>

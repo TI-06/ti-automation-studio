@@ -6,7 +6,7 @@ import {
 } from '../src/data/tool-conversion';
 
 describe('公開ツール相談導線設定', () => {
-  it('許可した5sourceだけを受け付ける', () => {
+  it('許可した送信元だけを受け付ける', () => {
     expect(parseToolSource('monthly-stock')).toBe('monthly-stock');
     expect(parseToolSource('excel-diff')).toBe('excel-diff');
     expect(parseToolSource('data-cleaner')).toBe('data-cleaner');

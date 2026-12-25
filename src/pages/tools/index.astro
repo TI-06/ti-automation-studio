@@ -1,4 +1,5 @@
 ---
+import {checks} from '../../data/file-checks';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { publishedTools } from '../../data/tools';
 import '../../styles/tool-app.css';
@@ -50,12 +51,21 @@ const structuredData = {
           <a href="/tools/automation-diagnosis"><span>業務自動化の診断</span><small>毎日繰り返す転記に年間何時間かかるか調べる</small></a>
         </div>
       </nav>
+      <div class="tools-purpose-nav file-checks">
+        <h2>ファイルの不具合を調べる</h2>
+        <div class="tools-purpose-grid">
+          {Object.entries(checks).map(([slug,item])=><a href={'/tools/'+slug}><span>{item.short}</span><small>{item.intro}</small></a>)}
+          <a href="/works/construction-site-operations#weekly-demo"><span>工程管理の操作デモ</span><small>翌週の作業を選び、担当者を交代して予定を作る</small></a>
+        </div>
+      </div>
       <div class="demo-links">
         <strong>手元のファイルなしで試す</strong>
         {publishedTools.map(tool => <a href={tool.href + '#sample'}>{shortToolTitles[tool.slug]}</a>)}
         <a href="/solutions/#monthly-stock">在庫の前月差を調べる</a>
       </div>
       <style>
+        .file-checks{margin-top:18px}
+        .file-checks h2{font-size:1.1rem;margin-bottom:12px}
         .demo-links{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-top:18px;font-size:.95rem}
         .demo-links a{padding:10px 0;color:#126453;text-decoration:underline;text-underline-offset:4px}
       </style>

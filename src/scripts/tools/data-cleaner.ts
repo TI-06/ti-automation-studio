@@ -1,3 +1,4 @@
+import { countTool } from '../../lib/tool-events';
 import { duplicateRowsToDelete, findDuplicateGroups } from '../../lib/tools/data-cleaner/duplicates';
 import { exportCleanerCsv, exportCleanerWorkbook, summarizeCleaning } from '../../lib/tools/data-cleaner/export';
 import { CsvFormulaRiskError } from '../../lib/tools/csv-safety';
@@ -1035,6 +1036,7 @@ if (root) {
     window.setTimeout(hideProgress, 250);
     renderAll();
     resultCta.show();
+    countTool('data-cleaner', state.fileFormat === 'sample' ? 'sample' : 'result');
     appRoot.dispatchEvent(new Event('tool:show-results'));
     if (showStockPreview) {
       prepareDuplicatePreview();

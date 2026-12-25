@@ -1,4 +1,7 @@
+import { checks } from './file-checks';
 export type ToolSource =
+  | keyof typeof checks
+  | 'schedule-demo'
   | 'monthly-stock'
   | 'excel-diff'
   | 'data-cleaner'
@@ -17,6 +20,17 @@ export interface ToolConversionConfig {
 }
 
 export const TOOL_CONVERSION_CONFIG: Record<ToolSource, ToolConversionConfig> = {
+  ...Object.fromEntries(Object.entries(checks).map(([source,item])=>[source,{
+    source, contextLabel:item.short+'からのご相談',
+    category:source==='csv-check'?'Python・データ処理':'Excel・スプレッドシート自動化',
+    resultTitle:item.cta,resultDescription:item.intro,serviceHref:item.service,
+    serviceLabel:'対応サービスを見る', contactLabel:item.cta,
+  }])) as Record<keyof typeof checks,ToolConversionConfig>,
+  'schedule-demo': {
+    source:'schedule-demo',contextLabel:'工程管理デモからのご相談',category:'Webシステム・管理画面',
+    resultTitle:'工程管理を相談する',resultDescription:'予定と担当者の管理を相談できます。',
+    serviceHref:'/services',serviceLabel:'対応サービスを見る',contactLabel:'工程管理を相談する',
+  },
   'monthly-stock': {
     source: 'monthly-stock',
     contextLabel: '在庫の前月差チェックからのご相談',

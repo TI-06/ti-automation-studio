@@ -1,3 +1,4 @@
+import { countTool } from '../../lib/tool-events';
 import { exportDiffCsv, exportDiffWorkbook } from '../../lib/tools/excel-diff/export';
 import { CsvFormulaRiskError } from '../../lib/tools/csv-safety';
 import { confirmRawCsv } from './csv-export-confirm';
@@ -312,7 +313,9 @@ if (root) {
     }
   }
 
+  let sampleFiles = false;
   function setFile(target: FileTarget, file: File | null): void {
+    sampleFiles = false;
     if (target === 'before') {
       state.beforeFile = file;
       state.beforeInspection = null;
@@ -473,6 +476,7 @@ if (root) {
     exportXlsxButton.disabled = false;
     exportCsvButton.disabled = false;
     resultCta.show();
+    countTool('excel-diff', sampleFiles ? 'sample' : 'result');
   }
 
   function clearResults(): void {
@@ -663,6 +667,7 @@ if (root) {
     afterInput.value = '';
     setFile('before', sample.before);
     setFile('after', sample.after);
+    sampleFiles = true;
   });
 
   resetButton.addEventListener('click', () => { resetAll(); root.dispatchEvent(new Event('tool:reset-view')); });

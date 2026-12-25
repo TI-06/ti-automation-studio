@@ -305,6 +305,13 @@ const structuredDataItems = [...sharedStructuredData, ...pageStructuredData];
       }
     </script>
     <script>
+      import { countTool, isTool } from '../lib/tool-events';
+      document.addEventListener('click', event => {
+        const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="/contact?source="]') : null;
+        if (!link) return;
+        const source = new URL(link.href).searchParams.get('source');
+        if (source && isTool(source)) countTool(source,'contact');
+      });
       if (document.querySelector('[data-dashboard-app]')) {
         void import('../scripts/tools/dashboard-builder');
       }

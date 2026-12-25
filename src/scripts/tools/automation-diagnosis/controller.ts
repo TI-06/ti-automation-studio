@@ -1,3 +1,4 @@
+import { countTool } from '../../../lib/tool-events';
 import { buildAutomationDiagnosisReport } from '../../../lib/tools/automation-diagnosis/report';
 import { createAutomationDiagnosisSample } from '../../../lib/tools/automation-diagnosis/sample';
 import type {
@@ -147,6 +148,8 @@ function setList(container: HTMLElement, values: string[], emptyText: string): v
 
 export function initAutomationDiagnosis(appRoot: HTMLElement): void {
   let currentStep = 1;
+  let example = false;
+  appRoot.addEventListener('input', () => { if (currentStep < 6) example = false; });
   let reductionRate = 60;
   const resultCta = bindToolResultCta('automation-diagnosis');
 
@@ -329,6 +332,7 @@ export function initAutomationDiagnosis(appRoot: HTMLElement): void {
     }
     renderResult(buildAutomationDiagnosisReport(input, reductionRate));
     resultCta.show();
+    countTool('automation-diagnosis', example ? 'sample' : 'result');
     return true;
   }
 
@@ -386,6 +390,7 @@ export function initAutomationDiagnosis(appRoot: HTMLElement): void {
   }
 
   function reset(): void {
+    example = false;
     resultCta.hide();
     fillInput({
       minutesPerRun: 30,
@@ -413,6 +418,7 @@ export function initAutomationDiagnosis(appRoot: HTMLElement): void {
 
   sampleButton.addEventListener('click', () => {
     fillInput(createAutomationDiagnosisSample());
+    example = true;
     reductionRate = 60;
     renderStep(6);
   });
