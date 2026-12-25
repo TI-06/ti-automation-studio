@@ -16,7 +16,7 @@ const item=checks[mode];
       <input type="file" id="pick" accept={item.ext} />
       <div class="buttons">
         <button class="btn btn-primary" id="run" disabled>選んだファイルを調べる</button>
-        <button class="btn" id="sample">サンプルで試す</button>
+        <button class="btn" id="sample" disabled>サンプルで試す</button>
         <button id="clear">クリア</button>
       </div>
       <small>ファイルはブラウザ内で処理します。元のファイルは変更しません。<a href="/privacy">利用状況の計測について</a></small>
@@ -107,5 +107,6 @@ const item=checks[mode];
   input.onchange=reset;
   run.onclick=()=>{const f=input.files?.[0]; if(f)check(f);};
   sample.onclick=()=>check();
+  sample.disabled=false;
   root.querySelector('#clear')!.addEventListener('click',()=>{input.value='';reset();input.focus();});
 </script>
