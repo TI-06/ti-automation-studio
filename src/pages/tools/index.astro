@@ -50,6 +50,15 @@ const structuredData = {
           <a href="/tools/automation-diagnosis"><span>業務自動化の診断</span><small>毎日繰り返す転記に年間何時間かかるか調べる</small></a>
         </div>
       </nav>
+      <div class="demo-links">
+        <strong>手元のファイルなしで試す</strong>
+        {publishedTools.map(tool => <a href={tool.href + '#sample'}>{shortToolTitles[tool.slug]}</a>)}
+        <a href="/solutions/#monthly-stock">在庫の前月差を調べる</a>
+      </div>
+      <style>
+        .demo-links{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-top:18px;font-size:.95rem}
+        .demo-links a{padding:10px 0;color:#126453;text-decoration:underline;text-underline-offset:4px}
+      </style>
     </div>
   </section>
 

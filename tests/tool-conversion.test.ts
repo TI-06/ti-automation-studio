@@ -6,7 +6,8 @@ import {
 } from '../src/data/tool-conversion';
 
 describe('公開ツール相談導線設定', () => {
-  it('許可した4sourceだけを受け付ける', () => {
+  it('許可した5sourceだけを受け付ける', () => {
+    expect(parseToolSource('monthly-stock')).toBe('monthly-stock');
     expect(parseToolSource('excel-diff')).toBe('excel-diff');
     expect(parseToolSource('data-cleaner')).toBe('data-cleaner');
     expect(parseToolSource('dashboard-builder')).toBe('dashboard-builder');
@@ -21,7 +22,7 @@ describe('公開ツール相談導線設定', () => {
     expect(toolContactHref('dashboard-builder')).toBe('/contact?source=dashboard-builder');
   });
 
-  it('4ツールそれぞれに相談文脈と既存サービスURLを持つ', () => {
+  it('各ツールに相談文脈と既存サービスURLを持つ', () => {
     expect(TOOL_CONVERSION_CONFIG['excel-diff'].serviceHref).toBe('/services/excel-automation/');
     expect(TOOL_CONVERSION_CONFIG['data-cleaner'].serviceHref).toBe('/services/python-data-processing/');
     expect(TOOL_CONVERSION_CONFIG['dashboard-builder'].serviceHref).toBe('/services/excel-automation/');
