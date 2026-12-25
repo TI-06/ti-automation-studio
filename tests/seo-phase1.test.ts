@@ -16,10 +16,10 @@ const solutionDetailSource = readIfExists('../src/pages/solutions/[slug].astro')
 
 describe('SEO Phase 1', () => {
   it('トップページが業務自動化の検索意図をtitleとH1で明示する', () => {
-    expect(homeSource).toContain('title="業務自動化・Excel/GAS/Python開発"');
-    expect(homeSource).toContain('毎日の手作業を、');
-    expect(homeSource).toContain('使いやすい仕組みに。');
-    expect(homeSource).toContain('業務自動化・社内ツール開発');
+    expect(homeSource).toContain('title="Excel・GASの業務自動化とシステム開発｜無料のExcel比較ツール"');
+    expect(homeSource).toContain('Excelの自動化から、');
+    expect(homeSource).toContain('社内システム開発まで。');
+    expect(homeSource).toContain('PythonやWebを使った社内システム開発');
   });
 
   it('既存ツールの修正ニーズ向けにVBAとGASの専用サービスを持つ', () => {
@@ -61,6 +61,9 @@ describe('SEO Phase 1', () => {
     expect(solutionDetailSource).toContain('relatedServiceSlug');
     expect(solutionDetailSource).toContain('href={serviceHref(solution.relatedServiceSlug)}');
     expect(solutionDetailSource).toContain('href="/contact"');
-    expect(solutionIndexSource).toContain('業務自動化ガイド');
+    expect(solutionIndexSource).toContain('Excel・GAS・Pythonで業務を自動化するには');
+    for (const route of ['/services/vba-repair', '/services/gas-repair', '/solutions/excel-multiple-files-aggregation/', '/solutions/csv-bulk-processing/']) {
+      expect(solutionIndexSource).toContain(`href="${route}"`);
+    }
   });
 });
