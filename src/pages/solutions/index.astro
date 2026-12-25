@@ -50,6 +50,36 @@ const structuredData = {
     </div>
   </section>
 
+  <section class="section-tight" aria-labelledby="stock-heading" id="stock-check">
+    <div class="container stock-example">
+      <div>
+        <p class="eyebrow">在庫CSVの重複チェック</p>
+        <h2 id="stock-heading">商品コードだけで重複を消すと、在庫が3個足りない？</h2>
+        <p>同じ日の棚卸しで、商品ごとに各倉庫から1行ずつ届く例です。東倉庫の行だけを誤って二度取り込みました。合計15個のうち、正しい在庫は何個でしょうか。</p>
+        <table>
+          <caption>練習用の在庫表（架空のデータ）</caption>
+          <thead><tr><th scope="col">商品コード</th><th scope="col">倉庫</th><th scope="col">在庫数</th></tr></thead>
+          <tbody>
+            <tr><td>A01</td><td>東</td><td>5</td></tr>
+            <tr><td>A01</td><td>西</td><td>3</td></tr>
+            <tr><td>A01</td><td>東</td><td>5</td></tr>
+            <tr><td>B02</td><td>西</td><td>2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <details open>
+          <summary>残す行と合計を確認する</summary>
+          <p>商品コードだけで先頭を残すと、A01の西倉庫分まで消えて5＋2＝7個。商品コードと倉庫の2列で比べると、東の二重分だけを除けるので、正解は5＋3＋2＝10個です。</p>
+          <p>入出庫の履歴では同じ商品が同じ日に何度も動きます。その場合は伝票番号と明細番号も確認し、この棚卸しと同じ条件で削除しないでください。</p>
+        </details>
+        <p><a href="/samples/stock-by-warehouse.csv" download>練習用CSVをダウンロード（4行）</a></p>
+        <p><a href="/tools/data-cleaner">無料のデータ整理ツール</a>でこのCSVを開き、「商品コード」に「倉庫」を追加して「重複を確認する」を押します。削除候補が東の1行だけか、適用前に確認してください。</p>
+        <p>途中で取り込みが止まったら、<a href="/stories/csv-import-stops/">再取込前の確認表</a>で登録済みの範囲を調べられます。</p>
+      </div>
+    </div>
+  </section>
+
   {solutionClusters.map((cluster) => {
     const clusterSolutions = solutions.filter((solution) => solution.cluster === cluster.key);
     return (
@@ -103,6 +133,17 @@ const structuredData = {
 </BaseLayout>
 
 <style>
+  #stock-check { scroll-margin-top: 100px; }
+  .stock-example { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,4vw,52px); align-items:center; }
+  .stock-example h2 { font-size:clamp(1.3rem,2vw,1.7rem); line-height:1.5; }
+  .stock-example p { line-height:1.85; margin:12px 0; }
+  .stock-example table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:.92rem; }
+  .stock-example caption { text-align:left; padding-bottom:8px; }
+  .stock-example th,.stock-example td { padding:8px 5px; border-bottom:1px solid var(--line); text-align:center; }
+  .stock-example th { background:rgba(110,150,130,.12); }
+  .stock-example a { text-decoration:underline; text-underline-offset:4px; }
+  .stock-example summary { cursor:pointer; font-weight:700; }
+  @media(max-width:760px){ .stock-example { grid-template-columns:minmax(0,1fr); } }
   .repair-route { margin: 0 0 1.25rem; line-height: 1.8; }
   .guide-tool-entry p { color: var(--muted); line-height: 1.8; }
   .guide-tool-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 18px; }
