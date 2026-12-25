@@ -75,15 +75,15 @@ const faqs = [
 ];
 ---
 <BaseLayout
-  title="業務自動化・Excel/GAS/Python開発"
-  description="Excel・GAS・Python・Web・APIを使った業務自動化・社内ツール開発。転記、集計、帳票作成、データ処理、既存VBA・GASの修正まで対応します。"
+  title="Excel・GASの業務自動化とシステム開発｜無料のExcel比較ツール"
+  description="Excelの転記・集計の自動化、VBA・GASの修正、PythonやWebを使った社内システム開発を現役SEに相談できます。Excel差分比較、CSVの重複チェック、グラフ作成は無料・登録不要です。"
 >
   <section class="hero premium-hero">
     <div class="container hero-grid reveal">
       <div>
         <p class="eyebrow">中小企業・個人事業主のための業務システム開発</p>
-        <h1><span class="hero-line">毎日の手作業を、</span><span class="hero-line accent">使いやすい仕組みに。</span></h1>
-        <p class="hero-copy">Excelの修正も、社内システムの新規開発も。毎日の仕事に合わせて、必要な機能を、使いやすい形で作ります。</p>
+        <h1><span class="hero-line">Excelの自動化から、</span><span class="hero-line accent">社内システム開発まで。</span></h1>
+        <p class="hero-copy">毎月の集計に時間がかかる。引き継いだマクロが動かない。今のExcelやスプレッドシートを見ながら、どこを直せば楽になるか一緒に考えます。</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="/contact">開発について相談する <span aria-hidden="true">→</span></a>
           <a class="btn btn-outline" href="/tools">無料ツールを使う <span aria-hidden="true">→</span></a>
@@ -162,8 +162,8 @@ const faqs = [
   <section class="section premium-tools-section">
     <div class="container">
       <p class="eyebrow">無料ツール</p>
-      <h2 class="section-title">まずは、無料で使ってみる。</h2>
-      <p class="section-lead">Excel比較やデータ整理など、単発作業で使いやすいものを掲載しています。</p>
+      <h2 class="section-title">Excelの比較・CSVの整理をブラウザで</h2>
+      <p class="section-lead">登録不要で、ファイルはブラウザ内で処理します。比較・整理・グラフ作成はサンプルデータでも試せます。</p>
       {featuredTools.length > 0 ? (
         <div class="card-grid">
           {featuredTools.map((tool) => (
@@ -218,7 +218,7 @@ const faqs = [
   <section id="services" class="section premium-services-section">
     <div class="container">
       <p class="eyebrow">対応サービス</p>
-      <h2 class="section-title">今の業務に合う方法を選びます。</h2>
+      <h2 class="section-title">Excel・GAS・Pythonで自動化できる仕事</h2>
       <p class="section-lead">Excelで十分な業務はそのまま活かし、複数人で使うならWeb化するなど、用途に合わせて構成を決めます。</p>
       <div class="service-grid">
         {services.map(([title, copy, href, icon]) => (
@@ -337,7 +337,7 @@ const faqs = [
   <section class="section home-stories">
     <div class="container">
       <p class="eyebrow">読みもの</p>
-      <h2 class="section-title">仕事と道具の話、いろいろ。</h2>
+      <h2 class="section-title">業務システムの開発で気づいたこと</h2>
       <p class="section-lead">開発現場で考えたことから、Excel・CSVの困りごと、使いやすい画面の工夫まで。ちょっとした時間に読める記事を集めました。</p>
       <div class="stories-card-grid">{featuredStories.map((story) => <StoryCard story={story}/>)}</div>
       <div class="stories-home-actions">
