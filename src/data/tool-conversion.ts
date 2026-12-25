@@ -1,4 +1,5 @@
 export type ToolSource =
+  | 'monthly-stock'
   | 'excel-diff'
   | 'data-cleaner'
   | 'dashboard-builder'
@@ -16,6 +17,16 @@ export interface ToolConversionConfig {
 }
 
 export const TOOL_CONVERSION_CONFIG: Record<ToolSource, ToolConversionConfig> = {
+  'monthly-stock': {
+    source: 'monthly-stock',
+    contextLabel: '在庫の前月差チェックからのご相談',
+    category: 'Excel・スプレッドシート自動化',
+    resultTitle: '毎月の棚卸し比較を自動化したい方へ',
+    resultDescription: '倉庫別の集計や、今月の記録がない商品の確認表を作成できます。',
+    serviceHref: '/services/excel-automation/',
+    serviceLabel: 'Excel自動化を見る',
+    contactLabel: '棚卸し比較を相談する',
+  },
   'excel-diff': {
     source: 'excel-diff',
     contextLabel: 'Excel差分比較ツールからのご相談',

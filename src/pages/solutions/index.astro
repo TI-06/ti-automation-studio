@@ -1,4 +1,5 @@
 ---
+import MonthlyStock from '../../components/MonthlyStock.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { solutions, type SolutionCluster } from '../../data/solutions';
 import { publishedTools } from '../../data/tools';
@@ -73,6 +74,8 @@ const structuredData = {
           <p>商品コードだけで先頭を残すと、A01の西倉庫分まで消えて5＋2＝7個。商品コードと倉庫の2列で比べると、東の二重分だけを除けるので、正解は5＋3＋2＝10個です。</p>
           <p>入出庫の履歴では同じ商品が同じ日に何度も動きます。その場合は伝票番号と明細番号も確認し、この棚卸しと同じ条件で削除しないでください。</p>
         </details>
+        <p><a class="btn btn-primary" href="/tools/data-cleaner#stock-demo">この4行で削除候補を見る →</a></p>
+        <p>商品コードと倉庫を設定済みです。確認するまで行は削除されません。</p>
         <p><a href="/samples/stock-by-warehouse.csv" download>練習用CSVをダウンロード（4行）</a></p>
         <p><a href="/tools/data-cleaner">無料のデータ整理ツール</a>でこのCSVを開き、「商品コード」に「倉庫」を追加して「重複を確認する」を押します。削除候補が東の1行だけか、適用前に確認してください。</p>
         <p>途中で取り込みが止まったら、<a href="/stories/csv-import-stops/">再取込前の確認表</a>で登録済みの範囲を調べられます。</p>
@@ -80,6 +83,7 @@ const structuredData = {
     </div>
   </section>
 
+  <MonthlyStock />
   {solutionClusters.map((cluster) => {
     const clusterSolutions = solutions.filter((solution) => solution.cluster === cluster.key);
     return (

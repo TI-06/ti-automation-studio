@@ -721,3 +721,9 @@ if (root) {
 
   resetAll();
 }
+
+if (location.hash === '#sample') {
+  const button = document.querySelector<HTMLButtonElement>('[data-sample]');
+  button?.scrollIntoView({ block: 'center' });
+  button?.click();
+}

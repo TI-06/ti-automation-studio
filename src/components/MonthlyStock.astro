@@ -1,0 +1,81 @@
+<section id="monthly-stock" class="section-tight" aria-labelledby="monthly-heading">
+  <div class="container">
+    <div class="stock-box">
+      <p class="eyebrow">無料ツール　／　棚卸し</p>
+      <h2 id="monthly-heading">先月と今月の在庫を比べる</h2>
+      <p>今月の表から消えた商品も拾います。まずは入力例のまま比較して、B02の行を確認してください。</p>
+      <p>Excelから商品コードと数量の2列を見出しなしで貼り付けます。各月1,000行まで、1商品1行。数量は0以上の整数で、桁区切りは外してください。入力内容はブラウザ内で処理します。</p>
+      <div class="inputs">
+        <label>先月<textarea rows="4" spellcheck="false" autocomplete="off">{'A01\t6\nB02\t3\nC03\t4'}</textarea></label>
+        <label>今月<textarea rows="4" spellcheck="false" autocomplete="off">{'A01\t6\nC03\t4'}</textarea></label>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-compare>前月差を調べる</button>
+        <button type="button" class="btn" data-clear>入力を消す</button>
+      </div>
+      <p role="status"></p>
+      <div data-results hidden>
+        <div class="scroll" tabindex="0" role="region" aria-label="商品別の前月差">
+          <table><thead><tr><th>商品コード</th><th>先月</th><th>今月</th><th>前月差</th><th>確認事項</th></tr></thead><tbody></tbody></table>
+        </div>
+        <p>「—」は行がない商品です。差の計算では0として扱います。入力漏れの可能性があるため、在庫ゼロと判断する前に元の表を確認してください。</p>
+        <a href="/contact?source=monthly-stock">毎月の棚卸し比較や倉庫別の集計を相談する →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  section{scroll-margin-top:100px}
+  .stock-box{padding:clamp(16px,4vw,40px);border:1px solid var(--line);border-radius:20px;background:#f5faf8;color:#163a35}
+  h2{font-size:clamp(1.25rem,3vw,1.75rem)}
+  p{line-height:1.8;margin:10px 0}
+  .inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+  label,[role=status]{font-weight:700}
+  textarea{display:block;width:100%;box-sizing:border-box;padding:12px;border-radius:8px;border:1px solid #8aa5a1;margin-top:6px;background:white;color:#193b36;font:16px/1.6 monospace;resize:vertical}
+  .actions{display:flex;gap:10px;flex-wrap:wrap}
+  button{cursor:pointer}
+  a{color:#126453;text-decoration:underline;font-weight:700}
+  .scroll{overflow:auto;max-height:340px}
+  table{width:100%;background:white;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+  th,table :global(td){padding:10px;text-align:right;border-bottom:1px solid #d6e3de}
+  th{position:sticky;top:0;background:#184940;color:white}
+  th:first-child,table :global(td:first-child){text-align:left}
+  table :global(tr.missing){background:#fff2d6;color:#6d410d}
+  @media(max-width:600px){.inputs{grid-template-columns:1fr}.actions button{width:100%}}
+</style>
+<script>
+  import {compareStock} from '../lib/monthly-stock';
+  const root = document.querySelector<HTMLElement>('#monthly-stock')!;
+  const [before,after] = root.querySelectorAll('textarea');
+  const output = root.querySelector<HTMLElement>('[role=status]')!;
+  const result = root.querySelector<HTMLElement>('[data-results]')!;
+  const body = root.querySelector('tbody')!;
+  function invalidate(){
+    result.hidden = true;
+    output.textContent = '';
+    body.replaceChildren();
+  }
+  root.addEventListener('input',invalidate);
+  root.querySelector('[data-clear]')!.addEventListener('click',()=>{
+    before.value = after.value = '';
+    invalidate();
+    before.focus();
+  });
+  root.querySelector('[data-compare]')!.addEventListener('click',()=>{
+    invalidate();
+    try {
+      const {prev,now,rows} = compareStock(before.value,after.value);
+      const signed = (v:number) => (v>0?'+':'') + v.toLocaleString('ja-JP');
+      let missing = 0;
+      for(const row of rows){
+        const tr = body.insertRow();
+        if(row.prev === undefined || row.now === undefined){tr.className='missing';missing++;}
+        for(const value of [row.code,row.prev ?? '—',row.now ?? '—',signed(row.diff),row.status])
+          tr.insertCell().textContent = String(value);
+      }
+      output.textContent = '先月 ' + prev + ' → 今月 ' + now + '　前月差 ' + signed(now-prev) + '　片方の月だけにある商品 ' + missing + '件';
+      result.hidden = false;
+    } catch(e){output.textContent = e instanceof Error ? e.message : '入力内容を確認してください。';}
+    output.scrollIntoView({block:'center'});
+  });
+</script>

@@ -618,6 +618,9 @@ if (root) {
   function updateApplyButton(): void {
     const activeChanges = state.pendingChanges.filter((change) => !change.excluded).length;
     const activeDeletes = state.pendingRowDeletes.filter((rowIndex) => !state.excludedRowDeletes.has(rowIndex)).length;
+    if (state.pendingRowDeletes.length) {
+      previewCount.textContent = '削除 ' + activeDeletes.toLocaleString('ja-JP') + '行 ／ 確認 ' + state.pendingRowDeletes.length.toLocaleString('ja-JP') + '行';
+    }
     applyPreviewButton.disabled = activeChanges + activeDeletes === 0;
   }
 
@@ -655,15 +658,17 @@ if (root) {
       const toggle = document.createElement('input');
       toggle.type = 'checkbox';
       toggle.checked = !state.excludedRowDeletes.has(rowIndex);
+      const actionCell = cell(toggle.checked ? '削除' : '残す');
       toggle.setAttribute('aria-label', `${rowIndex + 2}行目を削除対象にする`);
       toggle.addEventListener('change', () => {
+        actionCell.textContent = toggle.checked ? '削除' : '残す';
         if (toggle.checked) state.excludedRowDeletes.delete(rowIndex);
         else state.excludedRowDeletes.add(rowIndex);
         updateApplyButton();
       });
       toggleCell.appendChild(toggle);
       const beforeRow = state.dataset?.rows[rowIndex] ?? [];
-      [toggleCell, cell(String(rowIndex + 2)), cell('行全体'), cell(beforeRow.map(formatValue).join(' / ')), cell('削除'), cell(state.pendingKeepGroups.length > 0 ? '重複行の整理' : '空欄行の整理')]
+      [toggleCell, cell(String(rowIndex + 2)), cell('行全体'), cell(beforeRow.map(formatValue).join(' / ')), actionCell, cell(state.pendingKeepGroups.length > 0 ? '重複行の整理' : '空欄行の整理')]
         .forEach((item) => tr.appendChild(item));
       previewBody.appendChild(tr);
     });
@@ -1003,6 +1008,7 @@ if (root) {
     }
   }
 
+  let openingStock = false;
   worker.addEventListener('message', (event: MessageEvent<WorkerResponse>) => {
     const message = event.data;
     if (message.type === 'progress') {
@@ -1010,6 +1016,8 @@ if (root) {
       return;
     }
     state.busy = false;
+    const showStockPreview = openingStock;
+    openingStock = false;
     if (message.type === 'error') {
       resultCta.hide();
       hideProgress();
@@ -1028,6 +1036,10 @@ if (root) {
     renderAll();
     resultCta.show();
     appRoot.dispatchEvent(new Event('tool:show-results'));
+    if (showStockPreview) {
+      prepareDuplicatePreview();
+      previewPanel.scrollIntoView({block:'center'});
+    }
   });
 
   fileInput.addEventListener('change', () => {
@@ -1138,4 +1150,19 @@ if (root) {
   sheetChangeDialog.addEventListener('cancel', () => { state.pendingSheetName = ''; });
 
   resetAll();
+  if (location.hash === '#stock-demo') {
+    const stock = parseCsvBytes(new TextEncoder().encode('商品コード,倉庫,在庫数\nA01,東,5\nA01,西,3\nA01,東,5\nB02,西,2'), 'utf-8');
+    openingStock = true;
+    state.fileFormat = 'sample';
+    fileName.textContent = '練習用の在庫表（4行・架空のデータ）';
+    adoptDataset(stock);
+    state.duplicateColumns = stock.columns.slice(0,2).map(column => column.id);
+    renderDuplicateColumns();
+    renderDuplicateColumnOptions();
+  }
+}
+if (location.hash === '#sample') {
+  const button = document.querySelector<HTMLButtonElement>('[data-cleaner-sample]');
+  button?.scrollIntoView({ block: 'center' });
+  button?.click();
 }
