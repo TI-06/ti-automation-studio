@@ -4,7 +4,14 @@ import path from 'node:path';
 
 const base = process.env.AUDIT_BASE_URL || 'https://ti-automation-studio.utiltoools.workers.dev/';
 const output = path.resolve('free-tools-audit');
+const extraTools = [
+  ['excel-health','/tools/excel-health','#sample'],
+  ['csv-check','/tools/csv-check','#sample'],
+  ['excel-links','/tools/excel-links','#sample'],
+  ['schedule-demo','/works/construction-site-operations#weekly-demo','#weekly-demo .btn-primary'],
+];
 const pages = [
+  ...extraTools,
   ['home-tools', '/', null],
   ['tools', '/tools', null],
   ['excel', '/tools/excel-diff', '[data-sample]'],
@@ -23,6 +30,7 @@ try{
       deviceScaleFactor:1,isMobile:width<500,hasTouch:width<500,locale:'ja-JP',reducedMotion:'reduce'
     });
     const page=await context.newPage();
+    await page.route('**/api/tool-event',route=>route.fulfill({status:204}));
     let runtimeErrors=[];
     page.on('pageerror',e=>runtimeErrors.push(e.message));
     for(const [name,route,sampleSelector] of pages){
@@ -52,7 +60,8 @@ try{
           input:find('.tool-file-zone'),button:find('.tool-button'),productCard:find('.tool-product-card'),
           hero:find('.tools-product-hero'),purpose:find('.tools-purpose-nav'),
           cards:document.querySelectorAll('.tool-product-card').length,
-          goals:document.querySelectorAll('.tools-purpose-grid a').length};
+          extraLinks:[...document.querySelectorAll('.file-checks a')].map(a=>a.getAttribute('href')),
+          goals:document.querySelectorAll('nav.tools-purpose-nav .tools-purpose-grid a').length};
       });
       if(status!==200)issues.push(name+'@'+width+': HTTP '+status);
       if(values.width>width+4||values.docWidth>width+4)
@@ -61,6 +70,8 @@ try{
       if(values.h1.length!==1)issues.push(name+'@'+width+': expected 1 h1');
       if(name==='tools'&&(values.cards!==4||values.goals!==4))
         issues.push('tools@'+width+': card links mismatch '+values.cards+'/'+values.goals);
+      if(name==='tools' && (values.extraLinks.length!==extraTools.length || extraTools.some(([,url])=>!values.extraLinks.includes(url))))
+        issues.push('tools@'+width+': diagnostic and demo links mismatch '+values.extraLinks.join(','));
       if(name==='excel'||name==='cleaner'){
         if(width<=390){
           const nav=page.locator('[data-tool-mobile-nav]');
@@ -98,6 +109,8 @@ try{
         try{
           await page.locator(sampleSelector).first().scrollIntoViewIfNeeded();
           await page.locator(sampleSelector).first().click({timeout:5000});
+          if(sampleSelector==='#sample') await page.locator('#report:not([hidden]) h2').waitFor({state:'visible',timeout:10000});
+          if(name==='schedule-demo') await page.locator('[data-plan]').filter({hasText:'未確認'}).waitFor({state:'visible',timeout:5000});
           await page.waitForTimeout(1900);
           await page.screenshot({path:path.join(output,name+'-'+width+'-sample.jpg'),type:'jpeg',quality:70,animations:'disabled'});
           const sampleResult=await page.evaluate(()=>({
@@ -106,7 +119,7 @@ try{
           }));
           results.push({name,width,sampleResult,stage:'sample'});
         }catch(e){issues.push(name+'@'+width+': sample action '+e.message.slice(0,180));}
-      }else if(sampleSelector)warnings.push(name+'@'+width+': sample button unavailable '+sampleSelector);
+      }else if(sampleSelector)issues.push(name+'@'+width+': sample button unavailable '+sampleSelector);
       if(runtimeErrors.length)issues.push(name+'@'+width+': JS '+runtimeErrors.join(' | ').slice(0,180));
       results.push({name,width,status,...values,runtimeErrors:[...runtimeErrors]});
       process.stdout.write('TOOL_AUDIT '+JSON.stringify({name,width,status,docWidth:values.docWidth,
