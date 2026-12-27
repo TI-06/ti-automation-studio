@@ -14,11 +14,12 @@ const shortToolTitles: Record<string,string> = {
   'dashboard-builder':'Excel・CSVのグラフ作成',
   'automation-diagnosis':'業務自動化の簡易診断',
 };
+const toolIcon = (slug: string) => `/tool-icons/${slug}.webp`;
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'TI AUTOMATION STUDIO 公開ツール',
-  itemListElement: [...publishedTools,...jobs.map(j=>({title:j.title,href:'/tools/'+j.slug}))].map((tool, index) => ({
+  itemListElement: [...publishedTools, ...Object.entries(checks).map(([slug,item]) => ({title:item.name,href:'/tools/'+slug})), ...jobs.map(j=>({title:j.title,href:'/tools/'+j.slug}))].map((tool, index) => ({
     '@type': 'ListItem',
     position: index + 1,
     name: tool.title,
@@ -46,30 +47,48 @@ const structuredData = {
     <div class="container">
       <section class="trades" aria-label="業種別ツール">
         <h2>業務から選ぶ</h2>
-        <div>{jobs.map((j,k)=><a href={'/tools/'+j.slug}><small>0{k+1}　{j.sector}</small><strong>{j.title}</strong><span>{j.intro}</span><b>使ってみる　↗</b></a>)}</div>
+        <div>{jobs.map((j,k)=><a href={'/tools/'+j.slug}><div class="tool-label"><img src={toolIcon(j.slug)} alt="" width="56" height="56" /><small>0{k+1}　{j.sector}</small></div><strong>{j.title.split(/(?=応援人数|請求の照合|品番・箱数|材料の発注|清掃漏れ)/).map((part: string) => <bdi>{part}</bdi>)}</strong><span>{j.intro}</span><b>使ってみる　↗</b></a>)}</div>
       </section>
       <nav class="tools-purpose-nav" aria-label="目的から公開ツールを選ぶ">
         <p class="eyebrow">目的から選ぶ</p>
         <div class="tools-purpose-grid">
-          <a href="/tools/excel-diff"><span>Excelの差分比較</span><small>新旧の価格表から単価が変わった商品を探す</small></a>
-          <a href="/tools/data-cleaner"><span>CSV・Excelの重複チェック</span><small>顧客名簿で同じ会社名と電話番号の行を探す</small></a>
-          <a href="/tools/dashboard-builder"><span>売上グラフの作成</span><small>店舗別の売上と月ごとの推移を確認する</small></a>
-          <a href="/tools/automation-diagnosis"><span>業務自動化の診断</span><small>毎日繰り返す転記に年間何時間かかるか調べる</small></a>
+          <a href="/tools/excel-diff"><img src={toolIcon('excel-diff')} alt="" width="52" height="52" /><span>Excelの差分比較</span><small>新旧の価格表から単価が変わった商品を探す</small></a>
+          <a href="/tools/data-cleaner"><img src={toolIcon('data-cleaner')} alt="" width="52" height="52" /><span>CSV・Excelの重複チェック</span><small>顧客名簿で同じ会社名と電話番号の行を探す</small></a>
+          <a href="/tools/dashboard-builder"><img src={toolIcon('dashboard-builder')} alt="" width="52" height="52" /><span>売上グラフの作成</span><small>店舗別の売上と月ごとの推移を確認する</small></a>
+          <a href="/tools/automation-diagnosis"><img src={toolIcon('automation-diagnosis')} alt="" width="52" height="52" /><span>業務自動化の診断</span><small>毎日繰り返す転記に年間何時間かかるか調べる</small></a>
         </div>
       </nav>
       <div class="tools-purpose-nav file-checks">
         <h2>ファイルの不具合を調べる</h2>
         <div class="tools-purpose-grid">
-          {Object.entries(checks).map(([slug,item])=><a href={'/tools/'+slug}><span>{item.short}</span><small>{item.intro}</small></a>)}
-          <a href="/works/construction-site-operations#weekly-demo"><span>工程管理の操作デモ</span><small>翌週の作業を選び、担当者を交代して予定を作る</small></a>
+          {Object.entries(checks).map(([slug,item])=><a href={'/tools/'+slug}><img src={toolIcon(slug)} alt="" width="52" height="52" /><span>{item.short}</span><small>{item.intro}</small></a>)}
         </div>
       </div>
       <div class="demo-links">
         <strong>手元のファイルなしで試す</strong>
         {publishedTools.map(tool => <a href={tool.href + '#sample'}>{shortToolTitles[tool.slug]}</a>)}
+        <a href="/works/construction-site-operations#weekly-demo">工程管理の操作デモ</a>
         <a href="/solutions/#monthly-stock">在庫の前月差を調べる</a>
       </div>
       <style>
+        .trades strong bdi{display:inline-block;max-width:100%}
+        .tool-label{display:flex;align-items:center;gap:14px}
+        .tool-label .card-kicker{margin:0}
+        .tool-label img,.tools-purpose-grid img{flex:none;aspect-ratio:1;border-radius:23%;box-shadow:0 3px 7px #102c3421}
+        .tools-purpose-grid img{width:52px;height:52px}
+        .tools-purpose-section .tools-purpose-grid a{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;padding:18px;border-radius:13px}
+        .tools-purpose-section .tools-purpose-grid small{margin:0;font-size:14px;line-height:1.65}
+        .tools-purpose-section .tools-purpose-grid span{font-size:16px;line-height:1.45}
+        .tools-purpose-section .tools-purpose-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+        .tools-purpose-section .file-checks .tools-purpose-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+        @media(max-width:960px){
+          .tools-purpose-section .tools-purpose-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+        }
+        @media(max-width:700px){
+          .tools-purpose-section .tools-purpose-grid,.tools-purpose-section .file-checks .tools-purpose-grid{grid-template-columns:1fr;gap:10px}
+          .tools-purpose-section .tools-purpose-grid a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 14px;padding:15px}
+          .tools-purpose-grid img{grid-row:1/3;align-self:center;width:48px;height:48px}
+        }
         .file-checks{margin-top:18px}
         .file-checks h2{font-size:1.1rem;margin-bottom:12px}
         .demo-links{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-top:18px;font-size:.95rem}
@@ -86,7 +105,7 @@ const structuredData = {
             <a class="tool-product-card" href={tool.href} aria-label={`${tool.title}を使う`}>
               <div class="tool-product-copy">
                 <div class="tool-product-meta"><span>{tool.processing}</span></div>
-                <p class="card-kicker">{tool.shortLabel}</p>
+                <div class="tool-label"><img src={toolIcon(tool.slug)} alt="" width="48" height="48" loading="lazy" /><p class="card-kicker">{tool.shortLabel}</p></div>
                 <h2>{shortToolTitles[tool.slug] ?? tool.title}</h2>
                 <p>{tool.description}</p>
                 <div class="tags">{tool.formats.map((format) => <span class="tag">{format}</span>)}</div>
