@@ -28,9 +28,12 @@ const escapeXml = (value: string) =>
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&apos;');
 
+import { sectors } from '../data/industries';
+const industryPaths = ['/industries/', ...sectors.map(s=>'/industries/'+s.slug+'/')];
 const collectPaths = () => {
   const paths = new Set<string>([
     ...coreCanonicalPaths,
+    ...industryPaths,
     ...jobs.map(j => '/tools/' + j.slug),
     ...Object.keys(checks).map(slug => '/tools/'+slug),
     ...standaloneServicePaths,
@@ -53,7 +56,7 @@ export const GET: APIRoute = ({ site }) => {
   const body = urls
     .map((path) => {
       const loc = escapeXml(new URL(path, base).toString());
-      const lastmod = significantUpdates[path] ?? storyDates.get(path);
+      const lastmod = industryPaths.includes(path) ? "2026-12-27" : significantUpdates[path] ?? storyDates.get(path);
       const dateElement = lastmod && /^\d{4}-\d{2}-\d{2}$/.test(lastmod) ? `\n    <lastmod>${lastmod}</lastmod>` : '';
       return `  <url>\n    <loc>${loc}</loc>${dateElement}\n  </url>`;
     })

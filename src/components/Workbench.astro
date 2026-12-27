@@ -6,7 +6,9 @@ import { jobs } from '../workbench/catalog.mjs';
 import '../styles/tool-studio.css';
 interface Props {index:number}
 const {index}=Astro.props;
+import { sectors } from '../data/industries';
 const item=jobs[index];
+const industry=sectors.find(s=>s.tool===item.slug);
 const url=new URL('/tools/'+item.slug,Astro.site).href;
 const exampleStory=stories.find(s=>s.relatedToolSlug===item.slug);
 ---
@@ -27,6 +29,7 @@ const exampleStory=stories.find(s=>s.relatedToolSlug===item.slug);
   </div>
   <aside><h2>使う前に</h2><p>{item.hint}</p>
   <p>Excel（.xlsx・.xlsm）とCSVに対応。各20MB、見出しを含め5万行、256列、200万セルまで。マクロは実行しません。元ファイルを変更せず、画面を閉じると作業内容は消えます。</p>
+  {industry && <p>無料Excelテンプレート　<a href={'/industries/'+industry.slug+'/'}><u>{industry.heading} →</u></a></p>}
   {exampleStory && <p>関連記事　<a href={'/stories/'+exampleStory.slug+'/'}><u>{exampleStory.title}</u></a></p>}
   <a href={'/contact?source='+item.slug}>自社の帳票に合わせた変更を相談する →</a></aside>
 </section>

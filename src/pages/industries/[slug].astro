@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sectors } from '../../data/industries';
+import { works } from '../../data/works';
+import { fieldStories } from '../../data/field-stories';
+import { jobs } from '../../workbench/catalog.mjs';
+import '../../styles/industries.css';
+export const prerender=true;
+export function getStaticPaths(){return sectors.map(s=>({params:{slug:s.slug},props:{s}}))}
+interface Props {s:typeof sectors[number]}
+const {s}=Astro.props;
+const story=fieldStories.find(x=>x.slug===s.story)!;
+const job=jobs.find(x=>x.slug===s.tool)!;
+const work=works.find(x=>x.slug===s.work)!;
+const here='/industries/'+s.slug+'/';
+const crumbs=[['トップ','/'],['業種別テンプレート','/industries/'],[s.sector,here]];
+---
+<BaseLayout title={s.heading+'｜'+s.sector+'向け無料Excelテンプレート'} description={s.lead+' 記入例・計算式付きのExcelを無料でダウンロードできます。'} ogImage={story.hero} canonical={new URL(here,Astro.site).href} structuredData={{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map(([name,path],i)=>({'@type':'ListItem',name,position:i+1,item:new URL(path,Astro.site).href}))}}>
+<div class="ti-shelf">
+  <div class="shelf-width">
+    <nav class="crumb"><a href="/">トップ</a> ／ <a href="/industries/">業種別テンプレート</a> ／ {s.sector}</nav>
+    <header class="shelf-hero detail-hero">
+      <div><small>{s.sector}　／　無料Excelテンプレート</small>
+      <h1>{s.slug==="construction" ? <>週間工程表と<wbr/>作業員配置表</> : s.heading}</h1><p>{s.lead}</p>
+      <a href="#files" class="shelf-button">記入例とダウンロード　↓</a></div>
+      <img src={story.hero} alt={story.heroAlt} width="1200" height="675" />
+    </header>
+    <section id="files" aria-label="ダウンロード">
+      {s.files.map(file=><article class="shelf-file">
+        <div><small>Excel（.xlsx）　／　24行・A4横</small><h2>{file.title}</h2><p>{file.desc}</p>
+        <a class="shelf-button" href={'/templates/'+file.key+'.xlsx'} download={file.title+'.xlsx'} aria-label={file.title+'を無料ダウンロード'}>Excelを無料ダウンロード　↓</a>
+        <p class="shelf-fine">登録不要・マクロなし。入力用と記入例の2シートです。</p></div>
+        <figure><a href={'/templates/'+file.key+'.webp'} target="_blank" rel="noopener"><img width="1280" height="660" src={'/templates/'+file.key+'.webp'} alt={file.title+'の記入例を拡大する'} /></a><figcaption>記入例を拡大 ↗　　黄色は入力欄、薄緑は計算欄です。</figcaption></figure>
+        <p class="shelf-tip">{file.tip}</p>
+      </article>)}
+    </section>
+    <section class="shelf-case"><div><small>記入例で試す</small><h2>{s.scenario}</h2><p>{s.answer}</p><p>{s.note}</p>
+    <a href={'/stories/'+s.story+'/'}>読みもの　{story.title} →</a></div>
+    <aside><img src={'/tool-icons/'+s.tool+'.webp'} width="64" height="64" alt=""/><h3>{job.title}</h3><p>{s.extra}</p><p class="shelf-fine">Excelとは別に使える無料ツールです。専用の見本データで試せます。</p><a href={'/tools/'+s.tool}>無料ツールを開く →</a></aside></section>
+    <aside class="shelf-note"><h2>{s.consult}</h2><p>今の帳票を残したい、転記だけを減らしたいなど、普段の作業に合わせてご相談いただけます。</p>
+    <a href={'/works/'+s.work}>関連実績　{work.title} →</a><a href={'/contact?source='+s.slug}>業務改善を相談する →</a></aside>
+    <a href="/industries/">← ほかの業種のテンプレートを見る</a>
+  </div>
+</div>
+</BaseLayout>

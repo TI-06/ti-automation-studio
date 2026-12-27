@@ -135,6 +135,7 @@ const structuredDataItems = [...sharedStructuredData, ...pageStructuredData];
           <a href="/stories/">読みもの</a>
           <a href="/solutions/">技術ガイド</a>
           <a href="/tools">無料ツール</a>
+          <a href="/industries/">無料テンプレート</a>
           <a href="/price">料金</a>
           <a href="/about">制作者</a>
           <a href="/privacy">プライバシーポリシー</a>
@@ -143,6 +144,9 @@ const structuredDataItems = [...sharedStructuredData, ...pageStructuredData];
       </div>
     </footer>
     <style>
+      .footer-links { flex-wrap:wrap; max-width:100%; gap:12px 20px }
+      .footer-links a { white-space:nowrap }
+      @media(max-width:600px){ .footer-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;font-size:13px} }
       .brand-compact, .mobile-menu { display: none; }
       @media (max-width: 860px) {
         .nav { position: relative; gap: 14px; }

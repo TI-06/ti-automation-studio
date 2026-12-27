@@ -1,0 +1,58 @@
+.ti-shelf{background:#f8f9f4;color:#123931;padding:22px 0 88px;line-height:1.85}
+.ti-shelf .shelf-width{width:min(1160px,92%);margin:auto}
+.ti-shelf .crumb{padding:0 0 22px;font-size:13px;color:#43635c}
+.ti-shelf :is(h1,h2,h3,p,figure){margin:0;letter-spacing:0;color:inherit}
+.ti-shelf :is(h1,h2,h3){line-height:1.4;text-wrap:pretty;font-weight:750}
+.ti-shelf h1{font-size:clamp(34px,4vw,58px);letter-spacing:-.045em;margin:14px 0 20px}
+.ti-shelf h2{font-size:clamp(24px,2.3vw,34px);letter-spacing:-.03em;margin:10px 0}
+.ti-shelf h3{font-size:22px;margin:8px 0}
+.ti-shelf p{font-size:16px;line-height:1.95}
+.ti-shelf small{font-size:13px;font-weight:700;color:#246457;letter-spacing:.06em}
+.ti-shelf .shelf-hero{border-radius:26px;display:grid;grid-template-columns:1.13fr 1fr;align-items:center;gap:5%;background:radial-gradient(ellipse at 80% 95%,#27675d,transparent 60%),#052f27;color:#fffdf5;padding:clamp(28px,5vw,70px);overflow:hidden}
+.ti-shelf .shelf-hero small,.ti-shelf em{color:#f9d387;font-style:normal}
+.ti-shelf .shelf-button{font-size:16px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;line-height:1.5;padding:16px 24px;background:#054b3d;color:white;margin-top:24px;font-weight:700;transition:transform .2s}
+.ti-shelf .shelf-hero .shelf-button{background:#ffdb8c;color:#10382e}
+.ti-shelf a:hover{text-decoration:underline;text-underline-offset:4px}
+.ti-shelf .shelf-button:hover{transform:translateY(-2px);text-decoration:none}
+.ti-shelf img{display:block;max-width:100%;height:auto}
+.ti-shelf .paper-stack{position:relative;transform:rotate(4deg);background:#fff;box-shadow:0 15px 45px #001c1b4d,0 10px #c4d2c8,0 14px #fffcf4;border-radius:10px;padding:20px}
+.ti-shelf .paper-stack:before{content:"";position:absolute;inset:-14px 36% auto;height:28px;background:#fce0a6c9;transform:rotate(-7deg)}
+.ti-shelf .detail-hero{padding:0;grid-template-columns:1fr 46%;gap:0}
+.ti-shelf .detail-hero>div{padding:clamp(29px,4vw,56px)}
+.ti-shelf .detail-hero>img{width:100%;height:100%;object-fit:cover;min-height:0}
+.ti-shelf .detail-hero h1{font-size:clamp(31px,3.3vw,49px)}
+.ti-shelf :is(#choose,#files){padding-top:52px;scroll-margin-top:70px}
+.ti-shelf .shelf-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:26px}
+.ti-shelf .shelf-cards>a,.ti-shelf .shelf-file{border-radius:20px;border:1px solid #d7e3da;overflow:hidden;background:white;box-shadow:0 7px 25px #14383205}
+.ti-shelf .shelf-cards>a,.ti-shelf .shelf-cards>a>div{display:flex;flex-direction:column;text-decoration:none}
+.ti-shelf .shelf-cards>a>div{padding:26px;flex:1}
+.ti-shelf .shelf-cards p{font-size:15px;margin-bottom:30px}
+.ti-shelf .shelf-cards strong{margin-top:auto;color:#075744}
+.ti-shelf .shelf-cards>a:hover{border-color:#397e67}
+.ti-shelf .shelf-file,.ti-shelf .shelf-case{display:grid;grid-template-columns:2fr 3fr;gap:26px 5%;align-items:center;padding:clamp(20px,3vw,44px);margin-bottom:28px}
+.ti-shelf .shelf-file figure{padding:20px;background:#f3f6f2;border-radius:14px}
+.ti-shelf .shelf-file figure img{box-shadow:0 4px 18px #10372a14;cursor:zoom-in}
+.ti-shelf .shelf-fine,.ti-shelf figcaption{margin-top:12px;font-size:13px;color:#47615c}
+.ti-shelf .shelf-tip{grid-column:1/-1;border-top:1px solid #dae3de;padding-top:18px;font-size:15px}
+.ti-shelf .shelf-case{grid-template-columns:1.6fr 1fr;padding-inline:0}
+.ti-shelf .shelf-case aside{background:#e4eee7;border-radius:20px;padding:28px}
+.ti-shelf .shelf-case p{margin:12px 0}
+.ti-shelf .shelf-case a,.ti-shelf .shelf-note a{display:inline-block;margin:12px 22px 0 0;color:#055341;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.ti-shelf .shelf-note{margin:44px 0 34px;background:#f2ecda;border-radius:18px;padding:clamp(22px,4vw,46px)}
+@media(max-width:960px){.ti-shelf .shelf-cards{grid-template-columns:repeat(2,1fr)}.ti-shelf .shelf-file{grid-template-columns:1fr 1fr}}
+@media(max-width:740px){
+.ti-shelf :is(.shelf-hero,.detail-hero,.shelf-file,.shelf-case,.shelf-cards){grid-template-columns:100%;gap:20px}
+.ti-shelf .shelf-hero{padding:23px 19px;border-radius:17px}
+.ti-shelf .paper-stack{margin:12px 6px 8px;transform:rotate(2deg);padding:10px}
+.ti-shelf .detail-hero{padding:0;gap:0}
+.ti-shelf .detail-hero>div{padding:25px 20px}
+.ti-shelf .detail-hero>img{height:auto;aspect-ratio:2.4}
+.ti-shelf .shelf-button{width:100%;font-size:15px;padding:15px 6px}
+.ti-shelf .shelf-file figure{padding:9px}
+.ti-shelf :is(#choose,#files){padding-top:28px}
+.ti-shelf .shelf-case{padding-block:12px}
+.ti-shelf .shelf-case aside{padding:22px}
+.ti-shelf h1{font-size:clamp(27px,7.9vw,34px)}
+}
+
+.ti-shelf .detail-hero h1{text-wrap:balance}
