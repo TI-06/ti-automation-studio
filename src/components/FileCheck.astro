@@ -95,12 +95,19 @@ const item=checks[mode];
         report.querySelector('h2')!.textContent=r.title;
         for(const [target,tag,items] of [['.stats','span',r.stats],['ul','li',r.details]] as const){
           report.querySelector(target)!.replaceChildren(...items.map(text=>{
-            const el=document.createElement(tag);el.textContent=text;return el;
+            const el=document.createElement(tag);
+            const split=text.indexOf(' ');
+            if(tag==='span' && split>0){
+              const value=document.createElement('strong');
+              value.textContent=text.slice(split+1);
+              el.append(text.slice(0,split+1),value);
+            }else el.textContent=text;
+            return el;
           }));
         }
         report.querySelector('.advice')!.textContent=r.advice;
         report.hidden=false;
-        status.focus({preventScroll:true});status.scrollIntoView({block:'center'});
+        status.focus({preventScroll:true});report.scrollIntoView({block:'start'});
         countTool(mode,file?'result':'sample');
       };
       worker.postMessage({mode,file});
