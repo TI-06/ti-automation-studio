@@ -188,7 +188,7 @@ const faqs = [
     <div class="container">
       <p class="eyebrow">開発実績</p>
       <h2 class="section-title">手作業がどう変わったか、事例で紹介します。</h2>
-      <p class="section-lead">実際の案件をもとに、画面の動きや業務の流れが分かるよう、顧客情報を伏せたサンプルで紹介しています。</p>
+      <p class="section-lead">顧客情報を伏せたサンプルで、実際の操作を紹介します。今のExcelを残した例には、<a href="/works/excel-business-application"><u>計算式を残して入力画面を作った事例</u></a>と、<a href="/works/inventory-product-tool"><u>商品画像を見ながら在庫を管理し、Excelで一括編集できるようにした事例</u></a>があります。</p>
       <div class="card-grid">
         {featuredWorks.map((work) => (
           <a class="work-card home-work-card" href={`/works/${work.slug}`}>
@@ -221,7 +221,7 @@ const faqs = [
     <div class="container">
       <p class="eyebrow">対応サービス</p>
       <h2 class="section-title">Excel・GAS・Pythonで自動化できる仕事</h2>
-      <p class="section-lead">Excelで十分な業務はそのまま活かし、複数人で使うならWeb化するなど、用途に合わせて構成を決めます。</p>
+      <p class="section-lead">毎月の集計なら、<a href="/solutions/excel-multiple-files-aggregation/"><u>各支店のExcelをまとめる方法</u></a>から。複数人の入力が重なって上書きが起きるなら、<a href="/stories/excel-or-web-choice/"><u>Excelを残すか、Webに移すかの判断基準</u></a>も参考にしてください。</p>
       <div class="service-grid">
         {services.map(([title, copy, href, icon]) => (
           <a class="service service-linked" href={href}>
@@ -244,7 +244,7 @@ const faqs = [
     <div class="container">
       <p class="eyebrow">料金の目安</p>
       <h2 class="section-title">開発費用の目安</h2>
-      <p class="section-lead">既存ツールの修正からWebシステムまで。内容や作業範囲によって金額は変わるため、まずは概算の参考としてご覧ください。</p>
+      <p class="section-lead">同じ入力画面でも、承認後の修正や履歴をどこまで扱うかで費用が変わります。<a href="/stories/development-quote-scope/"><u>見積もりが変わるポイント</u></a>を、金額の目安とあわせてご覧ください。</p>
       <div class="home-price-grid">
         {priceRanges.map(([label, price, copy]) => (
           <article class="home-price-card">
@@ -340,7 +340,7 @@ const faqs = [
     <div class="container">
       <p class="eyebrow">読みもの</p>
       <h2 class="section-title">業務システムの開発で気づいたこと</h2>
-      <p class="section-lead">開発現場で考えたことから、Excel・CSVの困りごと、使いやすい画面の工夫まで。ちょっとした時間に読める記事を集めました。</p>
+      <p class="section-lead"><a href="/stories/vehicle-register-first/"><u>100台の車両台帳で最初にそろえる項目</u></a>や、<a href="/stories/small-business-website-trust/"><u>制作実績を見ても依頼を決められない理由</u></a>など、仕事の進め方を具体例で紹介します。</p>
       <div class="stories-card-grid">{featuredStories.map((story) => <StoryCard story={story}/>)}</div>
       <div class="stories-home-actions">
         <a class="stories-link-button" href="/stories/">読みものをもっと見る <span aria-hidden="true">↗</span></a>

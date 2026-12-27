@@ -81,3 +81,13 @@ for(const [source,links] of graph){
 const groups = new Map();
 for(const [url,title] of titles){if(!groups.has(title)) groups.set(title,[]);groups.get(title).push(url);}
 console.log('LINK_SUMMARY',JSON.stringify({inspected:graph.size,reachable:depth.size,unreachable:urls.filter(u=>!depth.has(u)),maxDepth:Math.max(...depth.values()),pages:urls.map(u=>({url:u,depth:depth.get(u)??null,inbound:inbound.get(u)})),offSitemap:[...offSitemap].map(([url,sources])=>({url,count:sources.length,example:sources[0]})),duplicateTitles:[...groups].filter(([,u])=>u.length>1)}));
+
+ // 入口から本文へ直接進める範囲を記録する。検索登録件数とは別の指標。
+const entries = [origin+'/',origin+'/solutions/'];
+const direct = new Set(entries.flatMap(entry=>[entry,...(graph.get(entry)??[])]));
+const missing = urls.filter(url=>!direct.has(url));
+console.log('ENTRY_COVERAGE',JSON.stringify({entries,total:urls.length,covered:urls.length-missing.length,missing}));
+if (depth.size !== urls.length) {
+  console.error('サイトマップにトップからたどれないURLがあります');
+  process.exitCode=1;
+}
