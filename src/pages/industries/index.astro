@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sectors } from '../../data/industries';
+import '../../styles/industries.css';
+export const prerender=true;
+const items=sectors.map((s,i)=>({'@type':'ListItem',position:i+1,name:s.heading,url:new URL('/industries/'+s.slug+'/',Astro.site).href}));
+---
+<BaseLayout title="業種別の無料Excelテンプレート｜工程表・出荷表・清掃指示書ほか6種類" description="建設、卸売、物流、製菓、宿泊向けのExcelテンプレートを6種類配布。記入例と入力用シート、計算式付き。登録なしでダウンロードできます。" structuredData={{'@context':'https://schema.org','@type':'ItemList',itemListElement:items}}>
+<div class="ti-shelf">
+  <div class="shelf-width">
+    <nav class="crumb"><a href="/">トップ</a> ／ 業種別テンプレート</nav>
+    <header class="shelf-hero">
+      <div><small>無料配布　／　5業種・6種類</small>
+      <h1>仕事で使う、<br/><em>Excel</em> テンプレート</h1>
+      <p>明日の人員配置から、月末の請求チェックまで。<br/>記入例を見ながら、手元のExcelで始められます。</p>
+      <a class="shelf-button" href="#choose">業種から選ぶ　↓</a></div>
+      <a class="paper-stack" href="/industries/construction/" aria-label="週間工程表の詳細へ"><img src="/templates/schedule.webp" alt="週間工程表の記入例" width="1280" height="660" /></a>
+    </header>
+    <section id="choose"><h2>どの仕事に使いますか？</h2>
+      <p>全ファイルに入力用と記入例の2シートが入っています。登録不要で、マクロは使っていません。</p>
+      <div class="shelf-cards">
+        {sectors.map(s=><a href={'/industries/'+s.slug+'/'}>
+          <img width="1200" height="675" src={'/eyecatches/stories-v2/'+s.story+'.webp'} alt="" />
+          <div><small>{s.sector}</small><h3>{s.heading}</h3><p>{s.lead}</p><strong>記入例とダウンロード　→</strong></div>
+        </a>)}
+      </div>
+    </section>
+    <aside class="shelf-note"><h2>使い始める前に</h2><p>まず「記入例」で計算の流れを確認し、「入力用」を選んで別名で保存してください。自社の業務に合わせて項目名や書式を変更できます。印刷は使用中のシートだけを選ぶと、見本が混ざりません。</p><a href="/tools">ブラウザで使える無料ツールを見る →</a></aside>
+  </div>
+</div>
+</BaseLayout>
