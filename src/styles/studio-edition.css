@@ -1,0 +1,103 @@
+/* The portfolio shares its ink, paper and brass palette with the tool suite.
+   Keep interactive tool panels and print layouts independent. */
+@media screen {
+  body.studio-edition {
+    --ink:#102f33;
+    --paper:#f6f7f3;
+    --fir:#11594f;
+    --brass:#f2d293;
+    --cover:repeating-radial-gradient(ellipse 46% 133% at 107% 146%,transparent 0 16px,#bbe4d318 17px,transparent 18px 25px),radial-gradient(ellipse at 92% 97%,#1d675d,transparent 63%),linear-gradient(108deg,#0b232b,#103f40);
+    background:var(--paper);
+    color:var(--ink);
+  }
+  body.studio-edition main {background:var(--paper);display:flow-root}
+  body.studio-edition .site-header {background:#f8faf6f5;border-bottom:1px solid #d6e0dc;backdrop-filter:blur(16px)}
+  body.studio-edition .site-header .brand-mark {background:linear-gradient(127deg,#103737,#248070);border-radius:7px}
+  body.studio-edition main :is(.premium-hero,.about-v2-hero,.page-hero,.service-hero,.stories-landing-head,.story-article-header) {
+    background:var(--cover)!important;
+    color:#fff;
+    width:min(1500px,calc(100% - 4vw));
+    margin:clamp(12px,2vw,32px) auto 0;
+    border-radius:clamp(16px,2vw,32px);
+    padding-block:clamp(38px,5vw,84px);
+    border:0;
+    box-shadow:0 16px 40px -30px #10333680;
+  }
+  body.studio-edition main :is(.premium-hero,.about-v2-hero,.page-hero,.service-hero,.stories-landing-head,.story-article-header)::before,
+  body.studio-edition main :is(.premium-hero,.about-v2-hero,.page-hero,.service-hero,.stories-landing-head,.story-article-header)::after {display:none}
+  body.studio-edition main :is(.premium-hero,.about-v2-hero,.page-hero,.service-hero,.stories-landing-head,.story-article-header) h1,
+  body.studio-edition main .premium-hero h1 .hero-line {color:#fbfcf6!important;text-wrap:balance;line-height:1.32}
+  body.studio-edition main :is(.premium-hero,.about-v2-hero,.page-hero,.service-hero,.stories-landing-head,.story-article-header) :is(.eyebrow,.about-v2-kicker,h1 .accent,h1 span.accent,.story-article-meta time) {color:var(--brass)!important}
+  body.studio-edition main :is(.hero-copy,.about-v2-hero-lead,.price-firstview-lead,.price-firstview-note,.case-hero-copy,.service-hero-lead,.service-hero-description,.story-article-lead,.stories-landing-count,.stories-landing-count strong,.portfolio-hero-copy>p:not(.eyebrow),.stories-landing-inner>p:not(.eyebrow),.page-hero>.container>p:not(.eyebrow),.service-hero .section-lead,.hero-trust-inline strong,.hero-trust-inline a,.hero-decision-links a,.story-article-meta span) {color:#e1efeb!important}
+  body.studio-edition main :is(.premium-hero,.about-v2-hero,.page-hero,.service-hero,.stories-landing-head,.story-article-header) :is(.breadcrumb,.breadcrumb a,.breadcrumb span,.section-lead a) {color:#d4e6df!important}
+  body.studio-edition main :is(.hero,.service-hero,.page-hero,.about-v2-hero) :is(.hero-actions .btn,.about-v2-secondary,.about-v2-hero-tags span,.case-hero .tag,.cluster-nav a) {background:#ffffff0d!important;color:white!important;border:1px solid #ffffff60!important}
+  body.studio-edition main :is(.hero,.service-hero,.page-hero,.about-v2-hero) :is(.hero-actions .btn-primary,.price-firstview .btn-primary,.about-v2-primary) {background:var(--brass)!important;color:#152e2d!important;border-color:transparent!important}
+  body.studio-edition main :is(.hero,.service-hero,.page-hero,.about-v2-hero) :is(.hero-actions .btn,.about-v2-hero-links a,.cluster-nav a):hover {background:white!important;color:#113936!important}
+  body.studio-edition main :is(.hero-trust-inline,.hero-decision-links) {background:none;border-color:#ffffff38}
+  body.studio-edition main :is(.about-v2-identity,.portfolio-hero-panel,.case-hero-side,.price-firstview .price-card,.showcase-window) {background:#fbfcf8!important;border:1px solid #dbe5df;border-radius:18px;box-shadow:0 24px 48px -24px #00161980;color:var(--ink)}
+  body.studio-edition main :is(.portfolio-hero-panel,.case-hero-side,.price-firstview .price-card,.about-v2-identity) :is(strong,p,small,span:not(.brand-avatar span),a) {color:var(--ink)!important}
+  body.studio-edition main .price-firstview .price-card strong {font-variant-numeric:tabular-nums;color:var(--fir)!important}
+  body.studio-edition main .showcase-switcher {border:0;background:transparent}
+  body.studio-edition main .showcase-tab {color:white!important;background:#0b302f!important;border-color:#ffffff4d!important}
+  body.studio-edition main .showcase-tab.is-current {background:#f3d79e!important;color:var(--ink)!important}
+  body.studio-edition main .showcase-tab span {color:inherit}
+  body.studio-edition .field-index .container {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:24px 0;border-bottom:1px solid #c5d5cf;gap:8px}
+  body.studio-edition .field-index .container>* {display:grid;align-content:center;gap:6px;padding:10px clamp(5px,1vw,16px);border-left:1px solid #c5d5cf;color:var(--ink);font-size:clamp(13px,1.1vw,16px)}
+  body.studio-edition .field-index .container>div {border-left:0;padding-left:0;font-weight:700}
+  body.studio-edition .field-index .container>div a {color:var(--fir);font-size:13px}
+  body.studio-edition .field-index a span {color:#50695e;font-weight:600;font-size:12px}
+  body.studio-edition .field-index i {font-style:normal;color:#976724}
+  body.studio-edition .field-index .container>a:hover {background:#e4eee8}
+  body.studio-edition main :is(.section-title,.about-v2-section h2,.story-article-body h2,.solution-hero h1) {letter-spacing:-.025em;text-wrap:balance}
+  body.studio-edition main :is(.audience-card,.price-card,.service-card,.case-card,.story-card,.guide-tool-grid a,.about-v2-section article,.contact-form-panel,.solution-answer) {border-radius:16px;border-color:#cfddd8;box-shadow:0 10px 24px -20px #153b3f69}
+  body.studio-edition main .contact-form-panel {padding:clamp(16px,3vw,40px);background:white;border:1px solid #d2ded9}
+  body.studio-edition main :is(.solution-hero,.about-v2-career) {background:linear-gradient(#e3eee8,#f6f7f3)}
+  body.studio-edition main .solution-answer {background:white;border-left:4px solid #af8345}
+  body.studio-edition :focus-visible {outline:3px solid #b78029;outline-offset:4px}
+  body.studio-edition .site-footer {background:#102e32;color:#edf6f3}
+  body.studio-edition .site-footer :is(a,span,p,strong,div) {color:#edf6f3}
+}
+@media screen and (max-width:1050px) {
+  body.studio-edition .field-index .container {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media screen and (max-width:650px) {
+  body.studio-edition main :is(.premium-hero,.about-v2-hero,.page-hero,.service-hero,.stories-landing-head,.story-article-header) {width:96%;padding-block:30px}
+  body.studio-edition .field-index .container {grid-template-columns:repeat(2,minmax(0,1fr));padding:16px 0}
+  body.studio-edition .field-index .container>* {padding:10px 6px;border:0;background:white;border-radius:9px;text-align:center}
+  body.studio-edition .field-index .container>div {background:none}
+  body.studio-edition main .premium-hero h1 {font-size:clamp(22px,6.6vw,36px)}
+}
+@media screen {
+  body.studio-edition main .premium-hero h1 .hero-line.accent,
+  body.studio-edition main .stories-landing-head h1 span {
+    -webkit-text-fill-color:var(--brass);
+    color:var(--brass)!important;
+  }
+  body.studio-edition main .repair-visual-card strong {color:var(--ink)!important}
+  body.studio-edition main .story-article-meta span {background:#183f40;padding:5px 9px}
+  body.studio-edition main .stories-landing-head .stories-landing-inner {padding-block:0}
+  body.studio-edition main .premium-hero .hero-actions {display:flex;align-items:center;flex-wrap:wrap}
+  body.studio-edition main .premium-hero .hero-actions a[href="/works"] {background:transparent!important;border:0!important;padding-inline:6px;color:white!important;text-decoration:underline;text-underline-offset:5px}
+  body.studio-edition main .experience-links {display:grid;margin-top:20px}
+  body.studio-edition main .experience-links a {
+    display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;
+    gap:14px;padding:16px 0;border-top:1px solid #b7cec4;
+    color:var(--ink);font-size:clamp(.88rem,1.3vw,1rem);font-weight:640;
+  }
+  body.studio-edition .experience-links small {font-size:.78rem;color:#417063;letter-spacing:.12em}
+  body.studio-edition .experience-links b {color:var(--fir)}
+  body.studio-edition main :is(.work-card,.portfolio-featured-card,.portfolio-case-card,.service-index-card,.home-price-card,.process-phase-card,.tool-card,.portfolio-tool-card) {
+    border-radius:17px;border:1px solid #d6e2dc;box-shadow:0 15px 32px -24px #0c36382e;overflow:hidden;
+  }
+  body.studio-edition main :is(.home-price-card,.price-card) {border-top:3px solid #977441}
+  body.studio-edition main .about-v2-section:nth-of-type(even) {background:#fcfcf8}
+  body.studio-edition main .about-v2-kicker {font-weight:700;letter-spacing:.1em}
+  body.studio-edition main :is(.about-v2-readable,.story-article-body,.solution-reader-intro) {line-height:1.95}
+  body.studio-edition main .service-visual:has(img) {overflow:hidden;border-radius:18px;box-shadow:0 16px 42px -22px #001e25}
+  body.studio-edition main .portfolio-metric a {color:var(--fir);text-decoration:underline;text-underline-offset:4px}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  body.studio-edition main :is(.portfolio-featured-card,.portfolio-case-card,.service-index-card,.story-card,.work-card,.tool-card,.experience-links a) {transition:transform .2s ease,box-shadow .2s ease}
+  body.studio-edition main :is(.portfolio-featured-card,.portfolio-case-card,.service-index-card,.story-card,.work-card,.tool-card):hover {transform:translateY(-4px);box-shadow:0 16px 32px -18px #10453e52}
+  body.studio-edition main .experience-links a:hover {transform:translateX(4px)}
+}
