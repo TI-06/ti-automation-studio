@@ -1,4 +1,6 @@
 ---
+import ToolMark from '../ToolMark.astro';
+import '../../styles/tool-studio.css';
 interface Props {
   title: string;
   subtitle: string;
@@ -16,7 +18,7 @@ const {
 
 <section class="tool-app-shell" aria-labelledby="tool-app-title">
   <header class="tool-app-bar">
-    <div class="tool-app-heading">
+    <div class="tool-app-heading"><ToolMark kind={Astro.url.pathname.split("/").filter(Boolean).pop() ?? ""} />
       <p class="tool-app-kicker">{eyebrow}</p>
       <h1 id="tool-app-title">{title}</h1>
       <p class="tool-app-subtitle">{subtitle}</p>

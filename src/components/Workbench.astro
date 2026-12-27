@@ -1,0 +1,31 @@
+---
+import ToolMark from './ToolMark.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { jobs } from '../workbench/catalog.mjs';
+import '../styles/tool-studio.css';
+interface Props {index:number}
+const {index}=Astro.props;
+const item=jobs[index];
+const url=new URL('/tools/'+item.slug,Astro.site).href;
+---
+<BaseLayout title={item.title+'｜Excel・CSV 無料ツール'} description={item.intro} canonical={url}
+ structuredData={{'@context':'https://schema.org','@type':'WebApplication',name:item.title,url,applicationCategory:'BusinessApplication',operatingSystem:'Web',offers:{'@type':'Offer',price:'0',priceCurrency:'JPY'}}}>
+<section class="studio" data-studio={index}>
+  <a href="/tools" class="back">← ツール一覧</a>
+  <div class="folio">
+    <header class="mast"><ToolMark kind={item.slug} />
+      <div><small>TI　 /　 {item.sector}　　0{index+1}</small>
+      <h1>{item.title}</h1><p>{item.intro}</p></div>
+      <button data-act="demo">サンプルで試す　↗</button>
+    </header>
+    <div class="subline"><span>無料・登録不要　／　ファイルは端末内で処理</span><button data-act="clear">最初から</button></div>
+    <noscript>JavaScriptを有効にしてください。</noscript>
+    <div id="feedback" role="status" tabindex="-1"></div>
+    <div id="desk"></div>
+  </div>
+  <aside><h2>使う前に</h2><p>{item.hint}</p>
+  <p>Excel（.xlsx・.xlsm）とCSVに対応。各20MB、見出しを含め5万行、256列、200万セルまで。マクロは実行しません。元ファイルを変更せず、画面を閉じると作業内容は消えます。</p>
+  <a href={'/contact?source='+item.slug}>自社の帳票に合わせた変更を相談する →</a></aside>
+</section>
+<script>import '../workbench/ui.mjs'</script>
+</BaseLayout>

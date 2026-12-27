@@ -1,4 +1,6 @@
 ---
+import ToolMark from './ToolMark.astro';
+import '../styles/tool-studio.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {checks} from '../data/file-checks';
 interface Props { mode:keyof typeof checks }
@@ -8,9 +10,9 @@ const item=checks[mode];
 <BaseLayout title={item.name+'｜無料・登録不要'} description={item.intro} canonical={new URL('/tools/'+mode,Astro.site).href}>
   <section class="check container" data-check={mode}>
     <a href="/tools">← 無料ツール一覧</a>
-    <p class="eyebrow">ファイル点検　／　無料・登録不要</p>
+    <header class="mast"><ToolMark kind={mode} /><div><p class="eyebrow">ファイル点検　／　無料・登録不要</p>
     <h1>{item.name}</h1>
-    <p>{item.intro}</p>
+    <p>{item.intro}</p></div></header>
     <div class="panel">
       <label for="pick">{item.ext.split(',').join(' / ')}　最大{item.limit}MB</label>
       <input type="file" id="pick" accept={item.ext} />
@@ -93,12 +95,19 @@ const item=checks[mode];
         report.querySelector('h2')!.textContent=r.title;
         for(const [target,tag,items] of [['.stats','span',r.stats],['ul','li',r.details]] as const){
           report.querySelector(target)!.replaceChildren(...items.map(text=>{
-            const el=document.createElement(tag);el.textContent=text;return el;
+            const el=document.createElement(tag);
+            const split=text.indexOf(' ');
+            if(tag==='span' && split>0){
+              const value=document.createElement('strong');
+              value.textContent=text.slice(split+1);
+              el.append(text.slice(0,split+1),value);
+            }else el.textContent=text;
+            return el;
           }));
         }
         report.querySelector('.advice')!.textContent=r.advice;
         report.hidden=false;
-        status.focus({preventScroll:true});status.scrollIntoView({block:'center'});
+        status.focus({preventScroll:true});report.scrollIntoView({block:'start'});
         countTool(mode,file?'result':'sample');
       };
       worker.postMessage({mode,file});

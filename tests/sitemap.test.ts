@@ -21,6 +21,7 @@ const expectedPaths = [
   '/solutions/',
   '/stories/',
   '/tools',
+  '/tools/crew-plan', '/tools/delivery-audit', '/tools/order-converter', '/tools/bakery-plan', '/tools/stay-cleaning',
   '/tools/excel-health', '/tools/csv-check', '/tools/excel-links',
   '/about',
   '/services/gas-repair',

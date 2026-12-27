@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { jobs } from '../workbench/catalog.mjs';
 import { checks } from '../data/file-checks';
 import { services } from '../data/services';
 import { works } from '../data/works';
@@ -30,6 +31,7 @@ const escapeXml = (value: string) =>
 const collectPaths = () => {
   const paths = new Set<string>([
     ...coreCanonicalPaths,
+    ...jobs.map(j => '/tools/' + j.slug),
     ...Object.keys(checks).map(slug => '/tools/'+slug),
     ...standaloneServicePaths,
     ...services.map((service) => `/services/${service.slug}/`),

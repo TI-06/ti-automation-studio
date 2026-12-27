@@ -621,10 +621,21 @@ export function initDashboardBuilder(appRoot: HTMLElement): void {
       : 'ファイルを選ぶか、サンプルデータでお試しください。';
   }
 
+  let revealSample = false;
   function renderAllResults(): void {
     renderSummary();
     renderWidgets();
     renderDataTable();
+    if (revealSample && state.format === 'sample') {
+      revealSample = false;
+      tabButtons.find(item => item.dataset.dashboardTab === 'dashboard')?.click();
+      const title = appRoot.querySelector<HTMLElement>('[data-dashboard-title]');
+      if (title) {
+        title.tabIndex = -1;
+        title.focus({ preventScroll: true });
+        title.closest('.dashboard-board')?.scrollIntoView({ block: 'start' });
+      }
+    }
     if (state.dataset && state.widgets.length > 0) { resultCta.show(); countTool('dashboard-builder', state.format === 'sample' ? 'sample' : 'result'); }
     else resultCta.hide();
     setBusy(false);
@@ -949,6 +960,7 @@ export function initDashboardBuilder(appRoot: HTMLElement): void {
     state.detectedEncoding = 'unknown';
     fileInput.value = '';
     fileName.textContent = 'サンプル売上データ';
+    revealSample = true;
     setDataset(createDashboardSample());
   });
 

@@ -147,6 +147,7 @@ function setList(container: HTMLElement, values: string[], emptyText: string): v
 }
 
 export function initAutomationDiagnosis(appRoot: HTMLElement): void {
+  let initialized = false;
   let currentStep = 1;
   let example = false;
   appRoot.addEventListener('input', () => { if (currentStep < 6) example = false; });
@@ -350,7 +351,7 @@ export function initAutomationDiagnosis(appRoot: HTMLElement): void {
     clearMessages();
     if (currentStep === 5) renderReview();
     if (currentStep === 6) calculateAndRender();
-    appRoot.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (initialized) appRoot.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function setCheckboxValues(name: string, values: string[]): void {
@@ -446,4 +447,5 @@ export function initAutomationDiagnosis(appRoot: HTMLElement): void {
   printButton.addEventListener('click', () => window.print());
 
   reset();
+  initialized = true;
 }

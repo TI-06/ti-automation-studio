@@ -109,9 +109,25 @@ try{
         try{
           await page.locator(sampleSelector).first().scrollIntoViewIfNeeded();
           await page.locator(sampleSelector).first().click({timeout:5000});
+          if(name==='excel') {
+            await page.locator('[data-run-compare]').click({timeout:10000});
+            await page.locator('[data-diff-body] tr').first().waitFor({state:'visible',timeout:10000});
+          }
+          if(name==='cleaner') await page.locator('.cleaner-issue-card').first().waitFor({state:'visible',timeout:10000});
+          if(name==='diagnosis') await page.locator('[data-diagnosis-report]').waitFor({state:'visible',timeout:10000});
+          if(name==='dashboard') await page.locator('.dashboard-widget').first().waitFor({state:'visible',timeout:10000});
           if(sampleSelector==='#sample') await page.locator('#report:not([hidden]) h2').waitFor({state:'visible',timeout:10000});
           if(name==='schedule-demo') await page.locator('[data-plan]').filter({hasText:'未確認'}).waitFor({state:'visible',timeout:5000});
           await page.waitForTimeout(1900);
+          if(name==='dashboard' && await page.locator('.dashboard-widget-tools button').evaluateAll(buttons=>buttons.some(b=>b.offsetWidth && (b.scrollHeight>b.clientHeight+1 || b.scrollWidth>b.clientWidth+1))))issues.push(name+'@'+width+': clipped widget controls');
+          const resultWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
+          if(resultWidth>width+4)issues.push(name+'@'+width+': result overflow '+resultWidth);
+          if(width<=390 && ['excel','cleaner','dashboard'].includes(name)){
+            const selector=name==='dashboard'?'[data-dashboard-title]':'[data-tool-mobile-nav]';
+            const rect=await page.locator(selector).boundingBox();
+            if(!rect || rect.y<54 || rect.y+rect.height>844)issues.push(name+'@'+width+': result navigation obscured '+JSON.stringify(rect));
+          }
+
           await page.screenshot({path:path.join(output,name+'-'+width+'-sample.jpg'),type:'jpeg',quality:70,animations:'disabled'});
           const sampleResult=await page.evaluate(()=>({
             h2:[...document.querySelectorAll('h2')].filter(e=>e.getBoundingClientRect().height>0).slice(0,6).map(x=>x.textContent?.trim()),
