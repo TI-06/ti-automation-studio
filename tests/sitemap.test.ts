@@ -20,6 +20,7 @@ const expectedPaths = [
   '/price',
   '/solutions/',
   '/stories/',
+  '/industries/', ...['construction','sales','logistics','bakery','hospitality'].map(slug => '/industries/'+slug+'/'),
   '/tools',
   '/tools/crew-plan', '/tools/delivery-audit', '/tools/order-converter', '/tools/bakery-plan', '/tools/stay-cleaning',
   '/tools/excel-health', '/tools/csv-check', '/tools/excel-links',
@@ -80,14 +81,14 @@ describe('Google Search Console向けサイトマップ', () => {
   it('本文の更新が確認できたURLにだけ正確なlastmodを付ける', async () => {
     const { xml } = await getSitemap();
     expect(xml).toContain(`<loc>${SITE}/solutions/excel-multiple-files-aggregation/</loc>\n    <lastmod>2026-12-25</lastmod>`);
-    expect(xml).toContain(`<loc>${SITE}/stories/vehicle-register-first/</loc>\n    <lastmod>2026-12-25</lastmod>`);
-    for (const path of ['/', '/solutions/']) {
+    expect(xml).toContain(`<loc>${SITE}/stories/vehicle-register-first/</loc>\n    <lastmod>2026-12-27</lastmod>`);
+    for (const path of ['/', '/solutions/', '/stories/', '/tools/excel-health','/tools/csv-check','/tools/excel-links','/industries/']) {
       expect(xml).toContain(`<loc>${SITE}${path}</loc>\n    <lastmod>2026-12-27</lastmod>`);
     }
-    for (const path of ['/tools', '/tools/excel-health','/tools/csv-check','/tools/excel-links','/works/construction-site-operations']) {
+    for (const path of ['/tools','/works/construction-site-operations']) {
       expect(xml).toContain(`<loc>${SITE}${path}</loc>\n    <lastmod>2026-12-26</lastmod>`);
     }
-    for (const path of ['/about', '/works/learner-progress-management', '/services/vba-repair', '/stories/', '/tools/excel-diff']) {
+    for (const path of ['/about', '/works/learner-progress-management', '/services/vba-repair', '/tools/excel-diff']) {
       expect(xml).toContain(`<loc>${SITE}${path}</loc>\n    <lastmod>2026-12-25</lastmod>`);
     }
     expect(xml).toContain(`<loc>${SITE}/price</loc>\n  </url>`);
