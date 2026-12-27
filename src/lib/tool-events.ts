@@ -1,4 +1,4 @@
-export const tools = ['excel-diff','data-cleaner','dashboard-builder','automation-diagnosis','monthly-stock','excel-health','csv-check','excel-links','schedule-demo'] as const;
+export const tools = ['excel-diff','data-cleaner','dashboard-builder','automation-diagnosis','monthly-stock','excel-health','csv-check','excel-links','schedule-demo','crew-plan','delivery-audit','order-converter','bakery-plan','stay-cleaning'] as const;
 export type Tool = typeof tools[number];
 export const events = ['sample','result','contact'] as const;
 type Action = typeof events[number];

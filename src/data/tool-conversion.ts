@@ -1,6 +1,11 @@
 import { checks } from './file-checks';
 export type ToolSource =
   | keyof typeof checks
+  | 'crew-plan'
+  | 'delivery-audit'
+  | 'order-converter'
+  | 'bakery-plan'
+  | 'stay-cleaning'
   | 'schedule-demo'
   | 'monthly-stock'
   | 'excel-diff'
@@ -26,6 +31,31 @@ export const TOOL_CONVERSION_CONFIG: Record<ToolSource, ToolConversionConfig> = 
     resultTitle:item.cta,resultDescription:item.intro,serviceHref:item.service,
     serviceLabel:'対応サービスを見る', contactLabel:item.cta,
   }])) as Record<keyof typeof checks,ToolConversionConfig>,
+  'crew-plan': {
+    source:'crew-plan',contextLabel:'現場の応援人数についてのご相談',category:'Excel・スプレッドシート自動化',
+    resultTitle:'現場の応援人数を自社の帳票に合わせる',resultDescription:'現在の入力表や提出先の指定書式に合わせた変更をご相談いただけます。',
+    serviceHref:'/services/excel-automation/',serviceLabel:'対応サービスを見る',contactLabel:'帳票について相談する',
+  },
+  'delivery-audit': {
+    source:'delivery-audit',contextLabel:'分納と請求の照合についてのご相談',category:'Excel・スプレッドシート自動化',
+    resultTitle:'分納と請求の照合を自社の帳票に合わせる',resultDescription:'現在の入力表や提出先の指定書式に合わせた変更をご相談いただけます。',
+    serviceHref:'/services/excel-automation/',serviceLabel:'対応サービスを見る',contactLabel:'帳票について相談する',
+  },
+  'order-converter': {
+    source:'order-converter',contextLabel:'注文CSVの変換についてのご相談',category:'Excel・スプレッドシート自動化',
+    resultTitle:'注文CSVの変換を自社の帳票に合わせる',resultDescription:'現在の入力表や提出先の指定書式に合わせた変更をご相談いただけます。',
+    serviceHref:'/services/excel-automation/',serviceLabel:'対応サービスを見る',contactLabel:'帳票について相談する',
+  },
+  'bakery-plan': {
+    source:'bakery-plan',contextLabel:'仕込みと発注についてのご相談',category:'Excel・スプレッドシート自動化',
+    resultTitle:'仕込みと発注を自社の帳票に合わせる',resultDescription:'現在の入力表や提出先の指定書式に合わせた変更をご相談いただけます。',
+    serviceHref:'/services/excel-automation/',serviceLabel:'対応サービスを見る',contactLabel:'帳票について相談する',
+  },
+  'stay-cleaning': {
+    source:'stay-cleaning',contextLabel:'予約変更と清掃についてのご相談',category:'Excel・スプレッドシート自動化',
+    resultTitle:'予約変更と清掃を自社の帳票に合わせる',resultDescription:'現在の入力表や提出先の指定書式に合わせた変更をご相談いただけます。',
+    serviceHref:'/services/excel-automation/',serviceLabel:'対応サービスを見る',contactLabel:'帳票について相談する',
+  },
   'schedule-demo': {
     source:'schedule-demo',contextLabel:'工程管理デモからのご相談',category:'Webシステム・管理画面',
     resultTitle:'工程管理を相談する',resultDescription:'予定と担当者の管理を相談できます。',
