@@ -1,11 +1,11 @@
 // 実際に本文・主要導線を変更した日だけを記録する。ビルド日は使用しない。
 export const significantUpdates: Record<string,string> = {
-  '/': '2026-12-26',
+  '/': '2026-12-27',
   '/tools/excel-health': '2026-12-26',
   '/tools/csv-check': '2026-12-26',
   '/tools/excel-links': '2026-12-26',
   '/tools': '2026-12-26',
-  '/solutions/': '2026-12-26',
+  '/solutions/': '2026-12-27',
   '/services/gas-repair': '2026-12-25',
   '/services/vba-repair': '2026-12-25',
   '/about': '2026-12-25',

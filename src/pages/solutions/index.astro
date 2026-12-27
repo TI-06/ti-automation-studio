@@ -78,7 +78,7 @@ const structuredData = {
         <p>商品コードと倉庫を設定済みです。確認するまで行は削除されません。</p>
         <p><a href="/samples/stock-by-warehouse.csv" download>練習用CSVをダウンロード（4行）</a></p>
         <p><a href="/tools/data-cleaner">無料のデータ整理ツール</a>でこのCSVを開き、「商品コード」に「倉庫」を追加して「重複を確認する」を押します。削除候補が東の1行だけか、適用前に確認してください。</p>
-        <p>途中で取り込みが止まったら、<a href="/stories/csv-import-stops/">再取込前の確認表</a>で登録済みの範囲を調べられます。</p>
+        <p>取込前に<a href="/tools/csv-check"><u>CSVの列ずれや空欄を調べる</u></a>こともできます。途中で取り込みが止まったら、<a href="/stories/csv-import-stops/">再取込前の確認表</a>で登録済みの範囲を調べられます。</p>
       </div>
     </div>
   </section>
@@ -95,6 +95,10 @@ const structuredData = {
           </div>
           {cluster.key === 'excel' && <p class="repair-route">今のマクロが止まる場合は、<a href="/services/vba-repair"><u>Excelマクロ・VBAの修正内容</u></a>をご覧ください。</p>}
           {cluster.key === 'gas' && <p class="repair-route">自動メールが届かない場合は、<a href="/services/gas-repair"><u>GASのエラー修正と調査の流れ</u></a>を確認できます。</p>}
+          {cluster.key === 'excel' && <p class="repair-route">開くのに時間がかかるときは、<a href="/tools/excel-health"><u>シートごとの数式や書式の量</u></a>を確認します。更新の確認が毎回出る場合は、<a href="/tools/excel-links"><u>別ブックへのリンクを探す</u></a>ところから始めてください。</p>}
+          {cluster.key === 'gas' && <p class="repair-route">画面を開くたびに待たされるときは、<a href="/stories/gas-slow-first-check/"><u>GASで最初に時間を測る箇所</u></a>を確認してください。複数の担当者で使う場合は、<a href="/stories/login-is-not-access-control/"><u>ログイン後に誰がどのデータを見られるか</u></a>も決めておきます。</p>}
+          {cluster.key === 'python' && <p class="repair-route">合計が合わないときは、<a href="/stories/excel-csv-cleanup/"><u>同じ商品が別々に集計される原因</u></a>を確認します。毎月何十ファイルも届く場合は、<a href="/works/bulk-data-processing"><u>一括で検証してエラー行だけを確認する事例</u></a>も参考になります。</p>}
+          {cluster.key === 'automation' && <p class="repair-route"><a href="/works/pdf-document-automation"><u>帳票の作成からファイル名の設定、保存までを自動化した事例</u></a>です。紙で渡す帳票は、<a href="/stories/pdf-print-margins/"><u>印刷時の余白と文字の大きさ</u></a>も試し刷りで確認します。</p>}
           <div class="solution-grid">
             {clusterSolutions.map((solution) => (
               <a class="solution-card" href={`/solutions/${solution.slug}/`}>
@@ -118,7 +122,7 @@ const structuredData = {
   <section class="section">
     <div class="container"><div class="solution-guide" style="margin-bottom:26px">
       <div><p class="eyebrow">気軽に読みたい方へ</p><h2>現場の話や失敗の話もあります。</h2></div>
-      <div><p>技術や手順だけでなく、実際の業務で困りやすいことや、道具の選び方を紹介する読みものも用意しました。</p><div class="hero-actions"><a class="btn" href="/stories/">読みものを見る →</a></div></div>
+      <div><p>操作を間違えて昨日の台帳に戻したいとき、どのファイルを使いますか？　<a href="/stories/backup-five-generations/"><u>バックアップを実際に戻せるか確認する方法</u></a>を紹介します。</p><div class="hero-actions"><a class="btn" href="/stories/">読みものを見る →</a></div></div>
     </div></div>
     <div class="container solution-guide">
       <div>
