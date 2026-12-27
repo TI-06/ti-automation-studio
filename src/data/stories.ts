@@ -1,3 +1,4 @@
+import { fieldStories } from './field-stories';
 export type StoryCategory = '現場の話' | '選び方' | '困ったとき' | '画面づくり' | '開発の裏側' | '仕事と道具';
 export type StoryBlock =
   | { type: 'h2'; text: string }
@@ -17,6 +18,7 @@ export interface Story {
 const today = '2026-11-21';
 export const storyCategories: StoryCategory[] = ['現場の話','選び方','困ったとき','画面づくり','開発の裏側','仕事と道具'];
 export const stories: Story[] = [
+  ...fieldStories,
   {
     "slug": "invoice-after-approval",
     "title": "請求書は「提出したあと」が意外と難しい",
@@ -25,10 +27,10 @@ export const stories: Story[] = [
     "category": "現場の話",
     "format": "開発現場から",
     "publishedAt": "2026-11-21",
-    "updatedAt": "2026-12-25",
+    "updatedAt": "2026-12-27",
     "hero": "/eyecatches/stories-v2/invoice-after-approval.webp",
     "heroAlt": "請求書と提出後の承認・差戻しの流れを描いた画像",
-    "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
+    "heroCaption": "提出時の金額と差戻し後の金額を、あとから両方見られるようにします。",
     "relatedWorkSlug": "workflow-report-system",
     "relatedGuideSlug": "gas-web-app-development",
     "blocks": [
@@ -48,7 +50,7 @@ export const stories: Story[] = [
         "type": "figure",
         "src": "/eyecatches/stories-v2/invoice-after-approval.webp",
         "alt": "請求書と提出後の承認・差戻しの流れを描いた画像",
-        "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
+        "caption": "提出時の金額と差戻し後の金額を、あとから両方見られるようにします。"
       },
       {
         "type": "h2",
@@ -134,16 +136,16 @@ export const stories: Story[] = [
   },
   {
     "slug": "excel-or-web-choice",
-    "title": "Excelを捨てずに残す。Web化した方がいい。その境目",
+    "title": "Excelのまま残す作業と、Webに移した方がいい作業の境目",
     "description": "Excelで運用を続けるべき場合と、Webシステムへ移した方がいい場合を、利用人数・権限・履歴・費用の観点で比較します。",
     "lead": "「Excelが古いからWebにしましょう」とは、あまり思いません。使い慣れたファイルを、無理に新しい仕組みに替えない方がいいこともあります。",
     "category": "選び方",
     "format": "道具の選び方",
     "publishedAt": "2026-11-21",
-    "updatedAt": "2026-12-25",
+    "updatedAt": "2026-12-27",
     "hero": "/eyecatches/stories-v2/excel-or-web-choice.webp",
     "heroAlt": "Excelの表とWebアプリを比較する画像",
-    "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
+    "heroCaption": "誰が入力し、誰が集計するのか。作業ごとに使う道具を選べます。",
     "relatedWorkSlug": "excel-business-application",
     "relatedGuideSlug": "manual-work-automation",
     "blocks": [
@@ -193,7 +195,7 @@ export const stories: Story[] = [
         "type": "figure",
         "src": "/eyecatches/stories-v2/excel-or-web-choice.webp",
         "alt": "Excelの表とWebアプリを比較する画像",
-        "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
+        "caption": "誰が入力し、誰が集計するのか。作業ごとに使う道具を選べます。"
       },
       {
         "type": "h2",
@@ -255,10 +257,10 @@ export const stories: Story[] = [
     "category": "現場の話",
     "format": "業種ごとの考え方",
     "publishedAt": "2026-11-21",
-    "updatedAt": "2026-12-25",
+    "updatedAt": "2026-12-27",
     "hero": "/eyecatches/stories-v2/vehicle-register-first.webp",
     "heroAlt": "車両台帳と修理・点検記録を整理した画像",
-    "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
+    "heroCaption": "ナンバーが変わった後も修理の履歴をたどれるよう、車両ごとに番号を振ります。",
     "relatedGuideSlug": "manual-work-automation",
     "relatedToolSlug": "dashboard-builder",
     "blocks": [
@@ -278,7 +280,7 @@ export const stories: Story[] = [
         "type": "figure",
         "src": "/eyecatches/stories-v2/vehicle-register-first.webp",
         "alt": "車両台帳と修理・点検記録を整理した画像",
-        "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
+        "caption": "ナンバーが変わった後も修理の履歴をたどれるよう、車両ごとに番号を振ります。"
       },
       {
         "type": "h2",
@@ -377,8 +379,8 @@ export const stories: Story[] = [
       },
       {
         "type": "note",
-        "title": "この記事の位置づけ",
-        "text": "車両管理システムを設計するときの一般的な考え方です。掲載する項目は業種や管理ルールによって変わります。"
+        "title": "まずは1台、過去の明細を探してみる",
+        "text": "ナンバーを変更した車両を1台選び、変更前の整備費と変更後の整備費を同じ車両の履歴として取り出せるか試します。別の2台として出てきたら、100台分を移す前に番号の付け方を見直します。"
       }
     ]
   },
@@ -390,11 +392,11 @@ export const stories: Story[] = [
     "category": "困ったとき",
     "format": "トラブルの切り分け",
     "publishedAt": "2026-11-21",
-    "updatedAt": "2026-12-25",
+    "updatedAt": "2026-12-27",
     "hero": "/eyecatches/stories-v2/csv-import-stops.webp",
     "heroAlt": "CSVの文字コードやデータ形式を点検する画像",
-    "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
-    "relatedToolSlug": "data-cleaner",
+    "heroCaption": "取込先が期待する列数と、エラー行の列数を見比べます。",
+    "relatedToolSlug": "csv-check",
     "relatedGuideSlug": "csv-bulk-processing",
     "blocks": [
       {
@@ -418,7 +420,7 @@ export const stories: Story[] = [
         "type": "figure",
         "src": "/eyecatches/stories-v2/csv-import-stops.webp",
         "alt": "CSVの文字コードやデータ形式を点検する画像",
-        "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
+        "caption": "取込先が期待する列数と、エラー行の列数を見比べます。"
       },
       {
         "type": "h2",
@@ -518,8 +520,8 @@ export const stories: Story[] = [
       },
       {
         "type": "note",
-        "title": "手元のCSVを確認したい場合",
-        "text": "無料のデータ整理ツールでは、空白や表記揺れなどを確認できます。ただし、そのツールで取込先システムのマスタ設定まで自動判定できるわけではありません。"
+        "title": "金額の1,200円が、2列に分かれるとき",
+        "text": "CSV取込エラー診断のサンプルは商品・価格・数量の3列です。3行目の価格を1,200とそのまま書くと、途中のカンマで区切られて4列になります。元のCSVで金額を二重引用符で囲んでいるか、確認してみてください。"
       }
     ]
   },
@@ -531,10 +533,10 @@ export const stories: Story[] = [
     "category": "画面づくり",
     "format": "使いやすさの話",
     "publishedAt": "2026-11-21",
-    "updatedAt": "2026-12-25",
+    "updatedAt": "2026-12-27",
     "hero": "/eyecatches/stories-v3/mobile-business-forms.webp",
     "heroAlt": "現場で使うスマートフォンの業務入力画面を描いた画像",
-    "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
+    "heroCaption": "片手で入力するとき、最後の保存ボタンまで指が届くでしょうか。",
     "relatedWorkSlug": "construction-site-operations",
     "blocks": [
       {
@@ -553,7 +555,7 @@ export const stories: Story[] = [
         "type": "figure",
         "src": "/eyecatches/stories-v3/mobile-business-forms.webp",
         "alt": "現場で使うスマートフォンの業務入力画面を描いた画像",
-        "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
+        "caption": "片手で入力するとき、最後の保存ボタンまで指が届くでしょうか。"
       },
       {
         "type": "h2",
@@ -615,10 +617,10 @@ export const stories: Story[] = [
     "category": "開発の裏側",
     "format": "処理が遅いとき",
     "publishedAt": "2026-11-21",
-    "updatedAt": "2026-12-25",
+    "updatedAt": "2026-12-27",
     "hero": "/eyecatches/stories-v2/gas-slow-first-check.webp",
     "heroAlt": "GASの処理速度と改善のポイントを表す画像",
-    "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
+    "heroCaption": "ボタンを押してから表示が終わるまでを、読み込みと画面表示に分けて測ります。",
     "relatedGuideSlug": "gas-performance",
     "blocks": [
       {
@@ -658,7 +660,7 @@ export const stories: Story[] = [
         "type": "figure",
         "src": "/eyecatches/stories-v2/gas-slow-first-check.webp",
         "alt": "GASの処理速度と改善のポイントを表す画像",
-        "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
+        "caption": "ボタンを押してから表示が終わるまでを、読み込みと画面表示に分けて測ります。"
       },
       {
         "type": "h2",
@@ -715,10 +717,10 @@ export const stories: Story[] = [
     "category": "仕事と道具",
     "format": "依頼の前に",
     "publishedAt": "2026-11-21",
-    "updatedAt": "2026-12-25",
+    "updatedAt": "2026-12-27",
     "hero": "/eyecatches/stories-v4/development-quote-scope.webp",
     "heroAlt": "業務システム開発の見積範囲と確認事項をまとめた画像",
-    "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
+    "heroCaption": "登録した後の修正を誰に任せるかでも、必要な画面は変わります。",
     "relatedGuideSlug": "business-automation-outsourcing",
     "blocks": [
       {
@@ -743,7 +745,7 @@ export const stories: Story[] = [
         "type": "figure",
         "src": "/eyecatches/stories-v4/development-quote-scope.webp",
         "alt": "業務システム開発の見積範囲と確認事項をまとめた画像",
-        "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
+        "caption": "登録した後の修正を誰に任せるかでも、必要な画面は変わります。"
       },
       {
         "type": "h2",
@@ -825,10 +827,10 @@ export const stories: Story[] = [
     "category": "仕事と道具",
     "format": "無料で試す",
     "publishedAt": "2026-11-21",
-    "updatedAt": "2026-12-25",
+    "updatedAt": "2026-12-27",
     "hero": "/eyecatches/stories-v4/excel-csv-cleanup.webp",
     "heroAlt": "Excel集計で重複や空欄を確認するイメージ画像",
-    "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
+    "heroCaption": "集計前に、同じ営業所が別々の行に分かれていないか確かめます。",
     "relatedToolSlug": "data-cleaner",
     "relatedGuideSlug": "csv-bulk-processing",
     "blocks": [
@@ -874,7 +876,7 @@ export const stories: Story[] = [
         "type": "figure",
         "src": "/eyecatches/stories-v4/excel-csv-cleanup.webp",
         "alt": "Excel集計で重複や空欄を確認するイメージ画像",
-        "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
+        "caption": "集計前に、同じ営業所が別々の行に分かれていないか確かめます。"
       },
       {
         "type": "h2",
@@ -931,10 +933,10 @@ export const stories: Story[] = [
     "category": "仕事と道具",
     "format": "作り手の視点",
     "publishedAt": "2026-11-21",
-    "updatedAt": "2026-12-25",
+    "updatedAt": "2026-12-27",
     "hero": "/eyecatches/stories-v4/tool-not-selling.webp",
     "heroAlt": "作成したツールを使ってもらうための導線を描いた画像",
-    "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
+    "heroCaption": "最初に使う人が、自分のファイルを準備せずに試せるとどうでしょう。",
     "relatedToolSlug": "automation-diagnosis",
     "blocks": [
       {
@@ -949,7 +951,7 @@ export const stories: Story[] = [
         "type": "figure",
         "src": "/eyecatches/stories-v4/tool-not-selling.webp",
         "alt": "作成したツールを使ってもらうための導線を描いた画像",
-        "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
+        "caption": "最初に使う人が、自分のファイルを準備せずに試せるとどうでしょう。"
       },
       {
         "type": "p",
@@ -1003,8 +1005,8 @@ export const stories: Story[] = [
       },
       {
         "type": "note",
-        "title": "サイトに置く無料ツールの役割",
-        "text": "無料ツールだけで終わっても構いません。実際に使って役に立った人が、その後の相談時に思い出してくれる。そんな接点を増やすことが目的です。"
+        "title": "初めて使う人に、説明せずに渡してみる",
+        "text": "試すファイルを探すところで手が止まるなら、見本を一つ置いてみます。結果を見たあとで迷うなら、次に元の表のどこを直すのか、一行添えてみてください。"
       }
     ]
   },
@@ -1016,10 +1018,10 @@ export const stories: Story[] = [
     "category": "困ったとき",
     "format": "印刷の落とし穴",
     "publishedAt": "2026-11-21",
-    "updatedAt": "2026-12-25",
+    "updatedAt": "2026-12-27",
     "hero": "/eyecatches/stories-v2/pdf-print-margins.webp",
     "heroAlt": "PDFの印刷余白と綴じ穴への対策を示した画像",
-    "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
+    "heroCaption": "実際に使うプリンターで印刷し、綴じた状態で左端を読みます。",
     "relatedWorkSlug": "pdf-document-automation",
     "relatedGuideSlug": "excel-pdf-automation",
     "blocks": [
@@ -1039,7 +1041,7 @@ export const stories: Story[] = [
         "type": "figure",
         "src": "/eyecatches/stories-v2/pdf-print-margins.webp",
         "alt": "PDFの印刷余白と綴じ穴への対策を示した画像",
-        "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
+        "caption": "実際に使うプリンターで印刷し、綴じた状態で左端を読みます。"
       },
       {
         "type": "h2",
@@ -1101,10 +1103,10 @@ export const stories: Story[] = [
     "category": "開発の裏側",
     "format": "仕組みの注意点",
     "publishedAt": "2026-11-21",
-    "updatedAt": "2026-12-25",
+    "updatedAt": "2026-12-27",
     "hero": "/eyecatches/stories-v2/login-is-not-access-control.webp",
     "heroAlt": "ログインとサーバー側の権限確認を表す画像",
-    "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
+    "heroCaption": "ログインした人に、どの取引先の明細まで見せてよいかを決めます。",
     "relatedGuideSlug": "gas-web-app-development",
     "blocks": [
       {
@@ -1119,7 +1121,7 @@ export const stories: Story[] = [
         "type": "figure",
         "src": "/eyecatches/stories-v2/login-is-not-access-control.webp",
         "alt": "ログインとサーバー側の権限確認を表す画像",
-        "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
+        "caption": "ログインした人に、どの取引先の明細まで見せてよいかを決めます。"
       },
       {
         "type": "p",
@@ -1185,10 +1187,10 @@ export const stories: Story[] = [
     "category": "選び方",
     "format": "長く使うために",
     "publishedAt": "2026-11-21",
-    "updatedAt": "2026-12-25",
+    "updatedAt": "2026-12-27",
     "hero": "/eyecatches/stories-v2/backup-five-generations.webp",
     "heroAlt": "バックアップデータを復元して確認する様子を描いた画像",
-    "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
+    "heroCaption": "復元の練習には、普段のデータと分けた場所を用意します。",
     "relatedGuideSlug": "business-automation-outsourcing",
     "blocks": [
       {
@@ -1207,7 +1209,7 @@ export const stories: Story[] = [
         "type": "figure",
         "src": "/eyecatches/stories-v2/backup-five-generations.webp",
         "alt": "バックアップデータを復元して確認する様子を描いた画像",
-        "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
+        "caption": "復元の練習には、普段のデータと分けた場所を用意します。"
       },
       {
         "type": "h2",
@@ -1269,10 +1271,10 @@ export const stories: Story[] = [
     "category": "画面づくり",
     "format": "サイトの見せ方",
     "publishedAt": "2026-11-21",
-    "updatedAt": "2026-12-25",
+    "updatedAt": "2026-12-27",
     "hero": "/eyecatches/stories-v2/small-business-website-trust.webp",
     "heroAlt": "制作実績から開発相談へつなぐサイトを描いた画像",
-    "heroCaption": "記事のテーマをもとに制作した公開用の画像です。実際の顧客情報・業務データは使用していません。",
+    "heroCaption": "どんな作業がどう変わったか。画面の横に一例を添えます。",
     "relatedGuideSlug": "business-automation-outsourcing",
     "blocks": [
       {
@@ -1291,7 +1293,7 @@ export const stories: Story[] = [
         "type": "figure",
         "src": "/eyecatches/stories-v2/small-business-website-trust.webp",
         "alt": "制作実績から開発相談へつなぐサイトを描いた画像",
-        "caption": "記事を説明する公開用イメージです。実際の画面やお客様のデータは含みません。"
+        "caption": "どんな作業がどう変わったか。画面の横に一例を添えます。"
       },
       {
         "type": "h2",

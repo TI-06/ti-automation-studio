@@ -69,7 +69,7 @@ const structuredDataItems = [...sharedStructuredData, ...pageStructuredData];
     <meta name="twitter:image" content={ogImageUrl} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=ti1" />
     <title>{pageTitle}</title>
     {structuredDataItems.map((item) => (
       <script is:inline type="application/ld+json" set:html={JSON.stringify(item)}></script>
@@ -79,7 +79,7 @@ const structuredDataItems = [...sharedStructuredData, ...pageStructuredData];
     <header class="site-header">
       <div class="container nav">
         <a class="brand" href="/" aria-label="TI AUTOMATION STUDIO トップへ">
-          <span class="brand-mark" aria-hidden="true"></span>
+          <img src="/favicon.svg?v=ti1" width="30" height="30" alt="" style="flex:none;width:30px;height:30px" />
           <span class="brand-full">TI AUTOMATION STUDIO</span><span class="brand-compact">TI STUDIO</span>
         </a>
         <nav class="nav-links" aria-label="メインナビゲーション">

@@ -1,4 +1,5 @@
 ---
+import { stories } from '../data/stories';
 import ToolMark from './ToolMark.astro';
 import '../styles/tool-studio.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -6,6 +7,7 @@ import {checks} from '../data/file-checks';
 interface Props { mode:keyof typeof checks }
 const {mode}=Astro.props;
 const item=checks[mode];
+const exampleStory=stories.find(s=>s.relatedToolSlug===mode);
 ---
 <BaseLayout title={item.name+'｜無料・登録不要'} description={item.intro} canonical={new URL('/tools/'+mode,Astro.site).href}>
   <section class="check container" data-check={mode}>
@@ -31,6 +33,7 @@ const item=checks[mode];
       </div>
     </div>
     <h2>サンプルで確認できること</h2><p>{item.hint}</p>
+  {exampleStory && <p>関連記事　<a href={'/stories/'+exampleStory.slug+'/'}><u>{exampleStory.title}</u></a></p>}
     <h2>診断の範囲</h2><p>{item.scope} 明細は先頭30件まで表示します。{mode!=='csv-check' && 'パスワード付きのブック、展開後120MB超のブックは対象外です。マクロの実行やリンク先へのアクセスは行いません。'}</p>
     <div class="buttons">{Object.entries(checks).filter(([key])=>key!==mode).map(([key,v])=><a href={'/tools/'+key}>{v.short} →</a>)}</div>
   </section>

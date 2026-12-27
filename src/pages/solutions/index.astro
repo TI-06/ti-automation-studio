@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { solutions, type SolutionCluster } from '../../data/solutions';
 import { publishedTools } from '../../data/tools';
 
+import { fieldStories } from '../../data/field-stories';
 const solutionClusters: { key: SolutionCluster; label: string; description: string }[] = [
   { key: 'excel', label: 'Excel・VBA・スプレッドシート', description: '転記、月次集計、PDF、マクロ修正・高速化など、表計算を中心とした業務改善。' },
   { key: 'gas', label: 'GAS・Google Workspace', description: 'スプレッドシート、Gmail、Drive、WebアプリをつないだGoogle環境の自動化。' },
@@ -47,6 +48,16 @@ const structuredData = {
       <p>Excelの変更箇所を確認する、表記をそろえる、集計する、作業時間を見積もる。いま困っている作業から選べます。登録不要で、ファイルはブラウザ内で処理します。</p>
       <div class="guide-tool-grid">
         {publishedTools.map(tool => <a href={tool.href}><strong>{tool.title}</strong><span>{tool.description}</span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight guide-tool-entry">
+    <div class="container">
+      <h2 class="section-title">実際の数字で試す、仕事の困りごと</h2>
+      <div class="guide-tool-grid">
+        {fieldStories.map(s => <a href={'/stories/'+s.slug+'/'}><strong>{s.title}</strong><span>{s.description}</span></a>)}
+        <a href="/stories/"><strong>読みもの一覧へ →</strong><span>車両台帳の作り方や、CSVが取り込めないときの確認方法も紹介しています。</span></a>
       </div>
     </div>
   </section>
