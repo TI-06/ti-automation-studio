@@ -1,0 +1,36 @@
+---
+const { url } = Astro.props as { url: string };
+---
+<div class="page-share container">
+  <button type="button" data-page-copy hidden>このページのURLをコピー</button>
+  <span role="status"></span>
+  <input hidden readonly value={url} aria-label="共有用URL" />
+</div>
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('[data-page-copy]');
+  const field = copy?.parentElement?.querySelector('input');
+  const message = copy?.parentElement?.querySelector('span');
+  if (copy && field && message) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(field.value);
+        field.hidden = true;
+        message.textContent = 'コピーしました';
+      } catch {
+        field.hidden = false;
+        field.focus();
+        field.select();
+        message.textContent = '選択したURLをコピーしてください';
+      }
+    });
+  }
+</script>
+<style>
+  .page-share {display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;font-size:14px;color:#235561}
+  .page-share button {border:1px solid #86aaa8;border-radius:24px;padding:10px 20px;min-height:44px;background:white;color:#145958;font:inherit;cursor:pointer;margin:16px 0}
+  .page-share button:hover {background:#eaf7f4}
+  .page-share input {width:min(100%,480px);min-width:0;padding:8px;margin-bottom:10px}
+  .page-share [hidden],.page-share span:empty {display:none}
+  @media print {.page-share {display:none}}
+</style>

@@ -28,7 +28,7 @@ describe('受注と無料ツールの集客を両立するトップページ',()
     expect(home).toContain('manuallySelected = true');
   });
   it('キャラクターを公式プロフィールと一緒に掲載',()=>{
-    expect(home).toContain('ココナラで使用中のキャラクターアイコン');
+    expect(home).toContain('たく０６のプロフィール画像');
     expect(home).toContain('https://coconala.com/users/5379632');
     expect(home).toContain('brand-avatar');
   });

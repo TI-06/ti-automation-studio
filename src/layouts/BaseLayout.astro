@@ -1,4 +1,5 @@
 ---
+import PageShare from '../components/PageShare.astro';
 import '../styles/global.css';
 import '../styles/services.css';
 import '../styles/about.css';
@@ -68,6 +69,7 @@ const structuredDataItems = [...sharedStructuredData, ...pageStructuredData];
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title="TI AUTOMATION STUDIO｜読みもの" href="/rss.xml" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=ti1" />
     <title>{pageTitle}</title>
@@ -125,6 +127,9 @@ const structuredDataItems = [...sharedStructuredData, ...pageStructuredData];
     </header>
     <main>
       <slot />
+      {!noindex && /^\/(tools|stories|industries)\//.test(Astro.url.pathname) && (
+        <PageShare url={new URL(new URL(canonicalUrl, siteUrl).pathname, siteUrl).href} />
+      )}
     </main>
     <footer class="site-footer">
       <div class="container footer-inner">
@@ -138,6 +143,7 @@ const structuredDataItems = [...sharedStructuredData, ...pageStructuredData];
           <a href="/industries/">無料テンプレート</a>
           <a href="/price">料金</a>
           <a href="/about">制作者</a>
+          <a href="/rss.xml">読みものRSS</a>
           <a href="/privacy">プライバシーポリシー</a>
           <a href="https://github.com/TI-06" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>

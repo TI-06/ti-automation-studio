@@ -1,3 +1,4 @@
+import {fieldStories} from '../src/data/field-stories';
 import {readFileSync,existsSync,statSync} from 'node:fs';
 import {describe,expect,it} from 'vitest';
 import {stories,storyCategories} from '../src/data/stories';
@@ -6,9 +7,9 @@ const list=read('src/pages/stories/index.astro');
 const detail=read('src/pages/stories/[slug].astro');
 const layout=read('src/layouts/BaseLayout.astro');
 const map=read('src/pages/sitemap.xml.ts');
-describe('読みもの13本の品質と導線',()=>{
+describe('読みもの20本の品質と導線',()=>{
  it('技術ガイドと内容が重複しないジャンル別の記事を揃える',()=>{
-  expect(stories.length).toBe(13);
+  expect(stories.length).toBe(20);
   expect(storyCategories.length).toBe(6);
   expect(new Set(stories.map(s=>s.slug)).size).toBe(stories.length);
   for(const cat of storyCategories)expect(stories.filter(s=>s.category===cat).length).toBeGreaterThanOrEqual(2);
@@ -22,7 +23,7 @@ describe('読みもの13本の品質と導線',()=>{
     expect(s.blocks.filter(b=>b.type==='p').length).toBeGreaterThanOrEqual(7);
     expect(s.blocks.some(b=>b.type==='figure')).toBe(true);
     expect(s.blocks.map(b=>b.type==='p'?b.text:'').join('').length).toBeGreaterThan(700);
-    expect(s.publishedAt).toBe('2026-11-21');
+    expect(s.publishedAt).toBe(fieldStories.includes(s) ? '2026-12-27' : '2026-11-21');
   }
  });
  it('記事ごとの軽量WebP画像は内容に合う代替文字と注記を持つ',()=>{
@@ -35,7 +36,8 @@ describe('読みもの13本の品質と導線',()=>{
     expect(bytes.toString('ascii',8,12)).toBe('WEBP');
     expect(statSync(file).size).toBeLessThan(160000);
     expect(s.heroAlt.length).toBeGreaterThan(10);
-    expect(s.heroCaption).toContain('公開用');
+    expect(s.heroCaption.trim().length).toBeGreaterThan(10);
+    expect(s.heroCaption).not.toContain('公開用');
     for(const block of s.blocks.filter(b=>b.type==='figure')){
       if(block.type==='figure'){
         expect(block.src).toBe(s.hero);
