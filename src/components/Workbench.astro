@@ -1,4 +1,5 @@
 ---
+import { stories } from '../data/stories';
 import ToolMark from './ToolMark.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { jobs } from '../workbench/catalog.mjs';
@@ -7,6 +8,7 @@ interface Props {index:number}
 const {index}=Astro.props;
 const item=jobs[index];
 const url=new URL('/tools/'+item.slug,Astro.site).href;
+const exampleStory=stories.find(s=>s.relatedToolSlug===item.slug);
 ---
 <BaseLayout title={item.title+'｜Excel・CSV 無料ツール'} description={item.intro} canonical={url}
  structuredData={{'@context':'https://schema.org','@type':'WebApplication',name:item.title,url,applicationCategory:'BusinessApplication',operatingSystem:'Web',offers:{'@type':'Offer',price:'0',priceCurrency:'JPY'}}}>
@@ -25,6 +27,7 @@ const url=new URL('/tools/'+item.slug,Astro.site).href;
   </div>
   <aside><h2>使う前に</h2><p>{item.hint}</p>
   <p>Excel（.xlsx・.xlsm）とCSVに対応。各20MB、見出しを含め5万行、256列、200万セルまで。マクロは実行しません。元ファイルを変更せず、画面を閉じると作業内容は消えます。</p>
+  {exampleStory && <p>関連記事　<a href={'/stories/'+exampleStory.slug+'/'}><u>{exampleStory.title}</u></a></p>}
   <a href={'/contact?source='+item.slug}>自社の帳票に合わせた変更を相談する →</a></aside>
 </section>
 <script>import '../workbench/ui.mjs'</script>
