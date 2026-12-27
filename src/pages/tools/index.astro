@@ -47,7 +47,7 @@ const structuredData = {
     <div class="container">
       <section class="trades" aria-label="業種別ツール">
         <h2>業務から選ぶ</h2>
-        <div>{jobs.map((j,k)=><a href={'/tools/'+j.slug}><div class="tool-label"><img src={toolIcon(j.slug)} alt="" width="56" height="56" /><small>0{k+1}　{j.sector}</small></div><strong>{j.title}</strong><span>{j.intro}</span><b>使ってみる　↗</b></a>)}</div>
+        <div>{jobs.map((j,k)=><a href={'/tools/'+j.slug}><div class="tool-label"><img src={toolIcon(j.slug)} alt="" width="56" height="56" /><small>0{k+1}　{j.sector}</small></div><strong>{j.title.split(/(?=応援人数|請求の照合|品番・箱数|材料の発注|清掃漏れ)/).map((part: string) => <bdi>{part}</bdi>)}</strong><span>{j.intro}</span><b>使ってみる　↗</b></a>)}</div>
       </section>
       <nav class="tools-purpose-nav" aria-label="目的から公開ツールを選ぶ">
         <p class="eyebrow">目的から選ぶ</p>
@@ -71,7 +71,7 @@ const structuredData = {
         <a href="/solutions/#monthly-stock">在庫の前月差を調べる</a>
       </div>
       <style>
-        .trades strong{text-wrap:balance}
+        .trades strong bdi{display:inline-block;max-width:100%}
         .tool-label{display:flex;align-items:center;gap:14px}
         .tool-label .card-kicker{margin:0}
         .tool-label img,.tools-purpose-grid img{flex:none;aspect-ratio:1;border-radius:23%;box-shadow:0 3px 7px #102c3421}
