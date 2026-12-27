@@ -120,6 +120,19 @@ const faqs = [
     </div>
   </section>
 
+  <nav class="field-index" aria-label="業種別の無料ツール">
+    <div class="container">
+      <div><span>業種別の無料ツール</span><a href="/tools">全12本を見る →</a></div>
+      {[
+        ['建設','現場の応援人数','crew-plan'],
+        ['卸売','分納と請求の照合','delivery-audit'],
+        ['物流','品番と箱数の変換','order-converter'],
+        ['製パン・製菓','材料の発注数','bakery-plan'],
+        ['宿泊','清掃漏れの確認','stay-cleaning'],
+      ].map(([industry,title,slug]) => <a href={'/tools/'+slug}><span>{industry}</span><strong>{title} <i aria-hidden="true">↗</i></strong></a>)}
+    </div>
+  </nav>
+
   <section class="audience-paths section-tight premium-audience" aria-label="目的から探す">
     <div class="container">
       <div class="audience-heading"><p class="eyebrow">目的から探す</p><h2>相談したい方も、まず試したい方も。</h2></div>
