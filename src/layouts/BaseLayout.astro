@@ -317,6 +317,8 @@ const structuredDataItems = [...sharedStructuredData, ...pageStructuredData];
     </script>
     <script>
       import { countTool, isTool } from '../lib/tool-events';
+      import { start } from '../lib/visit';
+      start();
       document.addEventListener('click', event => {
         const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="/contact?source="]') : null;
         if (!link) return;
