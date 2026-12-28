@@ -1,3 +1,4 @@
+import {record} from '../../lib/metrics';
 import type { APIRoute } from 'astro';
 import { getSecret } from 'astro:env/server';
 import { contactSource } from '../../data/tool-conversion';
@@ -82,5 +83,6 @@ export const POST: APIRoute = async ({ request }) => {
 
   // 送信成功時のみ、固定の送信元分類を記録。名前・メール・相談内容・ファイルは記録しない。
   console.info('contact_accepted', payload.source);
+  await Promise.race([record(request,'accepted').catch(()=>{}),new Promise(resolve=>setTimeout(resolve,600))]);
   return json({ ok: true, message: 'お問い合わせを受け付けました。' });
 };

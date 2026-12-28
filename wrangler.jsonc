@@ -8,6 +8,7 @@
     "directory": "./dist",
     "binding": "ASSETS"
   },
+  "d1_databases": [{ "binding": "TI_METRICS", "database_name": "ti-studio-metrics" }],
   "observability": {
     "enabled": true
   }
