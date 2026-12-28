@@ -3,7 +3,7 @@ import {isTool} from './journey';
 type Visit={sid:string;source:string;kind:string;last:number;used:string;seen:string;landing:string};
 let current:Visit|undefined;
 function skip(){
-  return navigator.doNotTrack==='1'||('globalPrivacyControl' in navigator && navigator.globalPrivacyControl)||("prerendering" in document && !!document.prerendering);
+  return navigator.webdriver||navigator.doNotTrack==='1'||('globalPrivacyControl' in navigator && navigator.globalPrivacyControl)||("prerendering" in document && !!document.prerendering);
 }
 function begin(){
   const url=new URL(location.href),a=attribution(url,document.referrer);

@@ -21,7 +21,7 @@ function day(back=0){return new Date(Date.now()+32400000-back*86400000).toISOStr
 export async function record(request:Request,action:Step){
  const h=request.headers,get=(s:string)=>h.get(s)||'';
  const id=get('X-Visit'),source=get('X-Channel'),kind=get('X-Content'),entry=get('X-Landing'),tool=get('X-Product');
- if(get('Origin')!==new URL(request.url).origin||get('DNT')==='1'||get('Sec-GPC')==='1'||
+ if(/HeadlessChrome|Googlebot|Bingbot|Lighthouse/i.test(get('User-Agent'))||get('Origin')!==new URL(request.url).origin||get('DNT')==='1'||get('Sec-GPC')==='1'||
  !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id)||
  !channels.includes(source)||!campaigns.includes(kind)||!entries.includes(entry)||
  !(isTool(tool)||tool==='none')||!actions.includes(action))return false;
