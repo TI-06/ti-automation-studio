@@ -127,7 +127,7 @@ const structuredDataItems = [...sharedStructuredData, ...pageStructuredData];
     </header>
     <main>
       <slot />
-      {!noindex && /^\/(tools|stories|industries)\//.test(Astro.url.pathname) && (
+      {!noindex && /^\/(tools|stories|industries)\//.test(preferredPath) && (
         <PageShare url={new URL(new URL(canonicalUrl, siteUrl).pathname, siteUrl).href} />
       )}
     </main>

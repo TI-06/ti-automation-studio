@@ -23,8 +23,14 @@ const canonicalVariants: Record<string, string> = {
   '/price/': '/price',
   '/tools/': '/tools',
   '/about/': '/about',
+  '/privacy/': '/privacy',
+  '/stories': '/stories/',
+  '/industries': '/industries/',
+  '/services/vba-repair/': '/services/vba-repair',
+  '/services/gas-repair/': '/services/gas-repair',
 };
 
 export function canonicalizeCorePath(pathname: string): string {
+  if (/^\/(works|tools)\/[^/]+\/$/.test(pathname)) return pathname.slice(0, -1);
   return canonicalVariants[pathname] ?? pathname;
 }
