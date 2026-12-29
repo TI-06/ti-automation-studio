@@ -188,8 +188,20 @@ try {
         if (!h1) issues.push(`story@${width}: missing title`);
       }
       if (name === 'reading') {
-        const tiles = await page.locator('.story-tile').count();
-        if (tiles !== 16) issues.push(`reading@${width}: expected 16 cards (featured + 13), got ${tiles}`);
+        // Article inventory changes independently of the three featured slots.
+        const xml = await page.request.get(new URL('/sitemap.xml', BASE).href);
+        if (!xml.ok()) throw new Error('Could not read published stories from sitemap');
+        const expected = [...(await xml.text()).matchAll(/<loc>([^<]+)<\/loc>/g)]
+          .map(([,url]) => new URL(url).pathname).filter(path => /^\/stories\/[^/]+\/$/.test(path));
+        const articleLinks = await page.locator('.stories-card-grid .story-tile').evaluateAll(
+          cards => cards.map(card => card.getAttribute('href')));
+        const featured = await page.locator('.stories-featured-grid .story-tile').evaluateAll(
+          cards => cards.map(card => card.getAttribute('href')));
+        if (!expected.length || new Set(articleLinks).size !== expected.length ||
+            articleLinks.length !== expected.length || expected.some(url => !articleLinks.includes(url)))
+          issues.push(`reading@${width}: article cards do not match sitemap (${articleLinks.length}/${expected.length})`);
+        if (featured.length !== 3 || new Set(featured).size !== 3 || featured.some(url => !articleLinks.includes(url)))
+          issues.push(`reading@${width}: expected three distinct featured articles from the list`);
         const overlappingFeaturedCards=await page.locator('.stories-featured-grid .story-tile').evaluateAll(cards =>
           cards.filter(card => {
             const picture=card.querySelector('.story-tile-image');
