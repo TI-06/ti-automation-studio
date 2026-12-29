@@ -325,9 +325,6 @@ const structuredDataItems = [...sharedStructuredData, ...pageStructuredData];
         const source = new URL(link.href).searchParams.get('source');
         if (source && isTool(source)) countTool(source,'contact');
       });
-      if (document.querySelector('[data-dashboard-app]')) {
-        void import('../scripts/tools/dashboard-builder');
-      }
     </script>
   </body>
 </html>
