@@ -48,6 +48,7 @@ export function start(){
   if(path.startsWith('/tools/')&&isTool(t))step('view',t);
   if(path==='/contact')step('form',selectedTool(new URL(location.href)));
   document.addEventListener('click',e=>{
+    if(e.defaultPrevented)return;
     const a=e.target instanceof Element?e.target.closest('a'):null;
     if(!a)return;
     if(a.hostname==='coconala.com'||a.hostname==='www.coconala.com')step('out');

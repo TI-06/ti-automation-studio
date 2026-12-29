@@ -1,4 +1,5 @@
 ---
+import { toolPresentation } from '../data/tool-presentations';
 import PageShare from '../components/PageShare.astro';
 import '../styles/global.css';
 import '../styles/services.css';
@@ -21,7 +22,8 @@ const pageTitle = title === 'TI AUTOMATION STUDIO' ? title : `${title} | TI AUTO
 const preferredPath = canonicalizeCorePath(Astro.url.pathname);
 const canonicalUrl = canonical ?? new URL(preferredPath, Astro.site ?? Astro.url.origin).toString();
 const resolveAssetUrl = (value: string) => Astro.site ? new URL(value, Astro.site).toString() : value;
-const ogImageUrl = resolveAssetUrl(ogImage ?? '/og-default.svg');
+const tool = !ogImage && preferredPath.startsWith('/tools/') ? toolPresentation(preferredPath.slice(7)) : null;
+const ogImageUrl = resolveAssetUrl(ogImage ?? tool?.cover ?? '/og-default.svg');
 const siteUrl = Astro.site?.toString() ?? canonicalUrl;
 const sharedStructuredData = [
   {
@@ -46,7 +48,9 @@ const sharedStructuredData = [
   },
 ];
 const pageStructuredData = structuredData ? (Array.isArray(structuredData) ? structuredData : [structuredData]) : [];
-const structuredDataItems = [...sharedStructuredData, ...pageStructuredData];
+const structuredDataItems = [...sharedStructuredData, ...pageStructuredData.map(item =>
+  tool && item['@type'] === 'WebApplication' ? { ...item, image: ogImageUrl } : item
+)];
 ---
 <!doctype html>
 <html lang="ja">
@@ -64,6 +68,13 @@ const structuredDataItems = [...sharedStructuredData, ...pageStructuredData];
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
+    {tool && <>
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:type" content="image/jpeg" />
+      <meta property="og:image:alt" content={tool.imageAlt} />
+      <meta name="twitter:image:alt" content={tool.imageAlt} />
+    </>}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
@@ -320,6 +331,7 @@ const structuredDataItems = [...sharedStructuredData, ...pageStructuredData];
       import { start } from '../lib/visit';
       start();
       document.addEventListener('click', event => {
+        if (event.defaultPrevented) return;
         const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="/contact?source="]') : null;
         if (!link) return;
         const source = new URL(link.href).searchParams.get('source');

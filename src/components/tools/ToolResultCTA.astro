@@ -1,4 +1,5 @@
 ---
+import ToolNext from './ToolNext.astro';
 import { TOOL_CONVERSION_CONFIG, toolContactHref, type ToolSource } from '../../data/tool-conversion';
 
 interface Props {
@@ -17,7 +18,7 @@ const config = TOOL_CONVERSION_CONFIG[source];
   hidden
 >
   <div class="tool-result-cta-copy">
-    <p class="tool-result-cta-eyebrow">NEXT STEP</p>
+    <p class="tool-result-cta-eyebrow">この作業を自動化するには</p>
     <h2>{config.resultTitle}</h2>
     <p>{config.resultDescription}</p>
   </div>
@@ -25,6 +26,7 @@ const config = TOOL_CONVERSION_CONFIG[source];
     <a class="btn" href={config.serviceHref}>{config.serviceLabel}</a>
     <a class="btn btn-primary" href={toolContactHref(source)}>{config.contactLabel}</a>
   </div>
+  <ToolNext source={source} />
 </aside>
 
 <style>
@@ -36,7 +38,7 @@ const config = TOOL_CONVERSION_CONFIG[source];
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 28px;
+    gap: 0 28px;
   }
 
   .tool-result-cta[hidden] { display: none; }
@@ -73,11 +75,12 @@ const config = TOOL_CONVERSION_CONFIG[source];
 
   .tool-result-cta-actions .btn {
     min-height: 44px;
-    white-space: nowrap;
+    white-space: normal;
   }
 
-  @media (max-width: 760px) {
-    .tool-result-cta { grid-template-columns: 1fr; }
+  @media print { .tool-result-cta { display:none!important } }
+  @media (max-width: 960px) {
+    .tool-result-cta { grid-template-columns: minmax(0,1fr); gap: 16px; padding: 16px; }
     .tool-result-cta-actions { justify-content: stretch; }
     .tool-result-cta-actions .btn { flex: 1 1 100%; }
   }

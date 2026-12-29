@@ -133,6 +133,7 @@ export function contactSource(value: unknown): string {
 
 // Only fixed public slugs can become a contact source. Keep non-tools out of usage counts.
 const pageSources = {
+  'price-check': ['開発料金のかんたん診断からのご相談', 'その他・まだ分からない', '今の作業をどこまで自動化できるか、かかる費用とあわせて相談したいです。'],
   'construction': ['週間工程表・作業員配置表', 'Excel・スプレッドシート自動化', '現場ごとに作った工程表を、毎週ひとつの配置表に転記しています。同じ人が重なると分かるようにしたいです。'],
   'sales': ['分納・返品と請求の照合表', 'Excel・スプレッドシート自動化', '分納や返品のたびに請求書と出荷表を見比べています。数量が合わない注文だけを一覧にしたいです。'],
   'logistics': ['箱数・バラ数の出荷表', 'Excel・スプレッドシート自動化', '商品によって箱の入数が違い、出荷前に電卓で計算しています。注文表から箱数と端数を出したいです。'],

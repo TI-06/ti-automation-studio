@@ -31,6 +31,7 @@ const example = sourceConfig?.example ?? '毎週、各支店のExcelを集めて
             {sourceConfig.isTool && <p>ツールに読み込んだファイルや結果は、この問い合わせ画面には引き継がれていません。</p>}
           </div>
         )}
+        <p id="estimate-memo" role="status" hidden></p>
         <noscript>フォームの送信にはJavaScriptが必要です。ココナラからもご相談いただけます。</noscript>
         <form id="contact-form" method="post" class="form-grid" novalidate>
           {toolSource && <input type="hidden" name="toolSource" value={toolSource} />}
@@ -139,6 +140,7 @@ const example = sourceConfig?.example ?? '毎週、各支店のExcelを集めて
   .optional summary,.fees-link{cursor:pointer;display:list-item;font-weight:650;font-size:15px;color:#14564c;padding:14px 0}
   .optional .field{margin:0 0 14px}
   .fees-link{display:inline-block;text-decoration:underline;text-underline-offset:4px}
+  #estimate-memo{scroll-margin-top:115px;color:#125947;background:#edf6ed;padding:12px 15px;font-size:15px;margin-bottom:16px;border-radius:8px}
   .contact-layout #problem{min-height:124px}
   .contact-layout .field,.contact-layout .form-grid,.optional{min-width:0}
   .contact-layout .field select{min-width:0;max-width:100%}
@@ -196,6 +198,7 @@ const example = sourceConfig?.example ?? '毎週、各支店のExcelを集めて
 </style>
 
 <script>
+  import { takeEstimate, estimateMemo, estimateBand } from '../lib/estimate';
   import { contactHeaders } from '../lib/visit';
   type ContactResponse = {
     ok?: boolean;
@@ -209,6 +212,22 @@ const example = sourceConfig?.example ?? '毎週、各支店のExcelを集めて
   if (form instanceof HTMLFormElement && status instanceof HTMLElement && button instanceof HTMLButtonElement) {
     const problem = form.querySelector<HTMLTextAreaElement>('#problem')!;
     const useExample = form.querySelector<HTMLButtonElement>('#use-example')!;
+    const note = document.querySelector<HTMLElement>('#estimate-memo')!;
+    if (location.hash === '#estimate-memo') {
+      const source = form.querySelector<HTMLInputElement>('[name=toolSource]')?.value;
+      const answers = takeEstimate(source ?? null);
+      if (answers && !problem.value) {
+        problem.value = estimateMemo(answers);
+        const category = form.querySelector<HTMLSelectElement>('#category')!;
+        if (source === 'price-check' && estimateBand(answers) === 'repair') category.value = '既存ツールの改修';
+        note.textContent = '料金診断の回答を「現在困っていること」に入れました。送信前に自由に編集できます。';
+        note.hidden = false;
+      } else if (!problem.value) {
+        note.textContent = '回答を引き継げませんでした。相談内容を入力するか、料金診断のメモを貼り付けてください。';
+        note.hidden = false;
+      }
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
     function syncExample() { useExample.disabled = problem.value.length > 0; }
     useExample.addEventListener('click', () => {
       if (problem.value.length) return;
@@ -263,6 +282,7 @@ const example = sourceConfig?.example ?? '毎週、各支店のExcelを集めて
         }
 
         form.reset();
+        note.hidden = true;
         syncExample();
         form.querySelector('details')?.removeAttribute('open');
         status.dataset.state = 'success';
