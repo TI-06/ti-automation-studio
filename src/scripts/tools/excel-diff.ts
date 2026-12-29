@@ -314,8 +314,9 @@ if (root) {
   }
 
   let sampleFiles = false;
+  let compareOnLoad = false;
   function setFile(target: FileTarget, file: File | null): void {
-    sampleFiles = false;
+    sampleFiles = compareOnLoad = false;
     if (target === 'before') {
       state.beforeFile = file;
       state.beforeInspection = null;
@@ -594,6 +595,7 @@ if (root) {
   }
 
   function resetAll(): void {
+    sampleFiles = compareOnLoad = false;
     state.beforeFile = null;
     state.afterFile = null;
     state.beforeInspection = null;
@@ -635,6 +637,10 @@ if (root) {
       refreshSheetOptions();
       if (state.pendingInspections.size === 0) hideProgress();
       setControlBusy();
+      if (compareOnLoad && sampleFiles && !runButton.disabled) {
+        compareOnLoad = false;
+        void runComparison();
+      }
       return;
     }
 
@@ -725,10 +731,9 @@ if (root) {
   exportCsvButton.addEventListener('click', exportCsv);
 
   resetAll();
-}
-
-if (location.hash === '#sample') {
-  const button = document.querySelector<HTMLButtonElement>('[data-sample]');
-  button?.scrollIntoView({ block: 'center' });
-  button?.click();
+  if (location.hash === '#sample') {
+    sampleButton.scrollIntoView({ block: 'center' });
+    sampleButton.click();
+    compareOnLoad = sampleFiles;
+  }
 }

@@ -734,3 +734,4 @@ desk.ondrop = (e) => {
     guard(() => loadFile(+card.dataset.drop, e.dataTransfer.files[0]));
 };
 render();
+if (location.hash === "#sample") guard(() => action("demo"));

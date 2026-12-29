@@ -45,6 +45,8 @@ const {
 const relatedGuides = relatedGuideSlugs
   .map((slug) => solutions.find((solution) => solution.slug === slug))
   .filter((solution): solution is NonNullable<typeof solution> => Boolean(solution));
+const isVba = canonicalizeCorePath(Astro.url.pathname) === '/services/vba-repair';
+const contactHref = isVba ? '/contact?source=vba-repair' : '/contact?source=gas-repair';
 const pageUrl = Astro.site ? new URL(canonicalizeCorePath(Astro.url.pathname), Astro.site).toString() : Astro.url.toString();
 const structuredData = [
   {
@@ -82,19 +84,46 @@ const structuredData = [
         <p class="service-hero-lead">{hero}</p>
         <p class="service-hero-description">{description}</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/contact">修正内容を相談する →</a>
+          <a class="btn btn-primary" href={contactHref}>修正内容を相談する →</a>
           <a class="btn" href="/price">料金の目安を見る →</a>
         </div>
       </div>
-      <aside class="service-visual" aria-label="修正対応の進め方">
+      <aside class="service-visual" aria-label="修正料金の目安">
         <div class="repair-visual-card">
-          <span>修正までの流れ</span>
-          <strong>現状確認 → 原因特定 → 修正 → 再テスト</strong>
-          <p>いきなり作り直さず、まず既存ファイル・コード・運用を確認してから、修正範囲を整理します。</p>
+          <span>小規模な修正の目安</span>
+          <strong>1〜5万円程度</strong>
+          <p>{isVba ? '例：帳票の列が増えて転記先がずれる。' : '例：シート名の変更で通知が止まった。'}原因の範囲や、ほかの処理への影響を確認してからお見積もりします。</p>
         </div>
       </aside>
     </div>
   </section>
+
+  <section class="section service-problems">
+    <div class="container service-section-grid">
+      <div>
+        <p class="eyebrow">相談の前に</p>
+        <h2 class="section-title">{isVba ? 'ブックを開いたとき、何が起きますか？' : '自動メールが届かないときは？'}</h2>
+        <p class="section-lead">最初のご相談では、{isVba ? '止まる操作とエラー番号' : '最後に届いた日と実行履歴の状態'}だけでも手がかりになります。ファイルやログの全文は不要です。</p>
+      </div>
+      <div class="repair-checks">
+        {isVba ? <>
+          <a href="/tools/excel-links"><strong>「リンクを更新しますか？」と出る →</strong>外部リンクの登録と、別のブックを参照しているセルを無料で確認できます。</a>
+          <a href="/stories/excel-old-workbook/"><strong>去年のファイルまで開く →</strong>まず、起動したブックの数を確認します。参照を解除する前に確認したい点をまとめました。</a>
+          <a href="/tools/excel-health"><strong>開くだけで時間がかかる →</strong>シートごとの数式や書式の量を調べられます。マクロを実行せずに診断できます。</a>
+        </> : <>
+          <a href="/solutions/gas-mail-automation/"><strong>予定時刻の実行記録がない →</strong>自動で動かす設定と実行するアカウントを確認します。送信済みの記録も確かめてから再実行します。</a>
+          <a href="/stories/gas-slow-first-check/"><strong>実行が途中で止まる →</strong>少ない行数なら終わる場合は、読み込み、集計、書き込みに分けて時間を測ります。</a>
+          <a href="/solutions/gas-pdf-automation/"><strong>メールは届くのに添付が違う →</strong>保存したPDFと添付したPDFを見比べ、帳票の作成とメール送信のどちらで変わったかを確認します。</a>
+        </>}
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .repair-checks a{display:grid;gap:6px;padding:18px 0;line-height:1.75;color:#405859;font-size:15px;border-top:1px solid #c4d4cd}
+    .repair-checks strong{color:#12574f;font-size:17px}
+    .repair-checks a:hover strong{text-decoration:underline;text-underline-offset:4px}
+  </style>
 
   <section class="section service-problems">
     <div class="container service-section-grid">
@@ -164,14 +193,14 @@ const structuredData = [
   <section class="cta-band">
     <div class="container cta-band-inner">
       <div><p class="eyebrow">相談する</p><h2>動かない理由が分からない段階でも、<br />現状から整理できます。</h2></div>
-      <a class="btn btn-primary" href="/contact">修正内容を送る →</a>
+      <a class="btn btn-primary" href={contactHref}>修正内容を送る →</a>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .repair-visual-card { min-height: 320px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: 32px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(145deg, rgba(200, 169, 107, .12), rgba(255, 255, 255, .02)); }
-  .repair-visual-card span { color: var(--accent); font-size: .78rem; letter-spacing: .16em; }
-  .repair-visual-card strong { font-size: clamp(1.25rem, 2.3vw, 1.8rem); line-height: 1.5; }
+  .repair-visual-card { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 32px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(145deg, rgba(200, 169, 107, .12), rgba(255, 255, 255, .02)); }
+  .repair-visual-card span { color: #165048; font-size: .95rem; letter-spacing: .16em; }
+  .repair-visual-card strong { font-size: clamp(1.65rem, 2.7vw, 2.3rem); line-height: 1.5; }
   .repair-visual-card p { margin: 0; color: var(--muted); line-height: 1.9; }
 </style>

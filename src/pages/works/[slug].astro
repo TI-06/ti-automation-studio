@@ -157,6 +157,16 @@ const breadcrumbData = {
           <ul class="detail-list suitable-list">{work.suitableFor.map((item) => <li>{item}</li>)}</ul>
         </section>
 
+        {work.slug === 'workflow-report-system' && (
+          <section class="section-tight">
+            <h2>提出済みの請求書に返品が出たら</h2>
+            <p>まず、出荷数から返品分を引き、赤伝で調整した分が二重に引かれていないか確認します。承認後に直す場合は、変更前の請求と差し戻した理由を追えるようにします。</p>
+            <div class="hero-actions">
+              <a class="btn" href="/tools/delivery-audit#sample">90個出荷・5個返品の見本で照合する</a>
+              <a class="btn" href="/stories/invoice-after-approval/">請求書の差し戻しと再承認の考え方</a>
+            </div>
+          </section>
+        )}
         {work.slug === 'construction-site-operations' && (
           <section class="detail-section">
             <p class="detail-section-label">導入を検討されている方へ</p>

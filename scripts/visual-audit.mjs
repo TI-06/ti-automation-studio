@@ -161,6 +161,8 @@ try {
         } catch(e) { issues.push(`home@${width}: process layout ${e.message}`); }
       }
       if (name === 'tools') {
+        const panel = page.locator('.preview-list');
+        await panel.locator('summary').click();
         const previews=await page.locator('.tool-product-preview img').evaluateAll(imgs =>
           imgs.map(img=>{
             const r=img.getBoundingClientRect();
@@ -169,9 +171,11 @@ try {
         );
         if(previews.length!==4) issues.push(`tools@${width}: expected 4 images, got ${previews.length}`);
         for(const preview of previews){
-          if(preview.fit!=='contain'||preview.ratio>.8)
+          if(preview.fit!=='contain'||!preview.ratio||preview.ratio>.8)
             issues.push(`tools@${width}: image cropped or stretched: ${JSON.stringify(preview)}`);
         }
+        await panel.locator('summary').click();
+        await page.evaluate(()=>window.scrollTo(0,0));
       }
       if (name.startsWith('story-')) {
         const figures = await page.locator('.story-figure img').evaluateAll(imgs => imgs.map(img => {

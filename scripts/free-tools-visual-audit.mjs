@@ -60,23 +60,25 @@ try{
           input:find('.tool-file-zone'),button:find('.tool-button'),productCard:find('.tool-product-card'),
           hero:find('.tools-product-hero'),purpose:find('.tools-purpose-nav'),
           cards:document.querySelectorAll('.tool-product-card').length,
-          extraLinks:[...document.querySelectorAll('.file-checks a')].map(a=>a.getAttribute('href')),
-          demos:[...document.querySelectorAll('.demo-links a')].map(a=>a.getAttribute('href')),
-          goals:document.querySelectorAll('nav.tools-purpose-nav .tools-purpose-grid a').length};
+          extraLinks:[...document.querySelectorAll('[data-kind="ファイル診断"] .open-tool')].map(a=>a.getAttribute('href')),
+          demos:[...document.querySelectorAll('.demo-links a, .directory-actions a')].map(a=>a.getAttribute('href')),
+          goals:document.querySelectorAll('nav.tools-purpose-nav .tools-purpose-grid .open-tool').length};
       });
       if(status!==200)issues.push(name+'@'+width+': HTTP '+status);
       if(values.width>width+4||values.docWidth>width+4)
         issues.push(name+'@'+width+': viewport overflow '+values.width+'/'+values.docWidth);
       if(values.brokenImages.length)issues.push(name+'@'+width+': broken images '+JSON.stringify(values.brokenImages));
       if(values.h1.length!==1)issues.push(name+'@'+width+': expected 1 h1');
-      if(name==='tools'&&(values.cards!==4||values.goals!==4))
+      if(name==='tools'&&(values.cards!==4||values.goals!==12))
         issues.push('tools@'+width+': card links mismatch '+values.cards+'/'+values.goals);
       if(name==='tools'){
         const checks = extraTools.filter(([, , selector])=>selector==='#sample');
         if(values.extraLinks.length!==checks.length || checks.some(([,url])=>!values.extraLinks.includes(url)))
           issues.push('tools@'+width+': diagnostic links mismatch '+values.extraLinks.join(','));
         for(const url of ['/works/construction-site-operations#weekly-demo','/solutions/#monthly-stock',
-            '/tools/excel-diff#sample','/tools/data-cleaner#sample','/tools/dashboard-builder#sample','/tools/automation-diagnosis#sample']){
+            '/tools/excel-diff#sample','/tools/data-cleaner#sample','/tools/dashboard-builder#sample','/tools/automation-diagnosis#sample',
+            ...checks.map(([,url])=>url+'#sample'),
+            ...['crew-plan','delivery-audit','order-converter','bakery-plan','stay-cleaning'].map(slug=>'/tools/'+slug+'#sample')]){
           if(!values.demos.includes(url)) issues.push('tools@'+width+': missing demo '+url);
         }
       }
@@ -105,6 +107,7 @@ try{
         }else issues.push('home-tools@'+width+': section missing');
       }
       if(name==='tools'){
+        await page.locator(".preview-list > summary").click();
         const cards=page.locator('.tool-product-card');
         if(await cards.count()){
           await cards.first().scrollIntoViewIfNeeded();

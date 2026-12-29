@@ -1,4 +1,5 @@
 ---
+import SampleGuide from './SampleGuide.astro';
 import { stories } from '../data/stories';
 import ToolMark from './ToolMark.astro';
 import '../styles/tool-studio.css';
@@ -32,7 +33,7 @@ const exampleStory=stories.find(s=>s.relatedToolSlug===mode);
         <a href={'/contact?source='+mode}>{item.cta} →</a>
       </div>
     </div>
-    <h2>サンプルで確認できること</h2><p>{item.hint}</p>
+    <SampleGuide slug={mode} />
   {exampleStory && <p>関連記事　<a href={'/stories/'+exampleStory.slug+'/'}><u>{exampleStory.title}</u></a></p>}
     <h2>診断の範囲</h2><p>{item.scope} 明細は先頭30件まで表示します。{mode!=='csv-check' && 'パスワード付きのブック、展開後120MB超のブックは対象外です。マクロの実行やリンク先へのアクセスは行いません。'}</p>
     <div class="buttons">{Object.entries(checks).filter(([key])=>key!==mode).map(([key,v])=><a href={'/tools/'+key}>{v.short} →</a>)}</div>
@@ -44,6 +45,7 @@ const exampleStory=stories.find(s=>s.relatedToolSlug===mode);
   .check h2,.eyebrow{margin:32px 0 8px;font-size:1.18rem}
   .check a{text-decoration:underline;text-underline-offset:4px}
   .panel{background:#f3f7fb;color:#163451;border-radius:18px;border:1px solid #ccdce8;padding:clamp(16px,4vw,34px);margin-block:24px}
+  #report{scroll-margin-top:100px}
   .panel label,.panel a,[role=status]{font-weight:700}
   input{display:block;width:100%;max-width:100%;box-sizing:border-box;font-size:16px;padding:18px 10px;border:1px dashed #93acbd;border-radius:10px;background:white;margin:8px 0}
   .buttons,.stats{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}
@@ -120,5 +122,6 @@ const exampleStory=stories.find(s=>s.relatedToolSlug===mode);
   run.onclick=()=>{const f=input.files?.[0]; if(f)check(f);};
   sample.onclick=()=>check();
   sample.disabled=false;
+  if (location.hash === "#sample") check();
   root.querySelector('#clear')!.addEventListener('click',()=>{input.value='';reset();input.focus();});
 </script>

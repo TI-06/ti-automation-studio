@@ -11,7 +11,8 @@ export function countTool(tool: Tool, action: Action) {
   const key = tool + '/' + action;
   if (sent.has(key) || !isTool(tool) || !events.includes(action)) return;
   sent.add(key);
-  step(action,tool);
+  // start() already records every contact link in the journey, including its source.
+  if (action !== 'contact') step(action,tool);
   void fetch('/api/tool-event', {
     method:'POST', credentials:'omit', referrerPolicy:'no-referrer', keepalive:true,
     headers:{'X-Tool':tool,'X-Action':action},

@@ -17,8 +17,12 @@ function begin(){
 function headers(v:Visit,tool:string){
  return {'X-Visit':v.sid,'X-Channel':v.source,'X-Content':v.kind,'X-Landing':v.landing,'X-Product':tool||'none'};
 }
+function selectedTool(url:URL) {
+  const source = url.searchParams.get('source');
+  return source && isTool(source) ? source : '';
+}
 export function contactHeaders(){
- try{if(!skip()&&current&&Date.now()-current.last<=1800000)return headers(current,current.used||current.seen)}catch{}
+ try{if(!skip()&&current&&Date.now()-current.last<=1800000)return headers(current,selectedTool(new URL(location.href))||current.used||current.seen)}catch{}
  return {};
 }
 export function step(action:Exclude<Step,'accepted'>,tool=''){
@@ -42,12 +46,14 @@ export function start(){
   const path=location.pathname.replace(/\/$/,'');
   const t=path.split('/')[2]||'';
   if(path.startsWith('/tools/')&&isTool(t))step('view',t);
-  if(path==='/contact')step('form');
+  if(path==='/contact')step('form',selectedTool(new URL(location.href)));
   document.addEventListener('click',e=>{
     const a=e.target instanceof Element?e.target.closest('a'):null;
     if(!a)return;
     if(a.hostname==='coconala.com'||a.hostname==='www.coconala.com')step('out');
-    if(a.origin===location.origin&&a.pathname.replace(/\/$/,'')==='/contact')step('contact');
+    if(a.origin===location.origin&&a.pathname.replace(/\/$/,'')==='/contact') {
+      step('contact',selectedTool(new URL(a.href)));
+    }
   });
  }catch{}
 }

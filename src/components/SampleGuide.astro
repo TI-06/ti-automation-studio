@@ -1,0 +1,24 @@
+---
+import {sampleGuides} from '../data/sample-guides';
+interface Props { slug: string }
+const {slug}=Astro.props;
+const guide=sampleGuides[slug];
+---
+<section class="sample-guide" aria-label="サンプルの見方">
+  <div>
+    <small>サンプルの見方</small>
+    <h2>{guide.title}</h2>
+  </div>
+  <div>
+    <p>{guide.reason}</p>
+    <p>{guide.next}</p>
+  </div>
+</section>
+<style>
+  .sample-guide{display:grid;grid-template-columns:1fr 1.5fr;gap:14px 36px;background:#e6f0eb;border:1px solid #c3dad1;border-radius:16px;margin:28px 0;padding:clamp(18px,3vw,32px);color:#173c37}
+  .sample-guide small{color:#1b6052;font-weight:bold;font-size:14px}
+  .sample-guide h2{margin:8px 0 0;font-size:clamp(19px,2vw,24px);line-height:1.55;letter-spacing:0;text-wrap:pretty}
+  .sample-guide p{margin:0;line-height:1.85;color:#254946;font-size:15px}
+  .sample-guide p+p{margin-top:10px}
+  @media(max-width:720px){.sample-guide{grid-template-columns:1fr}}
+</style>
