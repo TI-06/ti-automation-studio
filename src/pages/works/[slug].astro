@@ -5,6 +5,10 @@ import { works } from '../../data/works';
 import { solutions } from '../../data/solutions';
 import '../../styles/portfolio.css';
 
+export function getStaticPaths() {
+  return works.map(({ slug }) => ({ params: { slug } }));
+}
+
 const { slug } = Astro.params;
 const workIndex = works.findIndex((item) => item.slug === slug);
 const work = works[workIndex];

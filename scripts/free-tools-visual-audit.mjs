@@ -61,6 +61,7 @@ try{
           hero:find('.tools-product-hero'),purpose:find('.tools-purpose-nav'),
           cards:document.querySelectorAll('.tool-product-card').length,
           extraLinks:[...document.querySelectorAll('.file-checks a')].map(a=>a.getAttribute('href')),
+          demos:[...document.querySelectorAll('.demo-links a')].map(a=>a.getAttribute('href')),
           goals:document.querySelectorAll('nav.tools-purpose-nav .tools-purpose-grid a').length};
       });
       if(status!==200)issues.push(name+'@'+width+': HTTP '+status);
@@ -70,8 +71,15 @@ try{
       if(values.h1.length!==1)issues.push(name+'@'+width+': expected 1 h1');
       if(name==='tools'&&(values.cards!==4||values.goals!==4))
         issues.push('tools@'+width+': card links mismatch '+values.cards+'/'+values.goals);
-      if(name==='tools' && (values.extraLinks.length!==extraTools.length || extraTools.some(([,url])=>!values.extraLinks.includes(url))))
-        issues.push('tools@'+width+': diagnostic and demo links mismatch '+values.extraLinks.join(','));
+      if(name==='tools'){
+        const checks = extraTools.filter(([, , selector])=>selector==='#sample');
+        if(values.extraLinks.length!==checks.length || checks.some(([,url])=>!values.extraLinks.includes(url)))
+          issues.push('tools@'+width+': diagnostic links mismatch '+values.extraLinks.join(','));
+        for(const url of ['/works/construction-site-operations#weekly-demo','/solutions/#monthly-stock',
+            '/tools/excel-diff#sample','/tools/data-cleaner#sample','/tools/dashboard-builder#sample','/tools/automation-diagnosis#sample']){
+          if(!values.demos.includes(url)) issues.push('tools@'+width+': missing demo '+url);
+        }
+      }
       if(name==='excel'||name==='cleaner'){
         if(width<=390){
           const nav=page.locator('[data-tool-mobile-nav]');

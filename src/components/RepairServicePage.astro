@@ -1,4 +1,5 @@
 ---
+import { canonicalizeCorePath } from '../lib/canonical-core';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { solutions } from '../data/solutions';
 
@@ -44,7 +45,7 @@ const {
 const relatedGuides = relatedGuideSlugs
   .map((slug) => solutions.find((solution) => solution.slug === slug))
   .filter((solution): solution is NonNullable<typeof solution> => Boolean(solution));
-const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.toString();
+const pageUrl = Astro.site ? new URL(canonicalizeCorePath(Astro.url.pathname), Astro.site).toString() : Astro.url.toString();
 const structuredData = [
   {
     '@context': 'https://schema.org',

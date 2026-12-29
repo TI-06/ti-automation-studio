@@ -127,7 +127,7 @@ const structuredDataItems = [...sharedStructuredData, ...pageStructuredData];
     </header>
     <main>
       <slot />
-      {!noindex && /^\/(tools|stories|industries)\//.test(Astro.url.pathname) && (
+      {!noindex && /^\/(tools|stories|industries)\//.test(preferredPath) && (
         <PageShare url={new URL(new URL(canonicalUrl, siteUrl).pathname, siteUrl).href} />
       )}
     </main>
@@ -325,9 +325,6 @@ const structuredDataItems = [...sharedStructuredData, ...pageStructuredData];
         const source = new URL(link.href).searchParams.get('source');
         if (source && isTool(source)) countTool(source,'contact');
       });
-      if (document.querySelector('[data-dashboard-app]')) {
-        void import('../scripts/tools/dashboard-builder');
-      }
     </script>
   </body>
 </html>

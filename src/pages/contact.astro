@@ -2,6 +2,9 @@
 import { parseToolSource, TOOL_CONVERSION_CONFIG } from '../data/tool-conversion';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
+// Preselect the category on the server even without client-side JavaScript.
+export const prerender = false;
+
 const toolSource = parseToolSource(Astro.url.searchParams.get('source'));
 const sourceConfig = toolSource ? TOOL_CONVERSION_CONFIG[toolSource] : null;
 ---

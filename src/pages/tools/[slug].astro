@@ -2,6 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { publishedTools } from '../../data/tools';
 
+// Published tools have dedicated static routes. Preserve the legacy fallback.
+export const prerender = false;
+
 const { slug } = Astro.params;
 const tool = publishedTools.find((item) => item.slug === slug);
 if (!tool) return Astro.redirect('/tools');

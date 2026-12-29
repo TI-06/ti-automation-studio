@@ -34,3 +34,18 @@ describe('Sitemap and canonical URL consistency', () => {
     expect(layout).toContain('const canonicalUrl = canonical ??');
   });
 });
+
+describe('Workers static route aliases', () => {
+  it.each([
+    '/services/gas-repair', '/services/vba-repair', '/privacy',
+    '/tools/csv-check', '/works/workflow-report-system',
+  ])('keeps %s slashless', (url) => {
+    expect(canonicalizeCorePath(url + '/')).toBe(url);
+    expect(canonicalizeCorePath(url)).toBe(url);
+  });
+
+  it.each(['/industries/', '/stories/', '/solutions/'])('keeps %s as a directory', (url) => {
+    expect(canonicalizeCorePath(url.slice(0, -1))).toBe(url);
+    expect(canonicalizeCorePath(url)).toBe(url);
+  });
+});
