@@ -1,5 +1,5 @@
 @media screen {
-  body:has(.studio, .tool-page .tool-app-shell, .check[data-check], .trades)
+  body:has(.studio, .tool-page .tool-app-shell, .check[data-check], .directory)
     main {
     background: #f3f5f2;
     color: #142f30;

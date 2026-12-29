@@ -3,12 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { works } from '../data/works';
 import { publishedTools } from '../data/tools';
-import { solutions } from '../data/solutions';
+import { sectors } from '../data/industries';
 import { stories } from '../data/stories';
 import StoryCard from '../components/StoryCard.astro';
 import '../styles/stories.css';
 import '../styles/portfolio.css';
 
+const fieldLabels: Record<string,string> = {
+  'crew-plan':'現場の応援人数', 'delivery-audit':'分納と請求の照合', 'order-converter':'品番と箱数の変換',
+  'bakery-plan':'材料の発注数', 'stay-cleaning':'清掃漏れの確認',
+};
 const featuredWorkSlugs = ['workflow-report-system', 'construction-site-operations', 'learner-progress-management', 'ec-api-integration'];
 // 元の顧客情報を含まない、実案件に基づく公開用のサンプル画面
 const heroShowcases = [
@@ -120,20 +124,23 @@ const faqs = [
     </div>
   </section>
 
-  <nav class="field-index" aria-label="業種別の無料ツール">
+  <nav class="home-shortcuts container" aria-label="このページの目次">
+    <a href="#start">開発・修正 ↓</a><a href="#free-tools">Excelツール ↓</a><a href="#cases">実績 ↓</a><a href="#fees">料金 ↓</a>
+  </nav>
+  <nav class="field-index" aria-label="業種別の無料ツールとExcelテンプレート">
     <div class="container">
-      <div><span>業種別の無料ツール</span><a href="/tools">全12本を見る →</a></div>
-      {[
-        ['建設','現場の応援人数','crew-plan'],
-        ['卸売','分納と請求の照合','delivery-audit'],
-        ['物流','品番と箱数の変換','order-converter'],
-        ['製パン・製菓','材料の発注数','bakery-plan'],
-        ['宿泊','清掃漏れの確認','stay-cleaning'],
-      ].map(([industry,title,slug]) => <a href={'/tools/'+slug}><span>{industry}</span><strong>{title} <i aria-hidden="true">↗</i></strong></a>)}
+      <div class="field-title"><strong>業種別の無料ツール</strong><a href="/tools">全12本を見る →</a></div>
+      {sectors.map(sector => (
+        <div class="field-pair">
+          <span>{sector.sector}</span>
+          <a href={'/tools/'+sector.tool}>{fieldLabels[sector.tool]} <i aria-hidden="true">↗</i></a>
+          <a href={'/industries/'+sector.slug+'/'}><small>Excelひな形</small>{sector.slug === 'construction' ? '工程表・作業員配置表' : sector.heading}</a>
+        </div>
+      ))}
     </div>
   </nav>
 
-  <section class="audience-paths section-tight premium-audience" aria-label="目的から探す">
+  <section id="start" class="audience-paths section-tight premium-audience" aria-label="目的から探す">
     <div class="container">
       <div class="audience-heading"><p class="eyebrow">目的から探す</p><h2>相談したい方も、まず試したい方も。</h2></div>
       <div class="audience-grid">
@@ -172,7 +179,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section premium-tools-section">
+  <section id="free-tools" class="section premium-tools-section">
     <div class="container">
       <p class="eyebrow">無料ツール</p>
       <h2 class="section-title">Excelの比較・CSVの整理をブラウザで</h2>
@@ -197,7 +204,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section premium-works-section">
+  <section id="cases" class="section premium-works-section">
     <div class="container">
       <p class="eyebrow">開発実績</p>
       <h2 class="section-title">手作業がどう変わったか、事例で紹介します。</h2>
@@ -253,7 +260,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section premium-pricing-section">
+  <section id="fees" class="section premium-pricing-section">
     <div class="container">
       <p class="eyebrow">料金の目安</p>
       <h2 class="section-title">開発費用の目安</h2>
@@ -378,6 +385,25 @@ const faqs = [
 </BaseLayout>
 
 <style>
+  .home-shortcuts{display:flex;align-items:center;justify-content:center;gap:4px clamp(8px,6vw,94px);flex-wrap:wrap;border-bottom:1px solid #c5d5cf}
+  .home-shortcuts a{color:#17554b;font-size:clamp(12px,3.3vw,15px);padding:16px 0;font-weight:700}
+  #start,#free-tools,#cases,#fees{scroll-margin-top:75px}
+  body.studio-edition .field-index .container>.field-pair{padding:10px 12px;border-left:1px solid #c5d5cf;align-content:start}
+  body.studio-edition .field-index .field-pair a{font-size:clamp(14px,1.05vw,16px);line-height:1.5;color:#12393a;display:block;padding:7px 0;min-height:40px}
+  body.studio-edition .field-index .field-pair a:last-child{border-top:1px solid #d7e2dd;font-size:13px;font-weight:500;color:#16594d}
+  .field-pair small,.field-pair span{display:block;font-size:12px;font-weight:600;color:#50695e}
+  .field-pair small{margin-bottom:3px}
+  .field-index a:hover,.home-shortcuts a:hover{text-decoration:underline;text-underline-offset:4px}
+  @media(max-width:740px){
+    body.studio-edition .field-index .container{grid-template-columns:minmax(0,1fr);gap:0;text-align:left;padding:12px 0}
+    body.studio-edition .field-index .container>div{display:flex;align-items:center;justify-content:space-between;background:none;padding:10px;text-align:left;border:0}
+    body.studio-edition .field-index .container>.field-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px;padding:6px;border-left:0;border-top:1px solid #dae4df;border-radius:0}
+    .field-pair span{grid-column:1;align-self:end}
+    body.studio-edition .field-index .field-pair a:first-of-type{grid-column:1;padding:3px 0 6px}
+    body.studio-edition .field-index .field-pair a:last-child{grid-column:2;grid-row:1/3;border-top:0;border-left:1px solid #d7e2dd;padding-left:12px}
+    .home-shortcuts{justify-content:space-between}
+  }
+
   .repair-options { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: auto; }
   .repair-options a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
   .repair-options a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

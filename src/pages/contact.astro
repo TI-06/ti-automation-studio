@@ -1,12 +1,13 @@
 ---
-import { parseToolSource, TOOL_CONVERSION_CONFIG } from '../data/tool-conversion';
+import { contactContext } from '../data/tool-conversion';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 // Preselect the category on the server even without client-side JavaScript.
 export const prerender = false;
 
-const toolSource = parseToolSource(Astro.url.searchParams.get('source'));
-const sourceConfig = toolSource ? TOOL_CONVERSION_CONFIG[toolSource] : null;
+const sourceConfig = contactContext(Astro.url.searchParams.get('source'));
+const toolSource = sourceConfig?.source;
+const example = sourceConfig?.example ?? '毎週、各支店のExcelを集めて売上表に転記しています。今の書式を残して集計を自動化したいです。';
 ---
 <BaseLayout
   title="問い合わせ"
@@ -15,35 +16,24 @@ const sourceConfig = toolSource ? TOOL_CONVERSION_CONFIG[toolSource] : null;
 >
   <section class="page-hero contact-page-hero">
     <div class="container reveal">
-      <p class="eyebrow">問い合わせ</p>
-      <h1>まずは、今の業務を<br />教えてください。</h1>
-      <p>仕様書がなくても大丈夫です。現在の困りごとや使っているファイルについて、そのままご記入ください。</p>
+      <p class="eyebrow">無料相談・お見積もり</p>
+      <h1>どの作業でお困りですか？</h1>
+      <p>メールアドレスと、今困っていることだけでご相談いただけます。予算や納期は未定でも大丈夫です。</p>
     </div>
   </section>
 
   <section class="section-tight">
     <div class="container contact-layout">
       <div class="contact-form-panel">
-        <div class="contact-form-heading">
-          <p class="eyebrow">相談フォーム</p>
-          <h2>困っていることから、教えてください。</h2>
-          <p>お名前や予算が未定でもご相談いただけます。内容とお見積もりを確認してから、依頼するか決められます。</p>
-        </div>
         {sourceConfig && (
           <div class="contact-source-context">
-            <span>ツール診断結果</span>
             <strong>{sourceConfig.contextLabel}</strong>
-            <p>ツールに読み込んだファイルや結果は、この問い合わせ画面には引き継がれていません。必要な範囲だけご記入ください。</p>
+            {sourceConfig.isTool && <p>ツールに読み込んだファイルや結果は、この問い合わせ画面には引き継がれていません。</p>}
           </div>
         )}
-
-        <form id="contact-form" class="form-grid" novalidate>
+        <noscript>フォームの送信にはJavaScriptが必要です。ココナラからもご相談いただけます。</noscript>
+        <form id="contact-form" method="post" class="form-grid" novalidate>
           {toolSource && <input type="hidden" name="toolSource" value={toolSource} />}
-          <div class="field">
-            <label for="name">お名前または会社名 <small>任意</small></label>
-            <input id="name" name="name" maxlength="100" autocomplete="name" />
-          </div>
-
           <div class="field">
             <label for="email">メールアドレス <small>必須</small></label>
             <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required />
@@ -55,7 +45,7 @@ const sourceConfig = toolSource ? TOOL_CONVERSION_CONFIG[toolSource] : null;
           </div>
 
           <div class="field">
-            <label for="category">相談内容</label>
+            <label for="category">相談の種類 <small>任意</small></label>
             <select id="category" name="category">
               <option value="">選択してください</option>
               <option value="Excel・スプレッドシート自動化" selected={sourceConfig?.category === 'Excel・スプレッドシート自動化'}>Excel・スプレッドシート自動化</option>
@@ -71,7 +61,17 @@ const sourceConfig = toolSource ? TOOL_CONVERSION_CONFIG[toolSource] : null;
 
           <div class="field">
             <label for="problem">現在困っていること <small>必須</small></label>
-            <textarea id="problem" name="problem" maxlength="3000" required placeholder="例：毎週、複数のExcelから数値を集計してPDFを作成しているため、自動化したい。"></textarea>
+            <textarea id="problem" name="problem" maxlength="3000" required placeholder={example} aria-describedby="problem-note"></textarea>
+            <div class="example-row">
+              <button type="button" id="use-example" hidden>記入例を使う</button>
+              <small id="problem-note">顧客名やパスワードは書かないでください。</small>
+            </div>
+          </div>
+          <details class="optional">
+            <summary>お名前・希望内容・予算・時期を追加する（任意）</summary>
+          <div class="field">
+            <label for="name">お名前または会社名 <small>任意</small></label>
+            <input id="name" name="name" maxlength="100" autocomplete="name" />
           </div>
 
           <div class="field">
@@ -95,17 +95,20 @@ const sourceConfig = toolSource ? TOOL_CONVERSION_CONFIG[toolSource] : null;
             <input id="timing" name="timing" maxlength="100" placeholder="例：1か月以内 / 急ぎではない" />
           </div>
 
+          </details>
           <label class="checkbox">
             <input id="consent" name="consent" type="checkbox" required />
             <span><a href="/privacy" target="_blank">プライバシーポリシー</a>を確認し、入力した情報を問い合わせ対応のために利用することに同意します。</span>
           </label>
 
           <p id="form-status" class="form-status" aria-live="polite"></p>
-          <button id="submit-button" class="btn btn-primary" type="submit">相談内容を送信する →</button>
+          <button id="submit-button" disabled class="btn btn-primary" type="submit">相談内容を送信する →</button>
         </form>
       </div>
       <aside class="contact-aside">
-        <p class="eyebrow">相談できる内容</p>
+        <p class="eyebrow">送信後の流れ</p>
+        <p>内容を確認してメールでご連絡します。作業範囲とお見積もりを確認してから、依頼するか決められます。</p>
+        <a class="fees-link" href="/price" target="_blank" rel="noopener">開発料金の目安を別タブで見る ↗</a>
         <div class="about-meta">
           <div><span>業務自動化</span><strong>Excel / GAS</strong></div>
           <div><span>Webツール</span><strong>管理画面 / 入力画面</strong></div>
@@ -129,31 +132,29 @@ const sourceConfig = toolSource ? TOOL_CONVERSION_CONFIG[toolSource] : null;
   .contact-page-hero {padding-bottom:clamp(25px,3vw,40px);}
   .contact-layout {grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:clamp(24px,4vw,64px);align-items:start;}
   .contact-form-panel {min-width:0;}
-  .contact-form-heading {margin-bottom:24px;border-bottom:1px solid var(--border);padding-bottom:20px;}
-  .contact-form-heading h2 {margin:8px 0 8px;font-size:clamp(1.4rem,2.5vw,1.85rem);line-height:1.4;}
-  .contact-form-heading p:last-child {margin:0;color:var(--muted);line-height:1.75;font-size:.92rem;}
+  .example-row{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap}
+  .example-row button{cursor:pointer;background:#ecf5f1;color:#114c42;font:inherit;font-size:14px;border:1px solid #acccc3;border-radius:8px;padding:10px 16px;min-height:44px}
+  .example-row button:disabled{display:none}
+  .optional{border-block:1px solid #d5e3dc}
+  .optional summary,.fees-link{cursor:pointer;display:list-item;font-weight:650;font-size:15px;color:#14564c;padding:14px 0}
+  .optional .field{margin:0 0 14px}
+  .fees-link{display:inline-block;text-decoration:underline;text-underline-offset:4px}
+  .contact-layout #problem{min-height:124px}
+  .contact-layout .field,.contact-layout .form-grid,.optional{min-width:0}
+  .contact-layout .field select{min-width:0;max-width:100%}
+  .contact-layout .field :is(input,select,textarea):focus{outline:2px solid #176353;outline-offset:2px}
   .contact-aside {min-width:0;}
   @media (max-width:760px) {
     .contact-layout {grid-template-columns:minmax(0,1fr);gap:26px;}
-    .contact-form-heading {margin-bottom:18px;}
     .contact-page-hero {padding-top:37px!important;padding-bottom:20px!important;}
     .contact-form-panel {padding:20px 17px!important;}
     .contact-aside {padding-top:12px;border-top:1px solid var(--border);}
   }
   .contact-source-context {
     margin-bottom: 22px;
-    padding: 20px 22px;
+    padding: 15px 16px;
     border: 1px solid var(--border-strong);
     background: var(--surface);
-  }
-
-  .contact-source-context > span {
-    display: block;
-    margin-bottom: 8px;
-    color: var(--accent);
-    font-size: .68rem;
-    font-weight: 700;
-    letter-spacing: .16em;
   }
 
   .contact-source-context > strong {
@@ -206,12 +207,27 @@ const sourceConfig = toolSource ? TOOL_CONVERSION_CONFIG[toolSource] : null;
   const button = document.querySelector('#submit-button');
 
   if (form instanceof HTMLFormElement && status instanceof HTMLElement && button instanceof HTMLButtonElement) {
+    const problem = form.querySelector<HTMLTextAreaElement>('#problem')!;
+    const useExample = form.querySelector<HTMLButtonElement>('#use-example')!;
+    function syncExample() { useExample.disabled = problem.value.length > 0; }
+    useExample.addEventListener('click', () => {
+      if (problem.value.length) return;
+      problem.value = problem.placeholder;
+      problem.focus();
+      problem.setSelectionRange(problem.value.length, problem.value.length);
+      syncExample();
+    });
+    problem.addEventListener('input', syncExample);
+    window.addEventListener('pageshow', syncExample);
+    syncExample();
+    useExample.hidden = false;
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (button.disabled) return;
       status.textContent = '';
       status.dataset.state = '';
 
+      if (!problem.value.trim()) problem.value = '';
       if (!form.reportValidity()) return;
 
       const data = new FormData(form);
@@ -247,6 +263,8 @@ const sourceConfig = toolSource ? TOOL_CONVERSION_CONFIG[toolSource] : null;
         }
 
         form.reset();
+        syncExample();
+        form.querySelector('details')?.removeAttribute('open');
         status.dataset.state = 'success';
         status.textContent = 'お問い合わせを受け付けました。確認後、メールでご連絡します。';
       } catch {
@@ -257,5 +275,6 @@ const sourceConfig = toolSource ? TOOL_CONVERSION_CONFIG[toolSource] : null;
         button.textContent = '相談内容を送信する →';
       }
     });
+    button.disabled = false;
   }
 </script>

@@ -126,6 +126,46 @@ export function toolContactHref(source: ToolSource): string {
 
 /** 既存の問い合わせ送信元欄を利用。任意の入力文字列は保存しない。 */
 export function contactSource(value: unknown): string {
-  const source = typeof value === 'string' ? parseToolSource(value) : null;
-  return source ? 'ti-automation-studio:tool:' + source : 'ti-automation-studio';
+  const context = typeof value === 'string' ? contactContext(value) : null;
+  if (!context) return 'ti-automation-studio';
+  return 'ti-automation-studio:' + (context.isTool ? 'tool:' : 'page:') + context.source;
+}
+
+// Only fixed public slugs can become a contact source. Keep non-tools out of usage counts.
+const pageSources = {
+  'construction': ['週間工程表・作業員配置表', 'Excel・スプレッドシート自動化', '現場ごとに作った工程表を、毎週ひとつの配置表に転記しています。同じ人が重なると分かるようにしたいです。'],
+  'sales': ['分納・返品と請求の照合表', 'Excel・スプレッドシート自動化', '分納や返品のたびに請求書と出荷表を見比べています。数量が合わない注文だけを一覧にしたいです。'],
+  'logistics': ['箱数・バラ数の出荷表', 'Excel・スプレッドシート自動化', '商品によって箱の入数が違い、出荷前に電卓で計算しています。注文表から箱数と端数を出したいです。'],
+  'bakery': ['仕込み前の材料発注表', 'Excel・スプレッドシート自動化', '毎朝、製造数から材料を手計算しています。複数の商品に使う材料をまとめて発注したいです。'],
+  'hospitality': ['客室清掃指示書', 'Excel・スプレッドシート自動化', '延泊のたびに清掃表を作り直しています。変更した部屋が分かる指示書を印刷したいです。'],
+  'vba-repair': ['Excelマクロ・VBAの修正', '既存ツールの改修', '先月まで動いていた月次集計マクロが、CSVを取り込むときに止まります。今の帳票を残したまま直せますか。'],
+  'gas-repair': ['GASの修正', 'GAS・Google Workspace', '手動で実行すると届くメールが、朝の自動実行では届きません。原因を調べてほしいです。'],
+} as const;
+type PageSource = keyof typeof pageSources;
+const toolExamples: Record<ToolSource,string> = {
+  'excel-health': '月次の集計ブックが開くまでに時間がかかります。今の計算結果を変えずに軽くしたいです。',
+  'excel-links': '今年の台帳を開くと去年のファイルの更新を求められます。必要な参照だけ残したいです。',
+  'csv-check': '毎月受け取るCSVが途中で取込エラーになります。取込前に問題のある行を確認したいです。',
+  'excel-diff': '毎週届く価格表の並び順が変わります。商品コードを基準に単価の変更だけを抽出したいです。',
+  'data-cleaner': '複数の名簿をまとめると、会社名の表記が違う同じ取引先が残ります。重複候補を一覧にしたいです。',
+  'dashboard-builder': '月末に店舗ごとの売上表を集めています。ファイルを入れ替えるだけでグラフを更新したいです。',
+  'automation-diagnosis': '毎日、受注メールの内容をExcelに転記しています。どこまで自動化できるか相談したいです。',
+  'schedule-demo': '予定変更を電話で伝えています。各現場の担当者がスマホから最新の予定を確認できるようにしたいです。',
+  'monthly-stock': '月末の棚卸しで倉庫別の在庫を照合しています。前月から消えた商品も確認したいです。',
+  'crew-plan': '複数現場の配置を電話で調整しています。午前と午後に分けて応援が必要な人数を共有したいです。',
+  'delivery-audit': '受注、出荷、請求がそれぞれ別のCSVです。毎月の締め日に返品や赤伝も含めて照合したいです。',
+  'order-converter': '取引先ごとに品番と注文書の書式が違います。自社の注文表から指定のCSVを作りたいです。',
+  'bakery-plan': '仕込み時刻までに使える在庫が分かりません。入荷予定と製造予定から発注数を計算したいです。',
+  'stay-cleaning': '予約変更のたびに清掃指示を見直しています。変更のあった部屋だけを抽出したいです。',
+};
+export function contactContext(value: string | null) {
+  const tool = parseToolSource(value);
+  if (tool) return { source:tool, ...pickToolContext(tool), example:toolExamples[tool], isTool:true };
+  if (!value || !Object.hasOwn(pageSources,value)) return null;
+  const [contextLabel,category,example] = pageSources[value as PageSource];
+  return {source:value,contextLabel,category,example,isTool:false};
+}
+function pickToolContext(tool:ToolSource) {
+  const { contextLabel, category } = TOOL_CONVERSION_CONFIG[tool];
+  return {contextLabel, category};
 }

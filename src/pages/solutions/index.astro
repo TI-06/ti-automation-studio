@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { solutions, type SolutionCluster } from '../../data/solutions';
 import { publishedTools } from '../../data/tools';
 
+import { sectors } from '../../data/industries';
 import { fieldStories } from '../../data/field-stories';
 const solutionClusters: { key: SolutionCluster; label: string; description: string }[] = [
   { key: 'excel', label: 'Excel・VBA・スプレッドシート', description: '転記、月次集計、PDF、マクロ修正・高速化など、表計算を中心とした業務改善。' },
@@ -55,9 +56,18 @@ const structuredData = {
   <section class="section-tight guide-tool-entry">
     <div class="container">
       <h2 class="section-title">実際の数字で試す、仕事の困りごと</h2>
-      <p>手元のExcelで試すなら、<a href="/industries/construction/"><u>週間工程表・作業員配置表</u></a>や<a href="/industries/sales/"><u>分納と返品の照合表</u></a>を使えます。<a href="/industries/"><u>5業種の無料テンプレートを見る →</u></a></p>
+      <p>作業ごとに、計算の考え方、記入例付きのExcel、ブラウザで試せるツールをまとめました。<a href="/industries/"><u>5業種の無料テンプレートを見る →</u></a></p>
       <div class="guide-tool-grid">
-        {fieldStories.map(s => <a href={'/stories/'+s.slug+'/'}><strong>{s.title}</strong><span>{s.description}</span></a>)}
+        {fieldStories.map(story => {
+          const sector = sectors.find(s => s.story === story.slug);
+          return <article class="guide-example">
+            <a href={'/stories/'+story.slug+'/'}><strong>{story.title}</strong><span>{story.description}</span></a>
+            {sector && <div>
+              <a href={'/industries/'+sector.slug+'/'}>{sector.heading}（Excel）</a>
+              <a href={'/tools/'+sector.tool}>{sector.sector}の計算・確認ツール →</a>
+            </div>}
+          </article>
+        })}
         <a href="/stories/"><strong>読みもの一覧へ →</strong><span>車両台帳の作り方や、CSVが取り込めないときの確認方法も紹介しています。</span></a>
       </div>
     </div>
@@ -153,6 +163,12 @@ const structuredData = {
 </BaseLayout>
 
 <style>
+  .guide-tool-grid .guide-example{display:flex;flex-direction:column;min-width:0;border:1px solid var(--border);border-radius:12px;background:white}
+  .guide-tool-grid .guide-example a{border:none}
+  .guide-example div{margin-top:auto;padding:0 16px 10px}
+  .guide-tool-grid .guide-example div a{padding:10px 0;border-top:1px solid #dce5df;border-radius:0;font-size:14px;color:#12584f;font-weight:600}
+  .guide-tool-grid .guide-example a:hover{text-decoration:underline;text-underline-offset:4px}
+
   #stock-check { scroll-margin-top: 100px; }
   .stock-example { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,4vw,52px); align-items:center; }
   .stock-example h2 { font-size:clamp(1.3rem,2vw,1.7rem); line-height:1.5; }

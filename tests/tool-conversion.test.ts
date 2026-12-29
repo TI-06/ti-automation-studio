@@ -29,3 +29,29 @@ describe('公開ツール相談導線設定', () => {
     expect(TOOL_CONVERSION_CONFIG['automation-diagnosis'].serviceHref).toBe('/services');
   });
 });
+
+import { contactContext, contactSource } from '../src/data/tool-conversion';
+import { sectors } from '../src/data/industries';
+import { tools } from '../src/lib/journey';
+
+describe('フォームの記入例と相談元', () => {
+  it.each([...sectors.map(s => s.slug), 'vba-repair', 'gas-repair'])('%s の相談をツールの利用として数えない', source => {
+    const context = contactContext(source);
+    expect(context?.isTool).toBe(false);
+    expect(context?.category).toBeTruthy();
+    expect(context?.example.length).toBeGreaterThan(20);
+    expect(contactSource(source)).toBe('ti-automation-studio:page:' + source);
+    expect(parseToolSource(source)).toBeNull();
+  });
+  it.each(tools)('%s の案内を引き継ぐ', source => {
+    const context = contactContext(source);
+    expect(context?.source).toBe(source);
+    expect(context?.isTool).toBe(true);
+    expect(context?.example.length).toBeGreaterThan(20);
+    expect(contactSource(source)).toBe('ti-automation-studio:tool:' + source);
+  });
+  it.each(['constructor', '__proto__', 'toString', 'sales?order=123', 'test@example.com', '', null])('任意入力を表示・記録しない (%s)', value => {
+    expect(contactContext(value)).toBeNull();
+    expect(contactSource(value)).toBe('ti-automation-studio');
+  });
+});
