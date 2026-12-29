@@ -1,3 +1,4 @@
+import { toolPresentation } from './tool-presentations';
 import { checks } from './file-checks';
 import { sectors } from './industries';
 import { publishedTools } from './tools';
@@ -22,7 +23,9 @@ const tasks: Record<string, [string, string, string]> = {
 function entry(slug: string, group: typeof groups[number], label: string, formats: string) {
   const [title, description, keywords] = tasks[slug];
   const sector = sectors.find(s => s.tool === slug);
-  return {slug, group, label, formats, title, description, keywords, sector, href: '/tools/' + slug};
+  const art = toolPresentation(slug);
+  if (!art) throw new Error('ツール画像がありません ' + slug);
+  return {slug, group, label, formats, title, description, keywords, sector, thumbnail: art.thumbnail, href: '/tools/' + slug};
 }
 export const directory = [
   ...publishedTools.map(t => entry(t.slug, groups[0], groups[0], t.formats.join(' / ') || '質問に回答')),

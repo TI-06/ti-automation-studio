@@ -18,7 +18,8 @@ const {
 
 <section class="tool-app-shell" aria-labelledby="tool-app-title">
   <header class="tool-app-bar">
-    <div class="tool-app-heading"><ToolMark kind={Astro.url.pathname.split("/").filter(Boolean).pop() ?? ""} />
+    <ToolMark kind={Astro.url.pathname.split("/").filter(Boolean).pop() ?? ""} />
+    <div class="tool-app-heading">
       <p class="tool-app-kicker">{eyebrow}</p>
       <h1 id="tool-app-title">{title}</h1>
       <p class="tool-app-subtitle">{subtitle}</p>

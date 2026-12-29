@@ -1,0 +1,189 @@
+---
+import { questions } from '../lib/estimate';
+interface Props { ranges: { band: string; label: string; price: string; tip: string }[] }
+const { ranges } = Astro.props;
+const results = [...ranges, {
+  band:'unknown', label:'範囲の確認から', price:'個別相談',
+  tip:'まだ決まっていない部分は、相談しながら整理できます。いちばん時間のかかる作業と、月に何回繰り返すかを教えてください。',
+}];
+---
+<section id="estimate" aria-labelledby="estimate-title" class="container estimate" hidden>
+  <div class="intro">
+    <p class="eyebrow">開発料金のかんたん診断</p>
+    <h2 class="section-title" id="estimate-title">この作業、いくらで頼める？</h2>
+    <p>各質問で一番近いものを選ぶと、料金の目安と見積もりに必要な情報が分かります。何度でも選び直せます。</p>
+  </div>
+  <div class="estimate-grid">
+    <form autocomplete="off">
+      {questions.map((q,i) => (
+        <fieldset>
+          <legend><span>0{i+1}</span>{q.title}</legend>
+          <div class="choices">
+            {q.choices.map((choice,j) => (
+              <label><input type="radio" name={'q'+i} value={j} />{choice}</label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+      <button type="button" class="jump" disabled>あと3問で表示</button>
+    </form>
+    <div class="estimate-side">
+      <div class="estimate-panel" tabindex="-1" role="region" aria-label="診断結果">
+        <div aria-live="polite" aria-atomic="true">
+          <div class="panel-head"><span>開発料金の目安</span><span id="estimate-progress"></span></div>
+          <div class="meter" aria-hidden="true">{questions.map(() => <i />)}</div>
+          <div class="pending">
+            <strong id="estimate-pending"></strong>
+            <p>未定の項目は「まだ決まっていない」を選んでください。</p>
+          </div>
+          {results.map(r => (
+            <div class="outcome" data-band={r.band} hidden>
+              <span>{r.label}</span><strong>{r.price}</strong>
+              <p><b>見積もりの前に</b>{r.tip}</p>
+            </div>
+          ))}
+        </div>
+        <div class="handoff" hidden>
+          <p>概算です。正式な金額は作業内容を確認してからお伝えします。</p>
+          <a class="to-contact" href="/contact?source=price-check#estimate-memo">回答を相談フォームに入れる <span aria-hidden="true">→</span></a>
+          <p>フォームで編集できます。このボタンでは送信されません。</p>
+          <details>
+            <summary>相談用メモの確認・コピー</summary>
+            <textarea aria-label="相談用メモ" rows="5" readonly></textarea>
+            <button class="copy" type="button">メモをコピー</button>
+          </details>
+          <p class="copy-status" role="status"></p>
+          <a class="no-storage" href="/contact" hidden>相談フォームを開く →</a>
+        </div>
+      </div>
+      <button type="button" class="restart" disabled>最初から選び直す</button>
+    </div>
+  </div>
+</section>
+<script>
+  import { complete, estimateBand, estimateMemo, estimateSource, passEstimate, questions } from '../lib/estimate';
+  const root = document.querySelector<HTMLElement>('#estimate')!;
+  const form = root.querySelector('form')!;
+  const panel = root.querySelector<HTMLElement>('.estimate-panel')!;
+  const jump = root.querySelector<HTMLButtonElement>('.jump')!;
+  const restart = root.querySelector<HTMLButtonElement>('.restart')!;
+  const handoff = root.querySelector<HTMLElement>('.handoff')!;
+  const memo = root.querySelector('textarea')!;
+  const details = root.querySelector('details')!;
+  const status = root.querySelector<HTMLElement>('.copy-status')!;
+  const contact = root.querySelector<HTMLAnchorElement>('.to-contact')!;
+  const fallback = root.querySelector<HTMLAnchorElement>('.no-storage')!;
+  const source = estimateSource(new URL(location.href).searchParams.get('source'));
+  const href = '/contact?source=' + source;
+  contact.href = href + '#estimate-memo';
+  fallback.href = href;
+  const read = () => questions.map((_,i) => {
+    const selected = form.querySelector<HTMLInputElement>('input[name=q'+i+']:checked');
+    return selected ? Number(selected.value) : -1;
+  });
+  function refresh() {
+    const answers = read();
+    const n = answers.filter(v => v >= 0).length;
+    const band = complete(answers) ? estimateBand(answers) : null;
+    root.querySelector('#estimate-progress')!.textContent = '回答 ' + n + ' / 3';
+    root.querySelectorAll('.meter i').forEach((el,i) => el.classList.toggle('checked',answers[i] >= 0));
+    root.querySelector<HTMLElement>('.pending')!.hidden = !!band;
+    root.querySelector('#estimate-pending')!.textContent = 'あと' + (3-n) + '問';
+    root.querySelectorAll<HTMLElement>('[data-band]').forEach(el => el.hidden = el.dataset.band !== band);
+    jump.textContent = band ? '料金の目安を見る ↓' : 'あと' + (3-n) + '問で表示';
+    jump.disabled = handoff.hidden = !band;
+    restart.disabled = n === 0;
+    memo.value = complete(answers) ? estimateMemo(answers) : '';
+    status.textContent = '';
+    fallback.hidden = true;
+    contact.hidden = false;
+    if (!band) details.open = false;
+  }
+  form.addEventListener('submit', e => e.preventDefault());
+  form.addEventListener('change', refresh);
+  jump.addEventListener('click', () => panel.focus());
+  restart.addEventListener('click', () => {
+    form.reset();
+    refresh();
+    root.scrollIntoView({block:'start'});
+    form.querySelector('input')!.focus({preventScroll:true});
+  });
+  root.querySelector('.copy')!.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(memo.value);
+      status.textContent = 'メモをコピーしました。';
+    } catch {
+      memo.select();
+      status.textContent = '選択した文章をコピーしてください。';
+    }
+  });
+  contact.addEventListener('click', e => {
+    const answers = read();
+    if (!complete(answers)) { e.preventDefault(); return; }
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !passEstimate(source,answers)) {
+      e.preventDefault();
+      details.open = true;
+      status.textContent = '自動で引き継げないため、メモをコピーしてフォームに貼り付けてください。';
+      fallback.hidden = false;
+      contact.hidden = true;
+      memo.select();
+    }
+  });
+  root.hidden = false;
+  document.querySelector<HTMLElement>('[data-estimate-jump]')!.hidden = false;
+  refresh();
+  window.addEventListener('pageshow', refresh);
+  if (location.hash === '#estimate') root.scrollIntoView({block:'start'});
+</script>
+<style>
+  .estimate[hidden],.estimate [hidden]{display:none!important}
+  .estimate{padding-block:clamp(38px,5vw,78px);scroll-margin-top:60px;color:#123737;overflow-wrap:anywhere}
+  .intro{margin-bottom:30px}
+  .intro h2{font-size:clamp(23px,3vw,38px);margin:8px 0 12px;line-height:1.4;letter-spacing:-.03em}
+  .intro p:last-child{margin:0;color:#405d5b;font-size:15px;line-height:1.8}
+  .estimate-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(324px,1fr);gap:clamp(22px,3.7vw,62px);align-items:start}
+  fieldset{border:0;min-inline-size:0;margin:0;padding:0}
+  fieldset+fieldset{margin-top:26px}
+  legend{font-weight:700;line-height:1.5;font-size:clamp(16px,1.5vw,19px);padding:0;margin-bottom:12px}
+  legend span{color:#237667;font-size:.85em;letter-spacing:.05em;margin-right:12px;font-variant-numeric:tabular-nums}
+  .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  label{display:flex;align-items:center;gap:10px;cursor:pointer;background:white;border:1px solid #cadad3;padding:12px 14px;border-radius:10px;min-height:58px;line-height:1.55;font-size:15px}
+  label:hover{border-color:#398376}
+  label:has(input:checked){border-color:#176455;box-shadow:inset 0 0 0 1px #176455;background:#e4f3e9;color:#10493f;font-weight:650}
+  label:has(input:focus-visible),:is(button,a,summary):focus-visible{outline:3px solid #bb8928;outline-offset:2px}
+  input{flex:none;accent-color:#126153;width:18px;height:18px;margin:0}
+  .estimate-side{position:sticky;top:86px;min-width:0}
+  .estimate-panel{background:linear-gradient(137deg,#123b3b,#0d5046);color:#fbfff9;border-radius:20px;padding:clamp(20px,2.4vw,35px);scroll-margin-top:90px}
+  .panel-head{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}
+  .meter{display:flex;gap:6px;margin:12px 0 24px}
+  .meter i{height:4px;border-radius:3px;flex:1;background:#ffffff38}
+  .meter .checked{background:#f2d293}
+  .pending strong,.outcome strong{display:block;color:#ffdfa5;font-size:clamp(25px,2.5vw,36px);letter-spacing:-.025em;line-height:1.5}
+  .estimate-panel p{margin:12px 0 0;line-height:1.8;font-size:15px;color:#f4faf6}
+  .outcome p{border-top:1px solid #ffffff32;padding-top:16px}
+  .outcome b{display:block;color:#ffdfa5;margin-bottom:4px}
+  .estimate-panel .handoff p{font-size:13px;color:#e0ede9;line-height:1.7}
+  .handoff p:empty{display:none}
+  .to-contact,.jump,.copy{display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:700;line-height:1.5;border:0;cursor:pointer;border-radius:10px;color:#123634;background:#f3d699;padding:14px 12px;margin-top:20px;font-size:15px;text-align:center}
+  .to-contact:hover,.copy:hover{background:#fff2cb}
+  .copy{width:100%;margin-top:8px}
+  summary,.no-storage{cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding-block:12px;font-size:14px}
+  .no-storage{display:block}
+  textarea{display:block;width:100%;font:inherit;font-size:16px;line-height:1.5;border-radius:8px;color:#183f39;background:white;resize:vertical;padding:10px}
+  .restart{display:block;margin:6px auto 0;padding:12px;font:inherit;font-size:14px;background:none;border:0;color:#285554;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  .restart:disabled{visibility:hidden}
+  .jump{display:none}
+  @media(max-height:725px){.estimate-side{position:static}}
+  @media(max-width:920px){
+    .estimate-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+    .estimate-side{position:static}
+    .jump{display:flex;width:100%;color:white;background:#11594f}
+    .jump:disabled{background:#e1eae5;color:#425b54;cursor:default}
+  }
+  @media(max-width:580px){
+    .choices{grid-template-columns:1fr;gap:6px}
+    label{min-height:46px;padding:10px 12px;font-size:14px}
+    .intro{margin-bottom:22px}
+    .to-contact{font-size:14px}
+  }
+</style>

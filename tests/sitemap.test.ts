@@ -84,7 +84,8 @@ describe('Google Search Console向けサイトマップ', () => {
     expect(xml).toContain(`<loc>${SITE}/stories/vehicle-register-first/</loc>\n    <lastmod>2026-12-27</lastmod>`);
     for (const path of ['/', '/solutions/', '/tools', '/tools/excel-health','/tools/csv-check','/tools/excel-links',
       '/tools/delivery-audit','/tools/crew-plan','/tools/order-converter','/tools/bakery-plan','/tools/stay-cleaning',
-      '/services/vba-repair','/services/gas-repair','/works/workflow-report-system']) {
+      '/services/vba-repair','/services/gas-repair','/works/workflow-report-system',
+      '/tools/excel-diff','/tools/data-cleaner','/tools/dashboard-builder','/tools/automation-diagnosis','/price']) {
       expect(xml).toContain(`<loc>${SITE}${path}</loc>\n    <lastmod>2026-12-30</lastmod>`);
     }
     for (const path of ['/stories/', '/industries/']) {
@@ -93,10 +94,10 @@ describe('Google Search Console向けサイトマップ', () => {
     for (const path of ['/works/construction-site-operations']) {
       expect(xml).toContain(`<loc>${SITE}${path}</loc>\n    <lastmod>2026-12-26</lastmod>`);
     }
-    for (const path of ['/about', '/works/learner-progress-management', '/tools/excel-diff']) {
+    for (const path of ['/about', '/works/learner-progress-management']) {
       expect(xml).toContain(`<loc>${SITE}${path}</loc>\n    <lastmod>2026-12-25</lastmod>`);
     }
-    expect(xml).toContain(`<loc>${SITE}/price</loc>\n  </url>`);
+    expect(xml).toContain(`<loc>${SITE}/services</loc>\n    <lastmod>2026-12-25</lastmod>`);
   });
 
   it('Googleが利用しないpriority/changefreqを出力しない', async () => {

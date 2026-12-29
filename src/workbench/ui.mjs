@@ -5,6 +5,7 @@ import { fields } from "./engine.mjs";
 const root = document.querySelector("[data-studio]"),
   i = Number(root.dataset.studio),
   job = jobs[i];
+const related = root.querySelector("[data-related]");
 const desk = root.querySelector("#desk"),
   feedback = root.querySelector("#feedback");
 const esc = (v) =>
@@ -361,6 +362,7 @@ function render() {
       : '<p class="guide">各欄へファイルをドロップできます。「見本を保存」で入力例をダウンロードできます。</p>') +
     '<div id="results" tabindex="-1"></div>';
   if (result) show();
+  related.hidden = !result;
 }
 function show() {
   const { summary, choices, rows } = result;
@@ -461,6 +463,7 @@ async function loadFile(j, file, cfg = config()) {
 }
 async function run() {
   result = null;
+  related.hidden = true;
   desk.querySelector("#results")?.replaceChildren();
   page = 0;
   filter = query = "";
@@ -635,6 +638,7 @@ async function change(e) {
     return;
   }
   result = null;
+  related.hidden = true;
   desk.querySelector("#results")?.replaceChildren();
   if (d.file !== undefined && el.files[0]) return loadFile(j, el.files[0]);
   if (d.settings !== undefined && el.files[0]) {

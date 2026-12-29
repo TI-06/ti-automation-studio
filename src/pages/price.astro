@@ -1,11 +1,16 @@
 ---
+import Estimate from '../components/Estimate.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const priceRanges = [
-  { label: '小規模な修正', price: '1〜5万円程度', copy: 'VBA・GASのエラー修正、既存処理の小さな仕様変更、単機能の改修など。' },
-  { label: '単機能の自動化', price: '3〜10万円程度', copy: '転記、集計、PDF出力、CSV変換、通知など、ひとつの業務をまとめて自動化するケース。' },
-  { label: '業務ツール開発', price: '10〜30万円程度', copy: '入力画面、一覧、検索、権限、帳票、複数処理を組み合わせた社内向けツール。' },
-  { label: 'Webシステム・複数連携', price: '個別見積', copy: '複数ユーザー、外部API、データベース、認証などを含む構成。' },
+  { band: 'repair', tip: 'エラーが出る操作、最後に動いた時期、変えたくない計算結果を教えてください。',
+    label: '小規模な修正', price: '1〜5万円程度', copy: 'VBA・GASのエラー修正、既存処理の小さな仕様変更、単機能の改修など。' },
+  { band: 'single', tip: '何を使って、どんな結果が欲しいかを教えてください。月に何度、どんな例外が出るかも分かると費用を絞れます。',
+    label: '単機能の自動化', price: '3〜10万円程度', copy: '転記、集計、PDF出力、CSV変換、通知など、ひとつの業務をまとめて自動化するケース。' },
+  { band: 'workflow', tip: '入力する項目と最後に必要な帳票を教えてください。先に作る機能を絞ることもできます。',
+    label: '業務ツール開発', price: '10〜30万円程度', copy: '入力画面、一覧、検索、帳票など、複数の処理を組み合わせた社内向けツール。' },
+  { band: 'custom', tip: '同時利用や権限設定、連携先によって設計が変わります。誰が何を編集するか、どのサービスを使うかを教えてください。',
+    label: 'Webシステム・複数連携', price: '個別見積', copy: '同時入力、権限の設定、外部API、データベース連携などを含む構成。' },
 ];
 
 const estimateExamples = [
@@ -34,7 +39,7 @@ const structuredData = {
 ---
 <BaseLayout
   title="業務自動化・システム開発の料金・費用目安"
-  description="Excel・VBA・GAS・Python・Web・APIを使った業務自動化やシステム開発の料金目安。小規模修正から業務ツール、Webシステムまで、見積金額が変わるポイントも説明します。"
+  description="Excel・VBA・GAS・Python・Web・APIを使った業務自動化やシステム開発の料金目安。3問で開発料金を試算し、見積もりの相談文を作れます。小規模修正から業務ツール、Webシステムまで、金額が変わる理由も説明します。"
   structuredData={structuredData}
 >
   <section class="service-hero price-firstview">
@@ -44,9 +49,12 @@ const structuredData = {
         <div>
           <p class="eyebrow">料金について</p>
           <h1 class="section-title">料金・費用の目安</h1>
-          <p class="price-firstview-lead">ExcelやGASの小さな修正から、社内向けの業務ツールまで。まずは開発規模ごとの金額をご確認ください。</p>
+          <p class="price-firstview-lead">ExcelやGASの小さな修正から、社内向けの業務ツールまで。規模別の費用と見積もりの例を紹介します。</p>
         </div>
-        <a class="btn btn-primary" href="/contact">この内容で相談する <span aria-hidden="true">→</span></a>
+        <div class="price-actions">
+          <a class="btn btn-primary" href="#estimate" data-estimate-jump hidden>3問で料金を調べる <span aria-hidden="true">↓</span></a>
+          <a class="direct" href="/contact">そのまま相談する →</a>
+        </div>
       </div>
       <div class="price-grid price-firstview-grid" aria-label="開発規模別の費用目安">
         {priceRanges.map((item) => (
@@ -60,6 +68,8 @@ const structuredData = {
       <p class="price-firstview-note">表示金額は概算です。実際の費用は、既存ファイルや作業手順、必要な機能を確認してお見積もりします。仕様が決まっていなくてもご相談いただけます。</p>
     </div>
   </section>
+
+  <Estimate ranges={priceRanges} />
 
   <section class="section">
     <div class="container service-section-grid">
@@ -149,7 +159,10 @@ const structuredData = {
   .price-firstview { padding: clamp(28px, 4vw, 54px) 0 clamp(30px, 4vw, 52px); background: #f7f5f0; border-bottom: 1px solid #d8e1d8; }
   .price-firstview-heading { display:flex;align-items:end;justify-content:space-between;gap:28px; }
   .price-firstview-heading h1 { margin: 6px 0 12px; }
-  .price-firstview-heading .btn { flex: 0 0 auto; }
+  .price-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px;flex:0 0 218px}
+  .price-actions [hidden]{display:none!important}
+  .price-actions .direct{color:#fff;text-decoration:underline;text-underline-offset:4px;font-size:14px;padding:10px 4px}
+  @media(max-width:900px){.price-actions{flex:auto;justify-content:flex-start}}
   .price-firstview-lead { margin:0;max-width:760px;color:#42594e;line-height:1.75; }
   .price-firstview-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px; }
   .price-firstview-grid .price-card { background:#fff; padding:20px 18px; border-color:#d5dfd5; }

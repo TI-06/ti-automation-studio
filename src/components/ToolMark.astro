@@ -1,19 +1,17 @@
 ---
-interface Props { kind:string }
-const {kind}=Astro.props;
-const marks: Record<string,string> = {
- 'crew-plan':'M5 26h22v17H5z M30 26h22v17H30z M55 26h22v17H55z M5 48h22v17H5z M30 48h22v17H30z M55 48h22v17H55z M17 7v12M42 7v12M67 7v12',
- 'delivery-audit':'M14 12h38l16 16v42H14z M52 12v16h16M26 39h30M26 50h11m-11 9h11m6-5 6 6 12-14',
- 'order-converter':'M8 13h28v43H8z M46 26h28v43H46z M16 23h12m-12 9h12m26 15h12m-12 9h12M43 12h19l-5-5m5 5-5 5M39 69H20l5-5m-5 5 5 5',
- 'bakery-plan':'M41 71V12 M41 28Q24 28 24 10Q41 10 41 28M41 43Q17 43 17 24Q41 24 41 43M41 58Q17 58 17 39Q41 39 41 58M41 28Q58 28 58 10Q41 10 41 28M41 43Q65 43 65 24Q41 24 41 43M41 58Q65 58 65 39Q41 39 41 58',
- 'stay-cleaning':'M11 14h60v54H11zM11 29h60M24 7v13M58 7v13M27 49l10 10 18-20',
- 'excel-diff':'M7 14h30v54H7z M45 14h30v54H45z M13 25h18m-18 10h18m-18 10h18m20-20h18m-18 20h18M51 35h12',
- 'dashboard-builder':'M9 10v58h64M19 60V42h9v18M38 60V32h9v28M57 60V21h9v39M19 32l23-16 13 1 14-9',
- 'data-cleaner':'M10 14h61M10 29h61M10 44h30M10 59h30M48 53l9 9 16-22',
- 'automation-diagnosis':'M8 66h66M16 60V37h11v23M36 60V23h11v37M56 60V12h11v48',
- 'excel-links':'M29 49l22-20M23 40l-6 6a14 14 0 0 0 20 20l10-10a14 14 0 0 0 0-20M57 38l6-6a14 14 0 0 0-20-20L33 22a14 14 0 0 0 0 20',
-};
+import { toolPresentation } from '../data/tool-presentations';
+interface Props { kind: string }
+const { kind } = Astro.props;
+const art = toolPresentation(kind);
+if (!art) throw new Error('ツール画像を確認してください ' + kind);
 ---
-<svg class="tool-mark" aria-hidden="true" viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-  <path d={marks[kind] ?? 'M54 54l20 20M58 34a24 24 0 1 1-48 0 24 24 0 1 1 48 0M21 34h26M34 21v26'} />
-</svg>
+<img
+  class="tool-cover"
+  src={art.thumbnail}
+  srcset={art.thumbnail + ' 600w, ' + art.cover + ' 1200w'}
+  sizes="(max-width: 520px) 94vw, (max-width: 740px) 420px, (max-width: 1400px) 37vw, 515px"
+  alt={art.imageAlt}
+  width="600"
+  height="315"
+  decoding="async"
+/>

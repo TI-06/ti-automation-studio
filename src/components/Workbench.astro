@@ -1,4 +1,5 @@
 ---
+import ToolNext from './tools/ToolNext.astro';
 import SampleGuide from './SampleGuide.astro';
 import { stories } from '../data/stories';
 import ToolMark from './ToolMark.astro';
@@ -27,6 +28,7 @@ const exampleStory=stories.find(s=>s.relatedToolSlug===item.slug);
     <noscript>JavaScriptを有効にしてください。</noscript>
     <div id="feedback" role="status" tabindex="-1"></div>
     <div id="desk"></div>
+    <div data-related hidden><ToolNext source={item.slug} /></div>
   </div>
   <SampleGuide slug={item.slug} />
   <aside><h2>使う前に</h2><p>{item.hint}</p>

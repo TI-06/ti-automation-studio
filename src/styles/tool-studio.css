@@ -265,6 +265,7 @@
     min-height: 32px;
     padding: 4px;
   }
+  .studio [data-related],
   .studio #desk {
     padding: 0 clamp(14px, 4vw, 52px) 36px;
   }
@@ -517,25 +518,45 @@
   }
 }
 @media screen {
-  body .tool-mark {
-    color: #e9d5a7;
-    width: 58px;
-    flex: none;
+  /* Keep the whole key visual visible while keeping the upload controls close. */
+  body .tool-page .tool-app-shell .tool-app-bar,
+  body .studio .mast,
+  body .check[data-check] .mast {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 40%;
+    grid-template-rows:auto auto;
+    gap:16px clamp(24px,3.4vw,52px);
+    padding:clamp(22px,2.7vw,38px);
+    align-items:end;
   }
-  body .tool-page .tool-app-shell .tool-app-heading {
-    display: grid;
-    grid-template-columns: 64px 1fr;
-    gap: 0 20px;
-    align-items: center;
+  body .check[data-check] .mast {grid-template-rows:auto;align-items:center}
+  body .tool-cover {
+    width:100%;
+    height:auto;
+    grid-column:2;
+    grid-row:1/-1;
+    align-self:center;
+    border-radius:12px;
+    box-shadow:0 10px 25px #021c2745;
   }
-  body .tool-app-heading .tool-mark {
-    grid-area: 1/1/4/2;
+  body .studio .mast button,body .tool-page .tool-app-shell .tool-app-badges {
+    align-self:start;
+    justify-self:start;
+    justify-content:flex-start;
+    max-width:100%;
   }
-  body .tool-app-heading > *:not(.tool-mark) {
-    grid-column: 2;
-  }
-  body :is(.studio, .check[data-check]) .mast > div {
-    flex: 1 1 410px;
+  body .tool-page .tool-app-shell .tool-app-heading h1,
+  body :is(.studio, .check[data-check]) .mast h1 {font-size:clamp(24px,2.65vw,38px)}
+  @media(max-width:740px){
+    body .tool-page .tool-app-shell .tool-app-bar,
+    body .studio .mast,
+    body .check[data-check] .mast {
+      display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:18px;
+    }
+    body .tool-cover {width:min(420px,100%);border-radius:10px}
+    body .tool-page .tool-app-shell .tool-app-subtitle,
+    body :is(.studio, .check[data-check]) .mast p {font-size:14px;line-height:1.65}
+    body .studio .mast button{width:100%}
   }
   body .studio[data-studio="1"] .mast {
     background-color: #172948;
@@ -646,18 +667,7 @@
   body .trades a:nth-child(5) {
     border-top-color: #47476a;
   }
-  @media (max-width: 1150px) {
-    body .tool-page .tool-app-shell .tool-app-heading {
-      display: block;
-    }
-    body .tool-app-heading .tool-mark {
-      display: none;
-    }
-  }
   @media (max-width: 850px) {
-    body .tool-mark {
-      display: none;
-    }
     body .studio .sources article p {
       min-height: 0;
     }

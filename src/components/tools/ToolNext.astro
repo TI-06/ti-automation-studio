@@ -1,0 +1,50 @@
+---
+import { toolPresentation } from '../../data/tool-presentations';
+import { works } from '../../data/works';
+
+interface Props { source: string }
+const { source } = Astro.props;
+const details = toolPresentation(source);
+const work = works.find(w => w.slug === details?.work);
+if (!details || !work) throw new Error('関連事例を確認してください ' + source);
+---
+<div class="tool-next" data-next-tool={source} data-print-ignore>
+  <a class="case-link" href={'/works/' + work.slug} target="_blank" rel="noopener">
+    <img src={work.visual} alt="" width="176" height="108" loading="lazy" decoding="async" />
+    <span class="case-text">
+      <span class="caption">関連する開発事例</span>
+      <strong>{work.title}&nbsp;<span aria-hidden="true">↗</span></strong>
+      <span class="context">{details.connection}</span>
+    </span>
+  </a>
+  <a class="estimate-link" href={'/price?source=' + source + '#estimate'} target="_blank" rel="noopener">3問で開発料金を調べる <span aria-hidden="true">↗</span></a>
+  <span class="tab-note">どちらも別のタブで開きます</span>
+</div>
+<style>
+  .tool-next{color:#103b37;grid-column:1/-1;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding-top:18px;margin-top:20px;border-top:1px solid #c7dcd5;text-align:left;min-width:0;overflow-wrap:anywhere}
+  .tool-next .case-link{display:grid;grid-template-columns:clamp(112px,13vw,176px) minmax(0,1fr);align-items:center;gap:16px;color:inherit;grid-row:span 2;text-decoration:none;min-width:0}
+  .case-link img{width:100%;height:auto;aspect-ratio:1.63;object-fit:cover;border-radius:10px}
+  .case-text{display:grid;gap:5px;line-height:1.55}
+  .case-text .caption{color:#336960;font-size:12px;font-weight:700;letter-spacing:.06em}
+  .case-text strong{color:#0c5749;font-weight:700;font-size:clamp(16px,1.6vw,19px);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+  .case-text .context{font-size:14px;font-weight:400;line-height:1.7;color:#345452}
+  .tool-next .estimate-link{align-self:end;font-weight:700;font-size:14px;text-align:center;line-height:1.5;color:#0b5546;padding:12px 15px;border:1px solid #94bcb1;border-radius:10px;background:#f6fbf7;text-decoration:none}
+  .case-link:hover strong{color:#087665}
+  .tool-next .estimate-link:hover{background:#e4f4e9}
+  .tab-note{font-size:12px;align-self:start;text-align:center;color:#526965;font-weight:400}
+  .tool-next a:focus-visible{outline:3px solid #a47116;outline-offset:3px}
+  @media(max-width:960px){
+    .tool-next{grid-template-columns:minmax(0,1fr)}
+    .tool-next .case-link{grid-row:auto;margin-bottom:10px}
+  }
+  @media(max-width:600px){
+    .tool-next .case-link{grid-template-columns:78px minmax(0,1fr);gap:8px 12px}
+    .case-text{display:contents}
+    .case-link img{grid-row:span 2;aspect-ratio:1.15}
+    .case-text .caption{align-self:end}
+    .case-text strong{align-self:start}
+    .case-text .context{grid-column:1/-1}
+  }
+  @media(max-width:380px){.case-text strong{font-size:15px;text-wrap:balance}}
+  @media print{.tool-next{display:none!important}}
+</style>
