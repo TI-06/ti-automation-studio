@@ -48,7 +48,7 @@ export const significantUpdates: Record<string,string> = {
   '/solutions/gas-mail-automation/': '2026-12-25',
   '/solutions/gas-performance/': '2026-12-25',
   '/solutions/gas-web-app-development/': '2026-12-25',
-  '/solutions/python-excel-automation/': '2026-12-25',
+  '/solutions/python-excel-automation/': '2026-12-30',
   '/solutions/csv-bulk-processing/': '2026-12-25',
   '/solutions/excel-large-data-processing/': '2026-12-25',
   '/solutions/api-integration-cost/': '2026-12-25',

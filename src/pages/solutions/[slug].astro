@@ -1,4 +1,5 @@
 ---
+import PythonSalesExample from '../../components/PythonSalesExample.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { solutions, getSolutionBySlug } from '../../data/solutions';
 import { solutionDeepDives } from '../../data/solution-deep-dives';
@@ -42,7 +43,7 @@ const storyForGuide: Record<string, string> = {
   "gas-mail-automation": "login-is-not-access-control",
   "gas-performance": "gas-slow-first-check",
   "gas-web-app-development": "login-is-not-access-control",
-  "python-excel-automation": "excel-or-web-choice",
+  "python-excel-automation": "excel-csv-cleanup",
   "csv-bulk-processing": "csv-import-stops",
   "excel-large-data-processing": "excel-csv-cleanup",
   "api-integration-cost": "development-quote-scope",
@@ -167,6 +168,7 @@ const structuredData = [
                   </div>
                 </div>
               )}
+              {solution.slug === 'python-excel-automation' && index === 0 && <PythonSalesExample />}
               <div class="solution-checkpoint"><strong>確認しておきたいこと</strong><p>{section.checkpoint}</p></div>
             </div>
           </section>
