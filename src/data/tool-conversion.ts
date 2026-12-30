@@ -2,6 +2,7 @@ import { checks } from './file-checks';
 export type ToolSource =
   | keyof typeof checks
   | 'crew-plan'
+  | 'freight-audit'
   | 'delivery-audit'
   | 'order-converter'
   | 'bakery-plan'
@@ -35,6 +36,11 @@ export const TOOL_CONVERSION_CONFIG: Record<ToolSource, ToolConversionConfig> = 
     source:'crew-plan',contextLabel:'現場の応援人数についてのご相談',category:'Excel・スプレッドシート自動化',
     resultTitle:'現場の応援人数を自社の帳票に合わせる',resultDescription:'現在の入力表や提出先の指定書式に合わせた変更をご相談いただけます。',
     serviceHref:'/services/excel-automation/',serviceLabel:'対応サービスを見る',contactLabel:'帳票について相談する',
+  },
+  'freight-audit': {
+    source:'freight-audit',contextLabel:'運賃請求の照合についてのご相談',category:'Excel・スプレッドシート自動化',
+    resultTitle:'毎月の運賃チェックを自動化する',resultDescription:'運送会社ごとに異なる明細の取り込みや、契約運賃表からの予定額計算をご相談いただけます。送り状番号や明細の添付は不要です。',
+    serviceHref:'/services/excel-automation/',serviceLabel:'対応サービスを見る',contactLabel:'運賃照合について相談する',
   },
   'delivery-audit': {
     source:'delivery-audit',contextLabel:'分納と請求の照合についてのご相談',category:'Excel・スプレッドシート自動化',
@@ -154,6 +160,7 @@ const toolExamples: Record<ToolSource,string> = {
   'schedule-demo': '予定変更を電話で伝えています。各現場の担当者がスマホから最新の予定を確認できるようにしたいです。',
   'monthly-stock': '月末の棚卸しで倉庫別の在庫を照合しています。前月から消えた商品も確認したいです。',
   'crew-plan': '複数現場の配置を電話で調整しています。午前と午後に分けて応援が必要な人数を共有したいです。',
+  'freight-audit': '毎月、運送会社の請求明細を出荷台帳と照合しています。契約運賃と違う行だけをExcelにまとめたいです。',
   'delivery-audit': '受注、出荷、請求がそれぞれ別のCSVです。毎月の締め日に返品や赤伝も含めて照合したいです。',
   'order-converter': '取引先ごとに品番と注文書の書式が違います。自社の注文表から指定のCSVを作りたいです。',
   'bakery-plan': '仕込み時刻までに使える在庫が分かりません。入荷予定と製造予定から発注数を計算したいです。',

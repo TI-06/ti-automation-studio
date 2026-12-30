@@ -22,7 +22,7 @@ const expectedPaths = [
   '/stories/',
   '/industries/', ...['construction','sales','logistics','bakery','hospitality'].map(slug => '/industries/'+slug+'/'),
   '/tools',
-  '/tools/crew-plan', '/tools/delivery-audit', '/tools/order-converter', '/tools/bakery-plan', '/tools/stay-cleaning',
+  '/tools/freight-audit', '/tools/crew-plan', '/tools/delivery-audit', '/tools/order-converter', '/tools/bakery-plan', '/tools/stay-cleaning',
   '/tools/excel-health', '/tools/csv-check', '/tools/excel-links',
   '/about',
   '/services/gas-repair',
@@ -82,7 +82,10 @@ describe('Google Search Console向けサイトマップ', () => {
     const { xml } = await getSitemap();
     expect(xml).toContain(`<loc>${SITE}/solutions/excel-multiple-files-aggregation/</loc>\n    <lastmod>2026-12-25</lastmod>`);
     expect(xml).toContain(`<loc>${SITE}/stories/vehicle-register-first/</loc>\n    <lastmod>2026-12-27</lastmod>`);
-    for (const path of ['/', '/solutions/', '/tools', '/tools/excel-health','/tools/csv-check','/tools/excel-links',
+    for (const path of ['/', '/tools', '/tools/freight-audit']) {
+      expect(xml).toContain(`<loc>${SITE}${path}</loc>\n    <lastmod>2026-12-31</lastmod>`);
+    }
+    for (const path of ['/solutions/', '/tools/excel-health','/tools/csv-check','/tools/excel-links',
       '/tools/delivery-audit','/tools/crew-plan','/tools/order-converter','/tools/bakery-plan','/tools/stay-cleaning',
       '/services/vba-repair','/services/gas-repair','/works/workflow-report-system',
       '/tools/excel-diff','/tools/data-cleaner','/tools/dashboard-builder','/tools/automation-diagnosis','/price']) {

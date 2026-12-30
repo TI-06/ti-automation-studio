@@ -34,6 +34,7 @@ const collectPaths = () => {
   const paths = new Set<string>([
     ...coreCanonicalPaths,
     ...industryPaths,
+    '/tools/freight-audit',
     ...jobs.map(j => '/tools/' + j.slug),
     ...Object.keys(checks).map(slug => '/tools/'+slug),
     ...standaloneServicePaths,

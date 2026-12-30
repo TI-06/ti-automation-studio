@@ -12,6 +12,7 @@ const extraTools = [
 ];
 const pages = [
   ...extraTools,
+  ['freight','/tools/freight-audit','#sample'],
   ['home-tools', '/', null],
   ['tools', '/tools', null],
   ['excel', '/tools/excel-diff', '[data-sample]'],
@@ -69,7 +70,7 @@ try{
         issues.push(name+'@'+width+': viewport overflow '+values.width+'/'+values.docWidth);
       if(values.brokenImages.length)issues.push(name+'@'+width+': broken images '+JSON.stringify(values.brokenImages));
       if(values.h1.length!==1)issues.push(name+'@'+width+': expected 1 h1');
-      if(name==='tools'&&(values.cards!==4||values.goals!==12))
+      if(name==='tools'&&(values.cards!==4||values.goals!==13))
         issues.push('tools@'+width+': card links mismatch '+values.cards+'/'+values.goals);
       if(name==='tools'){
         const checks = extraTools.filter(([, , selector])=>selector==='#sample');
@@ -78,7 +79,7 @@ try{
         for(const url of ['/works/construction-site-operations#weekly-demo','/solutions/#monthly-stock',
             '/tools/excel-diff#sample','/tools/data-cleaner#sample','/tools/dashboard-builder#sample','/tools/automation-diagnosis#sample',
             ...checks.map(([,url])=>url+'#sample'),
-            ...['crew-plan','delivery-audit','order-converter','bakery-plan','stay-cleaning'].map(slug=>'/tools/'+slug+'#sample')]){
+            ...['freight-audit','crew-plan','delivery-audit','order-converter','bakery-plan','stay-cleaning'].map(slug=>'/tools/'+slug+'#sample')]){
           if(!values.demos.includes(url)) issues.push('tools@'+width+': missing demo '+url);
         }
       }
