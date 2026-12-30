@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolMark from '../../components/ToolMark.astro';
+import ToolResultCTA from '../../components/tools/ToolResultCTA.astro';
+import '../../styles/tool-studio.css';
+
+const slug = 'freight-audit';
+const url = new URL('/tools/'+slug,Astro.site).href;
+const title = '運賃請求の照合｜送り状番号で出荷CSVと請求明細を比較';
+---
+<BaseLayout title={title+'・無料'} canonical={url}
+ description="出荷台帳の予定運賃と運送会社の請求明細を送り状番号で突き合わせ、差額・片側だけの番号・重複を抽出。要確認分をExcelやCSVで保存できます。登録不要、端末内で処理します。"
+ structuredData={{'@context':'https://schema.org','@type':'WebApplication',name:title,url,applicationCategory:'BusinessApplication',operatingSystem:'Web',offers:{'@type':'Offer',price:'0',priceCurrency:'JPY'}}}>
+<section class="studio">
+  <a class="back" href="/tools">← ツール一覧</a>
+  <div class="folio">
+    <header class="mast">
+      <ToolMark kind={slug}/>
+      <div><small>TI　 /　 物流・EC</small>
+        <h1>運賃請求のCSV照合</h1>
+        <p>送り状番号で出荷台帳と請求明細を突き合わせ、支払前に確認したい差額や重複を抽出します。</p>
+      </div>
+      <button id="sample">サンプルで試す　↗</button>
+    </header>
+    <div class="subline"><span>無料・登録不要　／　ファイルは端末内で処理</span><button id="clear">最初から</button></div>
+    <noscript>JavaScriptを有効にしてください。</noscript>
+    <div id="desk">
+      <h2>1　照合するCSVを選ぶ</h2>
+      <p id="tip">1社・1契約分のCSVを用意します。見出しは1行目、各5MB・明細1万行・256列・200万セルまで。氏名や住所は不要です。</p>
+      <div class="pair">
+        {['出荷台帳','請求明細'].map((name,i)=>(
+          <fieldset>
+            <legend>{name}</legend>
+            <label>文字コード<select class="encoding"><option value="utf-8">UTF-8（BOM対応）</option><option value="shift_jis">Shift_JIS（CP932）</option></select></label>
+            <label>{name}のCSV<input type="file" accept=".csv" /></label>
+            <p class="state" role="status"></p>
+            <div class="columns" hidden>
+              {['送り状番号',i?'請求運賃':'予定運賃','保留印（任意）'].map(label=><label>{label}<select/></label>)}
+              <p class="preview"></p>
+            </div>
+          </fieldset>
+        ))}
+      </div>
+      <p class="note">保留印には、返品・訂正・追加料金などの行だけに印が入る列を指定します。0を含め空欄以外はすべて保留です。印がない特殊な明細は先に分けてください。</p>
+      <h2>2　比較条件を確認する</h2>
+      <label class="confirm"><input id="agree" type="checkbox"/>運送会社・契約・締め期間・税区分・対象費目が同じで、どちらも円建てです。</label>
+      <div id="message" role="alert" tabindex="-1"></div>
+      <button class="primary" id="run">運賃を照合する</button>
+      <section id="report" hidden>
+        <h2 tabindex="-1">照合結果</h2>
+        <p id="overview"></p>
+        <div class="metrics"></div>
+        <p id="breakdown"></p>
+        <p class="note">差額は請求額 − 予定額です。両方が1行ずつで比較できる番号だけを集計し、過払いの確定には使いません。</p>
+        <div class="row">
+          <label>表示・保存の範囲<select id="scope"><option value="issues">要確認のみ</option><option value="all">全件</option></select></label>
+          <button class="primary" id="excel">Excelで保存</button><button id="csv">CSVで保存</button>
+        </div>
+        <p class="note">先頭ゼロを残すにはExcel形式を選びます。CSVはUTF-8（BOM付き）で、式と誤認される文字列には ' を付けます。複数行の番号は明細ごとに出力します。</p>
+        <p id="save-state" role="status"></p>
+        <div id="details" tabindex="-1"></div>
+        <div class="row"><button id="prev">前へ</button><span id="page"></span><button id="next">次へ</button></div>
+        <ToolResultCTA source={slug}/>
+      </section>
+    </div>
+  </div>
+  <aside>
+    <h2>運賃明細の見方と直し方</h2>
+    <p>サンプルの0001は出荷2行目の800円に対し、請求3行目が920円。差額は＋120円です。0005は請求が2行のため合計せず、追加料金か重複かを確認します。行番号は見出しを1とし、引用符内の改行を数えません。</p>
+    <p>番号の前後の空白と数字間の半角ハイフンを取り、全角数字を半角にします。桁は補いません。選択列は1セル128文字以内です。金額は0〜999,999,999円の半角整数で、端数処理は行いません。顧客からの送料や契約単価の計算は対象外です。</p>
+    <p>結果の「修正」で番号や金額を変更して再照合できます。照合列の変更・再取込でその表の修正は消えます。元ファイルは変わりません。作業後は「最初から」で消去してください。</p>
+    <p><a href="/stories/invoice-split-returns/"><u>読み物　分納や返品があるときの請求確認 →</u></a></p>
+    <p><a href="/tools/delivery-audit"><u>注文ごとの出荷数と請求数量を照合する →</u></a></p>
+    <a href="/contact?source=freight-audit">自社の運賃表に合わせた自動化を相談する →</a>
+  </aside>
+  <dialog id="edit">
+    <form autocomplete="off">
+      <h3></h3>
+      <label>送り状番号<input maxlength="128" spellcheck="false" /></label>
+      <label>運賃（円）<input maxlength="128" inputmode="numeric" spellcheck="false" /></label>
+      <label class="confirm"><input type="checkbox"/>保留する</label>
+      <div class="row"><button class="primary">修正して再照合</button><button type="button">戻る</button></div>
+    </form>
+  </dialog>
+</section>
+<script>import '../../scripts/tools/freight';</script>
+</BaseLayout>
+<style>
+  .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin:16px 0}
+  fieldset,dialog{min-width:0;border:1px solid #bad2ca;background:#f7faf8;border-radius:14px;padding:clamp(12px,2vw,24px);color:#173f38}
+  legend{font-size:18px;font-weight:bold;padding:0 6px}
+  label{display:grid;gap:4px;font-size:14px;font-weight:600;min-width:0;margin-bottom:10px}
+  .studio label :is(input,select){width:100%;min-width:0;font-size:16px;padding:9px}
+  .studio label input[type=checkbox]{width:22px;min-height:22px;accent-color:#116150;flex:none}
+  .studio label.confirm:not([hidden]){display:flex;flex-direction:row;gap:10px;align-items:center;margin-bottom:16px}
+  .note,.state,.preview,#save-state{font-size:14px;line-height:1.75;margin:10px 0;color:#43605b}
+  #message,.state.error{color:#9e3317;margin:12px 0}
+  .studio button.primary{background:#09584c;color:white;padding:11px 20px}
+  .studio button:disabled{cursor:default;opacity:.5}
+  #report .row{margin:16px 0;align-items:end}
+  .row label{margin:0}
+  .metrics{margin:14px 0}
+  .metrics :global(strong){display:block;width:100%;font-size:clamp(19px,2vw,26px);color:#09584c}
+  .metrics :global(div:last-child strong){color:white}
+  @media(max-width:800px){
+    #report .metrics{grid-template-columns:minmax(0,1fr)}
+    #report .metrics :global(div){display:flex;align-items:center;justify-content:space-between;gap:2px 8px;padding:10px 14px}
+    #report .metrics :global(strong){width:auto}
+  }
+  #details :global(section){border-top:1px solid #d1dfdb;padding:16px 0}
+  #details :global(h3){font-size:17px;color:#85400d}
+  #details :global(p){font-size:14px;margin-bottom:10px}
+  #details :global(.line){display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;padding:5px 0}
+  #details :global(button){flex:none}
+  .studio label[hidden]{display:none}
+  dialog{margin:auto;width:min(94vw,460px)}
+  dialog::backdrop{background:#082724aa}
+  [tabindex]{scroll-margin-top:95px}
+</style>

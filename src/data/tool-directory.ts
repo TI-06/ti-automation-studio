@@ -15,6 +15,7 @@ const tasks: Record<string, [string, string, string]> = {
   'excel-links': ['Excelの外部リンクを探す', 'リンクの更新を求められるとき、別ブックを参照するセルを探す。', 'エクセル 参照元 解除 警告 去年'],
   'csv-check': ['CSV取込エラー診断', '取り込みが止まる行の列ずれや、引用符の閉じ忘れを調べる。', 'インポート 読み込み 取込 列数 カンマ'],
   'crew-plan': ['現場の応援人数を計算', '午前・午後の二重配置を確認し、工種ごとに足りない人数を出す。', 'シフト 工程 人手不足 作業員'],
+  'freight-audit': ['運賃請求のCSV照合', '送り状番号で予定運賃と請求額を比べ、差額や片側だけの明細を探す。', '物流 配送 送料 運送 宅配便 突合 運賃チェック EC 発送 伝票番号'],
   'delivery-audit': ['分納・返品と請求の照合', '出荷から返品を引き、納品残と請求数量の差を注文ごとに確認する。', '売上 赤伝 請求書 突合 卸売'],
   'order-converter': ['品番と箱数の変換', '取引先の品番に変換し、入数から箱数とバラ数を計算する。', '端数 物流 出荷 注文 商品コード'],
   'bakery-plan': ['仕込みと材料の発注計算', '製造予定とレシピから、仕込み時刻までに足りない材料を計算する。', 'パン 菓子 仕入れ 在庫 飲食'],
@@ -30,5 +31,6 @@ function entry(slug: string, group: typeof groups[number], label: string, format
 export const directory = [
   ...publishedTools.map(t => entry(t.slug, groups[0], groups[0], t.formats.join(' / ') || '質問に回答')),
   ...Object.entries(checks).map(([slug, c]) => entry(slug, groups[1], groups[1], c.ext.replaceAll('.', '').replace(',', ' / ').toUpperCase())),
+  entry('freight-audit', groups[2], '物流・EC', 'CSV → Excel / CSV'),
   ...jobs.map(j => entry(j.slug, groups[2], j.sector, 'Excel / CSV')),
 ];

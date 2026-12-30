@@ -19,7 +19,7 @@ export function attribution(url:URL,ref:string) {
 }
 export const actions=['visit','view','sample','result','contact','form','out','accepted'] as const;
 export type Step=typeof actions[number];
-export const tools = ['excel-diff','data-cleaner','dashboard-builder','automation-diagnosis','monthly-stock','excel-health','csv-check','excel-links','schedule-demo','crew-plan','delivery-audit','order-converter','bakery-plan','stay-cleaning'] as const;
+export const tools = ['excel-diff','data-cleaner','dashboard-builder','automation-diagnosis','monthly-stock','excel-health','csv-check','excel-links','schedule-demo','crew-plan','freight-audit','delivery-audit','order-converter','bakery-plan','stay-cleaning'] as const;
 export type Tool = typeof tools[number];
 export function isTool(value: string): value is Tool {
   return tools.some(tool => tool === value);

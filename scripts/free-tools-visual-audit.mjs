@@ -12,6 +12,7 @@ const extraTools = [
 ];
 const pages = [
   ...extraTools,
+  ['freight','/tools/freight-audit','#sample'],
   ['home-tools', '/', null],
   ['tools', '/tools', null],
   ['excel', '/tools/excel-diff', '[data-sample]'],
@@ -69,7 +70,7 @@ try{
         issues.push(name+'@'+width+': viewport overflow '+values.width+'/'+values.docWidth);
       if(values.brokenImages.length)issues.push(name+'@'+width+': broken images '+JSON.stringify(values.brokenImages));
       if(values.h1.length!==1)issues.push(name+'@'+width+': expected 1 h1');
-      if(name==='tools'&&(values.cards!==4||values.goals!==12))
+      if(name==='tools'&&(values.cards!==4||values.goals!==13))
         issues.push('tools@'+width+': card links mismatch '+values.cards+'/'+values.goals);
       if(name==='tools'){
         const checks = extraTools.filter(([, , selector])=>selector==='#sample');
@@ -78,7 +79,7 @@ try{
         for(const url of ['/works/construction-site-operations#weekly-demo','/solutions/#monthly-stock',
             '/tools/excel-diff#sample','/tools/data-cleaner#sample','/tools/dashboard-builder#sample','/tools/automation-diagnosis#sample',
             ...checks.map(([,url])=>url+'#sample'),
-            ...['crew-plan','delivery-audit','order-converter','bakery-plan','stay-cleaning'].map(slug=>'/tools/'+slug+'#sample')]){
+            ...['freight-audit','crew-plan','delivery-audit','order-converter','bakery-plan','stay-cleaning'].map(slug=>'/tools/'+slug+'#sample')]){
           if(!values.demos.includes(url)) issues.push('tools@'+width+': missing demo '+url);
         }
       }
@@ -127,7 +128,11 @@ try{
           if(name==='cleaner') await page.locator('.cleaner-issue-card').first().waitFor({state:'visible',timeout:10000});
           if(name==='diagnosis') await page.locator('[data-diagnosis-report]').waitFor({state:'visible',timeout:10000});
           if(name==='dashboard') await page.locator('.dashboard-widget').first().waitFor({state:'visible',timeout:10000});
-          if(sampleSelector==='#sample') await page.locator('#report:not([hidden]) h2').waitFor({state:'visible',timeout:10000});
+          if(name==='freight'){
+            await page.locator('#report:not([hidden]) > h2').waitFor({state:'visible',timeout:10000});
+            if(await page.locator('#report .metrics strong').last().innerText()!=='＋120円')
+              issues.push(name+'@'+width+': incorrect net difference');
+          }else if(sampleSelector==='#sample') await page.locator('#report:not([hidden]) h2').waitFor({state:'visible',timeout:10000});
           if(name==='schedule-demo') await page.locator('[data-plan]').filter({hasText:'未確認'}).waitFor({state:'visible',timeout:5000});
           await page.waitForTimeout(1900);
           if(name==='dashboard' && await page.locator('.dashboard-widget-tools button').evaluateAll(buttons=>buttons.some(b=>b.offsetWidth && (b.scrollHeight>b.clientHeight+1 || b.scrollWidth>b.clientWidth+1))))issues.push(name+'@'+width+': clipped widget controls');

@@ -31,7 +31,7 @@ describe('開発料金の目安', () => {
       expect(complete(invalid)).toBe(false);
     }
   });
-  it('相談元はツール12本または料金診断に限る', () => {
+  it('相談元はツール13本または料金診断に限る', () => {
     for (const value of [null, '', 'constructor', 'monthly-stock','schedule-demo','unknown', 'sales']) {
       expect(estimateSource(value)).toBe('price-check');
     }

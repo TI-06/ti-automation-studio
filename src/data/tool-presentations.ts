@@ -45,6 +45,11 @@ export const presentations = {
     work: 'construction-site-operations',
     connection: '決めた配置を日誌にも書き直している方へ。工程表から担当者と作業内容を安全帳票に反映した例です。',
   },
+  'freight-audit': {
+    imageAlt: '緑の配送トラックと、運賃明細の差がある行を拡大する虫眼鏡',
+    work: 'bulk-data-processing',
+    connection: '複数社の明細を毎月同じ形に直す方へ。形式の違う表をまとめて処理し、不備のある行を分けた例です。',
+  },
   'delivery-audit': {
     imageAlt: '返品の矢印を付けた荷物と照合済みの請求書',
     work: 'workflow-report-system',

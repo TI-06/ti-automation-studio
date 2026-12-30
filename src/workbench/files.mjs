@@ -1,61 +1,14 @@
+import { parseCsv } from '../lib/tools/parse-csv.ts';
 import * as X from "xlsx";
 import { ZipReader, Uint8ArrayReader } from "@zip.js/zip.js";
 import {
   checkedWorkbookArea,
-  checkedRowWidth,
 } from "../lib/tools/sheet-range.ts";
 import { assertCsvTextSafe } from "../lib/tools/csv-safety.ts";
 export { mapTables } from "./mapping.mjs";
 const fail = (m) => {
   throw Error(m);
 };
-function parseCsv(text, sep) {
-  if (!text.trim() || text.includes("\0"))
-    fail("空のファイルまたは非対応形式です");
-  const rows = [];
-  let row = [],
-    v = "",
-    quoted = false,
-    closed = false;
-  const push = () => {
-    row.push(v);
-    v = "";
-    closed = false;
-    if (row.length > 256) fail("256列までです");
-  };
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c !== '"') v += c;
-      else if (text[i + 1] === '"') {
-        v += c;
-        i++;
-      } else {
-        quoted = false;
-        closed = true;
-      }
-    } else if (c === sep) push();
-    else if (c === "\r" || c === "\n") {
-      push();
-      rows.push(row);
-      row = [];
-      if (c === "\r" && text[i + 1] === "\n") i++;
-    } else if (closed) fail("引用符の後に不正な文字があります");
-    else if (c === '"') {
-      if (v) fail("引用符の位置を確認してください");
-      quoted = true;
-    } else v += c;
-    if (rows.length > 50000) fail("見出しを含め50,000行までです");
-  }
-  if (quoted) fail("閉じていない引用符があります");
-  if (row.length || v || closed) {
-    push();
-    rows.push(row);
-  }
-  if (rows.length > 50000) fail("見出しを含め50,000行までです");
-  checkedRowWidth(rows);
-  return rows;
-}
 export async function readFile(file, cfg = {}) {
   if (!file.size || file.size > 20 * 1024 * 1024)
     fail("空ファイルまたは20MBを超えています");
