@@ -1,0 +1,23 @@
+---
+import sample from '../examples/sales.py?raw';
+---
+<div class="sales-example">
+  <h3>集計コードを試す</h3>
+  <p>Python 3.12 と openpyxl 3.1.5 で確認しました。作業フォルダーでターミナルを開き、初回は <code>python -m pip install openpyxl==3.1.5</code> を実行します。起動に python3 を使う環境では、以下の python も python3 に読み替えてください。</p>
+  <p>次のコードを UTF-8 で <code>sales.py</code> に保存し、2つのブックと同じ場所に置きます。</p>
+  <pre tabindex="0" aria-label="店舗別の売上集計コード。横にスクロールできます"><code>{sample}</code></pre>
+  <h3>実行して「3件・3,500円」を確かめる</h3>
+  <p><code>python sales.py</code> を実行し、集計.xlsx を開きます。東店は2件で2,000円、西店は1件で1,500円。全店の行は3件で3,500円です。店舗別の件数も確認すると、同額の転記漏れと二重計上が相殺された場合にも気づきやすくなります。</p>
+  <p>試しに集計.xlsx を別名に変え、東店のA3を「未定」にして保存します。再実行で「東店 A3」と表示され、新しい集計.xlsx が作られなければ、誤った集計を止められています。確認後は800に戻してください。</p>
+  <p>毎月の手集計と比べるなら、手集計表のシートを「集計」、見出しを左から「店舗」「件数」「合計円」にそろえます。手集計表と集計.xlsx を<a href="/tools/excel-diff">無料のExcel差分比較</a>で開き、「行を特定する列で比較」で「店舗」を選んで件数と合計円を確認します。1店舗1行にまとめ、全店の行も両方にそろえます。</p>
+  <p>店ごとに見出しやシート名が違うときは、<a href="/contact">集計の自動化を相談する</a>際に、ファイル数と列名の違いを架空の例でお知らせください。実際の売上や取引先名は不要です。</p>
+  <p>参考　<a href="https://openpyxl.readthedocs.io/en/stable/tutorial.html" target="_blank" rel="noopener noreferrer">openpyxlの読み書き</a> ／ <a href="https://openpyxl.readthedocs.io/en/stable/simple_formulae.html" target="_blank" rel="noopener noreferrer">数式の扱い</a></p>
+</div>
+<style>
+  .sales-example { max-width: 76ch; margin: 2rem auto; line-height: 1.9; overflow-wrap: anywhere; }
+  h3 { margin: 1.5rem 0 .5rem; font-size: 1.2rem; }
+  p { margin: .8rem 0; }
+  a { text-decoration: underline; text-underline-offset: .2em; font-weight: 600; }
+  pre { background: #142940; color: #f4f8fa; border-radius: 12px; padding: 1rem; overflow-x: auto; font-size: .9rem; line-height: 1.65; }
+  pre:focus-visible { outline: 3px solid #00786a; outline-offset: 3px; }
+</style>
