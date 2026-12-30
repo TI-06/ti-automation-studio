@@ -128,7 +128,11 @@ try{
           if(name==='cleaner') await page.locator('.cleaner-issue-card').first().waitFor({state:'visible',timeout:10000});
           if(name==='diagnosis') await page.locator('[data-diagnosis-report]').waitFor({state:'visible',timeout:10000});
           if(name==='dashboard') await page.locator('.dashboard-widget').first().waitFor({state:'visible',timeout:10000});
-          if(sampleSelector==='#sample') await page.locator('#report:not([hidden]) h2').waitFor({state:'visible',timeout:10000});
+          if(name==='freight'){
+            await page.locator('#report:not([hidden]) > h2').waitFor({state:'visible',timeout:10000});
+            if(await page.locator('#report .metrics strong').last().innerText()!=='＋120円')
+              issues.push(name+'@'+width+': incorrect net difference');
+          }else if(sampleSelector==='#sample') await page.locator('#report:not([hidden]) h2').waitFor({state:'visible',timeout:10000});
           if(name==='schedule-demo') await page.locator('[data-plan]').filter({hasText:'未確認'}).waitFor({state:'visible',timeout:5000});
           await page.waitForTimeout(1900);
           if(name==='dashboard' && await page.locator('.dashboard-widget-tools button').evaluateAll(buttons=>buttons.some(b=>b.offsetWidth && (b.scrollHeight>b.clientHeight+1 || b.scrollWidth>b.clientWidth+1))))issues.push(name+'@'+width+': clipped widget controls');
