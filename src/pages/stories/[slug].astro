@@ -19,7 +19,9 @@ export function getStaticPaths(){
 const story=getStoryBySlug(Astro.params.slug??'');
 if(!story) return Astro.redirect('/stories/');
 const toc=story.blocks.map((block,index)=>block.type==='h2'?{index,title:block.text}:null).filter((value):value is {index:number,title:string}=>Boolean(value));
-const related=stories.filter(item=>item.slug!==story.slug&&item.category===story.category).slice(0,2);
+const related=story.slug==='photo-ledger-duplicates'
+  ? stories.filter(item=>['crew-double-booking','excel-csv-cleanup'].includes(item.slug))
+  : stories.filter(item=>item.slug!==story.slug&&item.category===story.category).slice(0,2);
 const more=related.length>=2?related:[...related,...stories.filter(item=>item.slug!==story.slug&&!related.some(x=>x.slug===item.slug)).slice(0,2-related.length)];
 const relatedWork=story.relatedWorkSlug?works.find(x=>x.slug===story.relatedWorkSlug):undefined;
 const relatedTool=story.relatedToolSlug?allTools.find(x=>x.slug===story.relatedToolSlug):undefined;
@@ -38,7 +40,7 @@ const schema=[
 ];
 ---
 <BaseLayout title={story.title} description={story.description} canonical={storyUrl} ogImage={story.hero} structuredData={schema}>
-  <article class="story-article">
+  <article class="story-article" data-story={story.slug}>
     <header class="story-article-header">
       <div class="container">
         <nav class="breadcrumb" aria-label="現在のページ"><a href="/">トップ</a><span>／</span><a href="/stories/">読みもの</a><span>／</span><span>{story.category}</span></nav>
@@ -51,6 +53,10 @@ const schema=[
       <div class="story-article-body">
         {story.blocks.map((block,index)=>
           block.type==='h2'?<h2 id={`story-section-${index}`}>{block.text}</h2>:
+          block.type==='practice' && relatedTool ? <div class="story-practice">
+            <a href={block.file} download>{block.label}</a>
+            <a href={relatedTool.href} target="_blank" rel="noopener">無料の重複チェックを開く（別タブ） ↗</a>
+          </div>:
           block.type==='p'?<p>{block.text}</p>:
           block.type==='bullets'?<ul>{block.items.map(item=><li>{item}</li>)}</ul>:
           block.type==='quote'?<blockquote>{block.text}</blockquote>:
@@ -76,7 +82,7 @@ const schema=[
       <div class="stories-section-heading"><div><p class="eyebrow">もう少し知りたい方へ</p><h2>この記事に関連するページ</h2></div></div>
       <div class="story-reference-grid">
         {relatedWork&&<a href={`/works/${relatedWork.slug}`}><span>開発事例</span><strong>{relatedWork.title}</strong><small>実際の案件をもとに、公開用の画面で紹介しています。 ↗</small></a>}
-        {relatedTool&&<a href={relatedTool.href}><span>無料ツール</span><strong>{relatedTool.title}</strong><small>機密情報を使わずに、サンプルで試せます。 ↗</small></a>}
+        {relatedTool&&<a href={relatedTool.href}><span>無料ツール</span><strong>{relatedTool.title}</strong><small>{story.slug==='photo-ledger-duplicates'?'本文の練習用CSVで試せます。':'機密情報を使わずに、サンプルで試せます。'} ↗</small></a>}
         {story.relatedGuideSlug&&<a href={`/solutions/${story.relatedGuideSlug}/`}><span>詳しい解説</span><strong>具体的な方法や手順を読む</strong><small>技術別のガイドページへ進みます。 ↗</small></a>}
       </div>
     </div></section>}
@@ -87,3 +93,13 @@ const schema=[
     <section class="stories-last-action"><div class="container"><div><p class="eyebrow">開発相談</p><h2>その業務、今のやり方から一度見直しませんか。</h2><p>話がまとまっていなくても構いません。現在のファイルや作業の順番から確認します。</p></div><a class="stories-link-button" href="/contact">相談してみる <span aria-hidden="true">↗</span></a></div></section>
   </article>
 </BaseLayout>
+<style>
+  .story-practice {display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 26px}
+  .story-practice a {padding:12px 16px;border-radius:8px;background:#e7f1eb;color:#134536;font-size:15px;font-weight:700;line-height:1.6;text-decoration:underline;text-underline-offset:3px}
+  .story-practice a:last-child {background:#125249;color:white}
+  @media(max-width:640px){
+    .story-practice a {width:100%;text-align:center}
+    [data-story="photo-ledger-duplicates"] .story-table-wrap table {min-width:0}
+    [data-story="photo-ledger-duplicates"] .story-table-wrap :is(th,td) {padding:10px 6px;font-size:14px}
+  }
+</style>

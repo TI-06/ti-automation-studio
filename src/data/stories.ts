@@ -1,7 +1,9 @@
+import { photoLedgerStory } from './photo-ledger-story';
 import { fieldStories } from './field-stories';
 export type StoryCategory = '現場の話' | '選び方' | '困ったとき' | '画面づくり' | '開発の裏側' | '仕事と道具';
 export type StoryBlock =
   | { type: 'h2'; text: string }
+  | { type: 'practice'; file: string; label: string }
   | { type: 'p'; text: string }
   | { type: 'bullets'; items: string[] }
   | { type: 'quote'; text: string }
@@ -18,6 +20,7 @@ export interface Story {
 const today = '2026-11-21';
 export const storyCategories: StoryCategory[] = ['現場の話','選び方','困ったとき','画面づくり','開発の裏側','仕事と道具'];
 export const stories: Story[] = [
+  photoLedgerStory,
   ...fieldStories,
   {
     "slug": "invoice-after-approval",
