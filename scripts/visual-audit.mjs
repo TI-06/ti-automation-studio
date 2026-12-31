@@ -34,6 +34,7 @@ const PATHS = [
   ['guide-workflow', '/solutions/manual-work-automation/'],
   ['guide-outsourcing', '/solutions/business-automation-outsourcing/'],
   ['reading', '/stories/'],
+  ['story-photo-ledger', '/stories/photo-ledger-duplicates/'],
   ['story-invoice', '/stories/invoice-after-approval/'],
   ['story-phone', '/stories/mobile-business-forms/'],
   ['story-cost', '/stories/development-quote-scope/'],
