@@ -12,6 +12,6 @@ describe('CSV取込前の確認と再取込',()=>{
   });
   it('ガイドではエラー項目数とエラー行数を区別して更新日を管理する',()=>{
     expect(solutionDeepDives['csv-bulk-processing'].sections[1].checkpoint).toContain('エラー項目数とエラー行数');
-    expect(significantUpdates['/solutions/csv-bulk-processing/']).toBe('2026-12-25');
+    expect(significantUpdates['/solutions/csv-bulk-processing/']).toBe('2026-12-31');
   });
 });

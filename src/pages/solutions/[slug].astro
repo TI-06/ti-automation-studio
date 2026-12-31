@@ -1,4 +1,5 @@
 ---
+import CsvMergeExample from '../../components/CsvMergeExample.astro';
 import PythonSalesExample from '../../components/PythonSalesExample.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { solutions, getSolutionBySlug } from '../../data/solutions';
@@ -99,6 +100,7 @@ const structuredData = [
         <nav class="solution-toc" aria-label="この記事の目次">
           <h2>この記事で分かること</h2>
           <ol>
+            {solution.slug === 'csv-bulk-processing' && <li><a href="#csv-example">CSVの結合コードと検算手順</a></li>}
             <li><a href="#guide-fit">自動化に向いている作業</a></li>
             <li><a href="#guide-compare">方法の選び方</a></li>
             {deepDive?.sections.map((section, index) => (
@@ -169,6 +171,7 @@ const structuredData = [
                 </div>
               )}
               {solution.slug === 'python-excel-automation' && index === 0 && <PythonSalesExample />}
+              {solution.slug === 'csv-bulk-processing' && index === 0 && <CsvMergeExample />}
               <div class="solution-checkpoint"><strong>確認しておきたいこと</strong><p>{section.checkpoint}</p></div>
             </div>
           </section>

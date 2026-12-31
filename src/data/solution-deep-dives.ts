@@ -1121,7 +1121,7 @@ export const solutionDeepDives: Record<string,SolutionDeepDive> = {
     ]
   },
   "csv-bulk-processing": {
-    "intro": "CSVの一括処理は、結合処理そのものよりも、文字コード・区切り文字・型・欠損値の扱いが難しい場面があります。大量データを黙って捨てないために、読み込み前の検査と結果確認を分けて考えます。",
+    "intro": "ここでは2店舗の明細を縦に並べます。商品コードで横につなぐ処理や、同じ商品の数量を1行にまとめる集計とは目的が違います。まず架空の3件で、列の位置と先頭のゼロを確認しましょう。",
     "sections": [
       {
         "heading": "CSVをまとめる前に、文字と項目を検査する",
@@ -1194,7 +1194,11 @@ export const solutionDeepDives: Record<string,SolutionDeepDive> = {
     "sources": [
       {
         "title": "Python公式：CSVファイルの読み書き",
-        "url": "https://docs.python.org/3/library/csv.html"
+        "url": "https://docs.python.org/ja/3/library/csv.html"
+      },
+      {
+        "title": "Microsoft公式：Excelで先頭のゼロを保持する方法",
+        "url": "https://support.microsoft.com/ja-jp/excel/keeping-leading-zeros-and-large-numbers"
       }
     ]
   },
