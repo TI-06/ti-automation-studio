@@ -1,0 +1,35 @@
+---
+import sample from '../examples/merge_csv.py?raw';
+---
+<div class="csv-example" id="csv-example">
+  <h3>列順が違う2枚のCSVをPythonで結合する</h3>
+  <p>空のフォルダーに、次の架空のデータをテキストエディターで保存します。文字コードはどちらもUTF-8です。a.csvの「ペン,青」はカンマを含むので、半角の二重引用符で囲みます。</p>
+  <strong>a.csv（2件）</strong>
+  <pre tabindex="0" aria-label="a.csvの内容"><code>商品コード,商品名,数量
+001,"ペン,青",2
+002,ノート,3</code></pre>
+  <strong>b.csv（1件・数量が先頭）</strong>
+  <pre tabindex="0" aria-label="b.csvの内容"><code>数量,商品コード,商品名
+4,001,"ペン,青"</code></pre>
+  <p>同じ場所に次のコードを <code>merge_csv.py</code> として保存します。Python 3.12の標準ライブラリだけで動きます。入力はこの2ファイルに限定し、両方の検査が終わってから書き出します。全件をメモリに置くため、少量の練習用です。</p>
+  <pre tabindex="0" aria-label="結合コード。横にスクロールできます"><code>{sample}</code></pre>
+  <h3>出力は見出し1行、明細3件、数量合計9</h3>
+  <p>作業フォルダーでターミナルを開き、<code>python merge_csv.py</code> を実行します。Pythonの起動コマンドが <code>python3</code> なら <code>python3 merge_csv.py</code> です。合計が9になったら、<code>merged.csv</code> をテキストエディターで開いて下の結果と比べます。</p>
+  <pre tabindex="0" aria-label="結合後のmerged.csv"><code>商品コード,商品名,数量
+001,"ペン,青",2
+002,ノート,3
+001,"ペン,青",4</code></pre>
+  <p>商品コード001の2件は別々の明細です。片方を削除すると、ペンの数量が合計6になりません。Excelで確認するときは「データ」→「テキスト/CSV から」→「データの変換」で、商品コード列の型をテキストにしてから読み込みます。自動変換で「1」と表示されたら、元のCSVで「001」が残っているか確認してください。</p>
+  <h3>列ずれを再現して、止まった理由を調べる</h3>
+  <p>出力を上書きしないため、再実行の前に <code>merged.csv</code> を別名に移します。残したままだと書き込み時に <code>FileExistsError</code> になります。a.csvの2行目から引用符を外して <code>001,ペン,青,2</code> に変え、もう一度実行してください。「a.csv 2行目: 列数を確認」で止まり、新しい出力は作られません。</p>
+  <p><a href="/tools/csv-check">無料のCSV取込エラー診断</a>で変更後のa.csvを選び、「選んだファイルを調べる」を押します。見出しは3列、2行目は4列です。引用符を戻して保存し、ファイルを選び直して再診断します。スマホでは「サンプルで試す」で別の列ずれ例を確認できます。診断は1ファイルずつで、結合や数量の検算は行いません。</p>
+  <p>この例は数量を半角数字の整数（0以上）に限定しています。返品の負数や取引先ごとの列名に対応したい場合は、<a href="/contact">CSVの一括変換を相談する</a>際に、月のファイル数と、架空の見出し・変換後の1行をお知らせください。実データは不要です。</p>
+</div>
+<style>
+  .csv-example { max-width: 76ch; margin: 2rem auto; line-height: 1.9; overflow-wrap: anywhere; scroll-margin-top: 7rem; }
+  h3 { margin: 1.5rem 0 .5rem; font-size: 1.2rem; }
+  p { margin: .8rem 0; }
+  a { text-decoration: underline; text-underline-offset: .2em; font-weight: 600; }
+  pre { background: #142940; color: #f4f8fa; border-radius: 12px; padding: 1rem; overflow-x: auto; font-size: .9rem; line-height: 1.65; }
+  pre:focus-visible { outline: 3px solid #00786a; outline-offset: 3px; }
+</style>
