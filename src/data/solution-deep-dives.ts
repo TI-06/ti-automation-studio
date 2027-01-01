@@ -675,7 +675,7 @@ export const solutionDeepDives: Record<string,SolutionDeepDive> = {
     "sources": []
   },
   "excel-monthly-aggregation": {
-    "intro": "毎月のExcel集計は、1回分の作業を速くするより『来月も同じ手順で集計できる状態』を作ることが大切です。年月や部署が変わったときの入力・再実行・前月との比較まで考えると、属人化も減らしやすくなります。",
+    "intro": "まず練習用のExcelで金額と件数を照合します。複数の支店から明細が届く場合は、ファイルの取り込みをPower Queryに任せるか、帳票の保存までVBAで行うかも考えます。",
     "sections": [
       {
         "heading": "月次集計を、締め日から逆算して設計する",
@@ -746,6 +746,10 @@ export const solutionDeepDives: Record<string,SolutionDeepDive> = {
       }
     ],
     "sources": [
+      { "title": "Microsoft｜SUMIFS 関数", "url": "https://support.microsoft.com/ja-jp/excel/functions/sumifs-function" },
+      { "title": "Microsoft｜COUNTIFS 関数", "url": "https://support.microsoft.com/ja-jp/excel/functions/countifs-function" },
+      { "title": "Microsoft｜EDATE 関数", "url": "https://support.microsoft.com/ja-jp/excel/functions/edate-function" },
+      { "title": "Microsoft｜HOUR 関数", "url": "https://support.microsoft.com/ja-jp/excel/functions/hour-function" },
       {
         "title": "Microsoft：Power Queryで複数ファイルを結合",
         "url": "https://support.microsoft.com/ja-jp/excel/import-data-from-a-folder-with-multiple-files-power-query"
