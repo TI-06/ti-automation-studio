@@ -19,7 +19,9 @@ export function getStaticPaths(){
 const story=getStoryBySlug(Astro.params.slug??'');
 if(!story) return Astro.redirect('/stories/');
 const toc=story.blocks.map((block,index)=>block.type==='h2'?{index,title:block.text}:null).filter((value):value is {index:number,title:string}=>Boolean(value));
-const related=story.slug==='photo-ledger-duplicates'
+const related=story.slug==='shipping-notice-check'
+  ? stories.filter(item=>['order-box-remainder','invoice-split-returns'].includes(item.slug))
+  : story.slug==='photo-ledger-duplicates'
   ? stories.filter(item=>['crew-double-booking','excel-csv-cleanup'].includes(item.slug))
   : stories.filter(item=>item.slug!==story.slug&&item.category===story.category).slice(0,2);
 const more=related.length>=2?related:[...related,...stories.filter(item=>item.slug!==story.slug&&!related.some(x=>x.slug===item.slug)).slice(0,2-related.length)];
@@ -55,7 +57,8 @@ const schema=[
           block.type==='h2'?<h2 id={`story-section-${index}`}>{block.text}</h2>:
           block.type==='practice' && relatedTool ? <div class="story-practice">
             <a href={block.file} download>{block.label}</a>
-            <a href={relatedTool.href} target="_blank" rel="noopener">無料の重複チェックを開く（別タブ） ↗</a>
+            {block.second && <a href={block.second.file} download>{block.second.label}</a>}
+            <a href={relatedTool.href} target="_blank" rel="noopener">{block.toolLabel ?? '無料の重複チェックを開く'}（別タブ） ↗</a>
           </div>:
           block.type==='p'?<p>{block.text}</p>:
           block.type==='bullets'?<ul>{block.items.map(item=><li>{item}</li>)}</ul>:
