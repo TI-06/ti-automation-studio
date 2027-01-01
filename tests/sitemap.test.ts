@@ -88,7 +88,10 @@ describe('Google Search Console向けサイトマップ', () => {
       '/tools/excel-diff','/tools/data-cleaner','/tools/dashboard-builder','/tools/automation-diagnosis','/price']) {
       expect(xml).toContain(`<loc>${SITE}${path}</loc>\n    <lastmod>2026-12-30</lastmod>`);
     }
-    for (const path of ['/', '/stories/', '/stories/photo-ledger-duplicates/', '/solutions/', '/solutions/csv-bulk-processing/']) {
+    for (const path of ['/', '/stories/', '/stories/shipping-notice-check/']) {
+      expect(xml).toContain(`<loc>${SITE}${path}</loc>\n    <lastmod>2027-01-01</lastmod>`);
+    }
+    for (const path of ['/stories/photo-ledger-duplicates/', '/solutions/', '/solutions/csv-bulk-processing/']) {
       expect(xml).toContain(`<loc>${SITE}${path}</loc>\n    <lastmod>2026-12-31</lastmod>`);
     }
     for (const path of ['/industries/']) {

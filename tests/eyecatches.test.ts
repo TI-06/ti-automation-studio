@@ -6,17 +6,17 @@ import { solutions } from '../src/data/solutions';
 const source = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
 describe('開発事例・読みもの・技術ガイドのアイキャッチ', () => {
-  it('49記事すべてに表示可能な画像がある', () => {
+  it('50記事すべてに表示可能な画像がある', () => {
     const images = [
       ...stories.map((story) => story.hero),
       ...works.map((work) => work.visual),
       ...solutions.map((guide) => `/eyecatches/guides/${guide.slug}.webp`),
     ];
-    expect(stories).toHaveLength(21);
+    expect(stories).toHaveLength(22);
     expect(works).toHaveLength(8);
     expect(solutions).toHaveLength(20);
-    expect(images).toHaveLength(49);
-    expect(new Set(images).size).toBe(49);
+    expect(images).toHaveLength(50);
+    expect(new Set(images).size).toBe(50);
     for (const image of images) {
       expect(image).toMatch(/^\/eyecatches\/(stories-v2|stories-v3|stories-v4|works-v2|guides)\/[a-z0-9-]+\.webp$/);
       const f = new URL(`../public${image}`, import.meta.url);
