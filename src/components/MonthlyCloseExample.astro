@@ -1,0 +1,48 @@
+---
+const formulas = [
+  ['B2　次の開始日', '=EDATE(A2,1)'],
+  ['C2　合計金額', '=SUMIFS(明細!$B$2:$B$7,明細!$A$2:$A$7,">="&A2,明細!$A$2:$A$7,"<"&B2)'],
+  ['D2　明細の件数', '=COUNTIFS(明細!$A$2:$A$7,">="&A2,明細!$A$2:$A$7,"<"&B2)'],
+];
+---
+<section id="monthly-close" class="section">
+  <div class="container close-body">
+    <h2 class="section-title">20日締めの月次集計を、6行のExcelで試す</h2>
+    <p>架空の店舗の例です。「明細」シートのA列は取引日時、B列は金額、C列は売上・返品の区分です。返品は取引があった日にマイナスで記録します。</p>
+    <a class="btn btn-primary" href="/samples/monthly-close.xlsx" download>練習用Excelを保存する（8KB）</a>
+    <h3>1月20日の夕方に売れた分は入っていますか？</h3>
+    <p>「集計」シートを開き、C2とE2を見比べてください。同じ1月締めでも、C2は<strong>5,000円</strong>、比較用のE2は<strong>3,500円</strong>です。</p>
+    <div class="close-lines">
+      <div><strong>12月21日 0時</strong><span>1,200円</span></div>
+      <div><strong>1月20日 0時</strong><span>2,300円</span></div>
+      <div><strong>1月20日 18時30分</strong><span>1,500円</span></div>
+    </div>
+    <p>Excelでは日付に時刻の分だけ小数が加わります。E2の「1月20日以下」は、20日の午前0時で集計が止まります。表示を日付だけにしても、18時30分の1,500円は入りません。翌21日の午前0時より前までを含めると、上の3件がそろいます。</p>
+    <h3>開始日を1か所に入れて、翌月の範囲も決める</h3>
+    <p>「集計」のA2に <strong>2026/12/21</strong> を日付で入力します。B2には1か月後の2027/1/21を求める式が入っています。この日を含めずに合計と件数を出すのがポイントです。</p>
+    {formulas.map(([label, formula]) => <div class="close-formula"><strong>{label}</strong><code>{formula}</code></div>)}
+    <p>A3には <code>=B2</code> を入れ、B2～D2を下へコピーします。1月21日午前0時の4,000円は次の期間に一度だけ入ります。月末締めなら、A2をその月の1日にします。2027/1/1に変えると、1月分は3件、7,800円です。</p>
+    <h3>同じ0円でも、返品と明細なしを見分ける</h3>
+    <p>元の20日締めに戻すと、2月締めは売上4,000円と返品マイナス4,000円で<strong>0円・2件</strong>です。3月締めは<strong>0円・0件</strong>。後者はこのファイルに対象行がないという意味です。売上ゼロと決める前に、必要なファイルが届いたか確認します。</p>
+    <p class="close-note">この式が読むのは明細の2～7行目だけです。自分の表では日付と金額の範囲を同じ行まで広げてください。追加行も毎月集計するなら、Excelのテーブルにして列名で参照します。文字列の日時や、毎月の締め日が休日で前後する場合は、先に日時の変換や実際の開始日一覧が必要です。</p>
+    <h3>無料ツールでも同じ3件になるか確かめる</h3>
+    <p>下のツールで「分析するExcel・CSV」から練習用ファイルを選び、「明細」を読み込みます。最初は全6件で5,800円です。「絞り込み」の取引日時を2026/12/21～2027/1/20にすると、金額合計は5,000円、データ件数は3件になります。</p>
+    <p>ツールの終了日はその日を含みます。ExcelのB2と同じ1月21日を指定すると、次の期間の4,000円まで入ります。「月別」のグラフは暦月で区切るので、20日締めの検算には絞り込み後の合計と件数を使ってください。</p>
+    <a class="btn" href="/tools/dashboard-builder">無料で明細を絞り込む</a>
+    <p>支店別に締め日が違う場合は、<a href="/solutions/excel-multiple-files-aggregation/">複数のExcelをまとめる手順</a>も参考になります。<a href="/contact">月次集計の自動化を相談する</a>際は、締め日と返品を計上する月、今の集計で合わない件数をお知らせください。実際の取引明細は不要です。</p>
+  </div>
+</section>
+<style>
+  #monthly-close {scroll-margin-top: 90px}
+  .close-body {max-width: 800px;line-height: 1.95;overflow-wrap:anywhere}
+  .close-body h3 {font-size:clamp(1.2rem,3vw,1.55rem);line-height:1.5;margin:2em 0 .7em}
+  .close-body p {margin:1.15em 0}
+  .close-body p a {text-decoration:underline;text-underline-offset:4px;font-weight:700}
+  .close-body .btn {max-width:100%;white-space:normal;text-align:center}
+  .close-lines,.close-note,.close-formula {padding:14px clamp(12px,3vw,24px);background:#edf5f1;color:#123e36;border-radius:12px}
+  .close-lines div {display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;padding:6px 0;font-variant-numeric:tabular-nums}
+  .close-lines div+div {border-top:1px solid #c6d9d0}
+  .close-formula {margin:10px 0;font-size:.94rem}
+  .close-formula code {display:block;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+  .close-note {background:#fcf6e8;color:#503c16}
+</style>
