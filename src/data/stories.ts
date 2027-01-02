@@ -1,3 +1,4 @@
+import { inventoryByBinStory } from './inventory-by-bin-story';
 import { shippingNoticeStory } from './shipping-notice-story';
 import { photoLedgerStory } from './photo-ledger-story';
 import { fieldStories } from './field-stories';
@@ -21,6 +22,7 @@ export interface Story {
 const today = '2026-11-21';
 export const storyCategories: StoryCategory[] = ['現場の話','選び方','困ったとき','画面づくり','開発の裏側','仕事と道具'];
 export const stories: Story[] = [
+  inventoryByBinStory,
   shippingNoticeStory,
   photoLedgerStory,
   ...fieldStories,
