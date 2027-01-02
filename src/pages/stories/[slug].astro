@@ -19,7 +19,9 @@ export function getStaticPaths(){
 const story=getStoryBySlug(Astro.params.slug??'');
 if(!story) return Astro.redirect('/stories/');
 const toc=story.blocks.map((block,index)=>block.type==='h2'?{index,title:block.text}:null).filter((value):value is {index:number,title:string}=>Boolean(value));
-const related=story.slug==='shipping-notice-check'
+const related=story.slug==='inventory-by-bin'
+  ? stories.filter(item=>['order-box-remainder','excel-empty-cells'].includes(item.slug))
+  : story.slug==='shipping-notice-check'
   ? stories.filter(item=>['order-box-remainder','invoice-split-returns'].includes(item.slug))
   : story.slug==='photo-ledger-duplicates'
   ? stories.filter(item=>['crew-double-booking','excel-csv-cleanup'].includes(item.slug))
@@ -102,7 +104,7 @@ const schema=[
   .story-practice a:last-child {background:#125249;color:white}
   @media(max-width:640px){
     .story-practice a {width:100%;text-align:center}
-    [data-story="photo-ledger-duplicates"] .story-table-wrap table {min-width:0}
-    [data-story="photo-ledger-duplicates"] .story-table-wrap :is(th,td) {padding:10px 6px;font-size:14px}
+    :is([data-story="photo-ledger-duplicates"],[data-story="inventory-by-bin"]) .story-table-wrap table {min-width:0}
+    :is([data-story="photo-ledger-duplicates"],[data-story="inventory-by-bin"]) .story-table-wrap :is(th,td) {padding:10px 6px;font-size:14px}
   }
 </style>

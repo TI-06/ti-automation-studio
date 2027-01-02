@@ -7,9 +7,9 @@ const list=read('src/pages/stories/index.astro');
 const detail=read('src/pages/stories/[slug].astro');
 const layout=read('src/layouts/BaseLayout.astro');
 const map=read('src/pages/sitemap.xml.ts');
-describe('読みもの22本の品質と導線',()=>{
+describe('読みもの23本の品質と導線',()=>{
  it('技術ガイドと内容が重複しないジャンル別の記事を揃える',()=>{
-  expect(stories.length).toBe(22);
+  expect(stories.length).toBe(23);
   expect(storyCategories.length).toBe(6);
   expect(new Set(stories.map(s=>s.slug)).size).toBe(stories.length);
   for(const cat of storyCategories)expect(stories.filter(s=>s.category===cat).length).toBeGreaterThanOrEqual(2);
@@ -23,7 +23,7 @@ describe('読みもの22本の品質と導線',()=>{
     expect(s.blocks.filter(b=>b.type==='p').length).toBeGreaterThanOrEqual(7);
     expect(s.blocks.some(b=>b.type==='figure')).toBe(true);
     expect(s.blocks.map(b=>b.type==='p'?b.text:'').join('').length).toBeGreaterThan(700);
-    expect(s.publishedAt).toBe(s.slug==='shipping-notice-check' ? '2027-01-01' : s.slug==='photo-ledger-duplicates' ? '2026-12-31' : fieldStories.includes(s) ? '2026-12-27' : '2026-11-21');
+    expect(s.publishedAt).toBe(s.slug==='inventory-by-bin' ? '2027-01-02' : s.slug==='shipping-notice-check' ? '2027-01-01' : s.slug==='photo-ledger-duplicates' ? '2026-12-31' : fieldStories.includes(s) ? '2026-12-27' : '2026-11-21');
   }
  });
  it('記事ごとの軽量WebP画像は内容に合う代替文字と注記を持つ',()=>{
