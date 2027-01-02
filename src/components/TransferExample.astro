@@ -1,0 +1,59 @@
+---
+const count = "=COUNTIF('受注'!$A$2:$A$5,A2)";
+const lookup = `=IF(B2=0,"未登録",IF(B2>1,"重複",VLOOKUP(A2,'受注'!$A$2:$B$5,2,0)))`;
+---
+<section id="transfer-example" class="section">
+  <div class="container transfer">
+    <h2 class="section-title">別シートに金額を自動転記する式を試す</h2>
+    <p>架空の受注表です。伝票は1枚につき1行、金額はすべて数値とします。練習用のファイルには式も入れてあるので、結果だけ確かめたい方は「台帳」シートを開いてください。</p>
+    <a class="btn btn-primary" href="/samples/transfer-check.xlsx" download>練習用Excelを保存する</a>
+
+    <h3>1．台帳のB列で件数を調べ、C列に金額を出す</h3>
+    <p>「受注」のA列は伝票番号、B列は金額です。2行目から順に、T101が1,200円、T102が4,800円、もう一つのT102が5,800円、T103が0円です。「台帳」のA2からA5にはT101、T102、T103、T104を一つずつ入れます。</p>
+    <p>自分で式を入れる場合は、次の2つを「台帳」のB2とC2に入力し、B2とC2を一緒に選んで5行目まで下にコピーします。</p>
+    <div class="formulas">
+      <strong>B2　受注表にある件数</strong><code>{count}</code>
+      <strong>C2　転記結果</strong><code>{lookup}</code>
+    </div>
+    <p>「$」で受注表の範囲を固定すると、下にコピーしても検索範囲は動きません。VLOOKUPの末尾の「2」は範囲の左から2列目の金額、「0」は伝票番号の完全一致を指定します。実際の表では両方の式の最終行をそろえてください。6行目以降に追加した受注はこの式の範囲外です。</p>
+
+    <h3>2．「重複」と「未登録」を対にして確認する</h3>
+    <table>
+      <thead><tr><th scope="col">伝票番号</th><th scope="col">受注の件数</th><th scope="col">転記結果</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">T101</th><td>1件</td><td>1,200円</td></tr>
+        <tr><th scope="row">T102</th><td>2件</td><td>重複</td></tr>
+        <tr><th scope="row">T103</th><td>1件</td><td>0円</td></tr>
+        <tr><th scope="row">T104</th><td>0件</td><td>未登録</td></tr>
+      </tbody>
+    </table>
+    <p>台帳のB7は <code>=COUNT(C2:C5)</code> で数値の入った2件を数えます。T103の0円も1件です。B8は <code>=SUM(C2:C5)</code> で1,200円。残りの2件は文字で表示されるので、合計だけを見て締めてしまうと見落とします。</p>
+    <p>受注表で同じ番号の行を探すには、下のツールで練習用Excelを開きます。「受注」シートで「列を追加」の下に「伝票番号」だけが並んでいることを確認します。選択欄に「金額」が見えていても追加しません。金額まで一致する行はないからです。「先頭の行を残す」のまま「重複を確認する」を押します。スマホでは「1. ファイル・設定」と「2. 整理候補」を切り替えます。</p>
+    <a class="btn btn-primary" href="/tools/data-cleaner">無料ツールで重複する行を確認する</a>
+    <p>「削除 1行 ／ 確認 2行」と表示されます。スマホで金額が見えない場合は、候補の表を横にスクロールしてください。3行目と4行目のT102は金額が違います。ここで4行目を削除すると、5,800円の受注そのものが消えます。今回は「変更しない」で戻り、両方の原票で番号を確かめます。</p>
+
+    <h3>3．番号を1か所直して、4件の合計を確かめる</h3>
+    <p>この例では、5,800円の原票にT104と書いてあったとします。練習用Excelのコピーで「受注」のA4をT102からT104に変更してください。「台帳」のC3が4,800円、C5が5,800円に変わり、B7は<strong>4件</strong>、B8は<strong>11,800円</strong>になります。実務では、空いている番号だけを根拠に書き換えないでください。</p>
+    <p>この式は台帳にある番号を調べます。受注にしかない番号は台帳に現れません。台帳側の番号も一意か確認し、逆方向にも「受注」のC2で <code>=COUNTIF('台帳'!$A$2:$A$5,A2)</code> を5行目までコピーすると、台帳にない番号は0件になります。試しに練習用ファイルのコピーで「台帳」のA5をT105に変えると、受注のC4が0件、台帳のC5が「未登録」になります。</p>
+    <p>金額が空欄だと0円と見分けにくいため、先に金額欄がすべて数値か確認します。番号は例のように半角英大文字と数字に統一します。1枚に複数の商品がある場合は、伝票ごとに合計するか、明細番号も使って照合します。</p>
+    <p>月末の金額を固定するには、照合後の台帳をコピーし、数式のセルをコピーして同じ位置に「値」で貼り付けます。<a href="/contact">転記の自動化を相談する</a>場合は、番号が重なる理由と、毎回更新したい列・締めたら固定したい列をお知らせください。実際の伝票は不要です。</p>
+    <p>式の仕様はMicrosoftの<a href="https://support.microsoft.com/ja-jp/excel/get-started/use-the-countif-function-in-microsoft-excel">COUNTIF</a>と<a href="https://support.microsoft.com/ja-jp/excel/functions/vlookup-function">VLOOKUP</a>で確認できます。</p>
+  </div>
+</section>
+<style>
+  #transfer-example {scroll-margin-top:90px}
+  .transfer {max-width:800px;line-height:1.95;overflow-wrap:anywhere}
+  h3 {font-size:clamp(1.2rem,3vw,1.55rem);line-height:1.55;margin:2em 0 .65em}
+  p {margin:1.1em 0}
+  p a {text-decoration:underline;text-underline-offset:4px;font-weight:700}
+  .btn {max-width:100%;white-space:normal;text-align:center}
+  .formulas {background:#edf5f1;padding:16px;border-radius:12px;color:#123e36}
+  code {font-size:1em;white-space:normal;overflow-wrap:anywhere}
+  .formulas code {display:block;user-select:all}
+  .formulas code + strong {display:block;margin-top:1em}
+  table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  th,td {padding:.5em;border-bottom:1px solid #cddbd5;text-align:right}
+  th:first-child {text-align:left}
+  thead {background:#125249;color:white}
+  @media(max-width:420px) {th,td {font-size:14px;padding:.5em .25em}}
+</style>

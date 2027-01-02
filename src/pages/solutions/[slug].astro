@@ -1,4 +1,5 @@
 ---
+import TransferExample from '../../components/TransferExample.astro';
 import MonthlyCloseExample from '../../components/MonthlyCloseExample.astro';
 import CsvMergeExample from '../../components/CsvMergeExample.astro';
 import PythonSalesExample from '../../components/PythonSalesExample.astro';
@@ -32,7 +33,7 @@ const relatedTools = solution.relatedToolSlugs
   .map((toolSlug) => tools.find((tool) => tool.slug === toolSlug && tool.published))
   .filter((tool): tool is NonNullable<typeof tool> => Boolean(tool));
 const storyForGuide: Record<string, string> = {
-  "excel-transfer-automation": "csv-import-stops",
+  "excel-transfer-automation": "excel-empty-cells",
   "excel-multiple-files-aggregation": "excel-csv-cleanup",
   "vba-repair-outsourcing": "backup-five-generations",
   "gas-development-outsourcing": "development-quote-scope",
@@ -84,7 +85,7 @@ const structuredData = [
   },
 ];
 ---
-<BaseLayout title={solution.seoTitle} description={solution.description} canonical={pageUrl} ogImage={solution.slug === 'excel-monthly-aggregation' ? guideImage : '/og-default.svg'} structuredData={structuredData}>
+<BaseLayout title={solution.seoTitle} description={solution.description} canonical={pageUrl} ogImage={['excel-monthly-aggregation', 'excel-transfer-automation'].includes(solution.slug) ? guideImage : '/og-default.svg'} structuredData={structuredData}>
   <article>
     <header class="solution-hero">
       <div class="container solution-hero-inner reveal">
@@ -101,6 +102,7 @@ const structuredData = [
         <nav class="solution-toc" aria-label="この記事の目次">
           <h2>この記事で分かること</h2>
           <ol>
+            {solution.slug === 'excel-transfer-automation' && <li><a href="#transfer-example">別シートに転記する式と練習用Excel</a></li>}
             {solution.slug === 'excel-monthly-aggregation' && <li><a href="#monthly-close">20日締めの集計式と練習用Excel</a></li>}
             {solution.slug === 'csv-bulk-processing' && <li><a href="#csv-example">CSVの結合コードと検算手順</a></li>}
             <li><a href="#guide-fit">自動化に向いている作業</a></li>
@@ -117,6 +119,7 @@ const structuredData = [
       </div>
     </header>
 
+    {solution.slug === 'excel-transfer-automation' && <TransferExample />}
     {solution.slug === 'excel-monthly-aggregation' && <MonthlyCloseExample />}
     <section class="section" id="guide-fit">
       <div class="container solution-body-grid">
